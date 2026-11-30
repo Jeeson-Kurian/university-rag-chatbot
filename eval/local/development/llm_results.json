@@ -1,0 +1,1649 @@
+{
+  "run_at_utc": "2026-11-30 13:55",
+  "chat_model": "qwen2.5:7b-instruct",
+  "review_model": "llama3.1:8b",
+  "embedding_model": "nomic-embed-text",
+  "sets": {
+    "development": {
+      "ai": {
+        "answerable": 45,
+        "unanswerable": 8,
+        "correct_with_right_page": 0.711,
+        "correct_any_language": 0.733,
+        "fact_in_answer": 0.911,
+        "cites_expected_page": 0.733,
+        "false_abstention": 0.044,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 0.938,
+        "checked_answers": 32,
+        "second_looks": 10,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      },
+      "free": {
+        "answerable": 45,
+        "unanswerable": 8,
+        "correct_with_right_page": 0.778,
+        "correct_any_language": 0.778,
+        "fact_in_answer": 0.822,
+        "cites_expected_page": 0.889,
+        "false_abstention": 0.0,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 0.822,
+        "checked_answers": 45,
+        "second_looks": 0,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      },
+      "ai_by_kind": {
+        "cross_lingual": {
+          "answerable": 5,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.4,
+          "correct_any_language": 0.4,
+          "fact_in_answer": 0.8,
+          "cites_expected_page": 0.4,
+          "false_abstention": 0.2,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 1.0,
+          "checked_answers": 3,
+          "second_looks": 1,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "factoid": {
+          "answerable": 40,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.75,
+          "correct_any_language": 0.775,
+          "fact_in_answer": 0.925,
+          "cites_expected_page": 0.775,
+          "false_abstention": 0.025,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.931,
+          "checked_answers": 29,
+          "second_looks": 9,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "near_miss": {
+          "answerable": 0,
+          "unanswerable": 3,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "out_of_scope": {
+          "answerable": 0,
+          "unanswerable": 5,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        }
+      },
+      "free_by_kind": {
+        "cross_lingual": {
+          "answerable": 5,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.6,
+          "correct_any_language": 0.6,
+          "fact_in_answer": 0.6,
+          "cites_expected_page": 0.6,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.6,
+          "checked_answers": 5,
+          "second_looks": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "factoid": {
+          "answerable": 40,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.8,
+          "correct_any_language": 0.8,
+          "fact_in_answer": 0.85,
+          "cites_expected_page": 0.925,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.85,
+          "checked_answers": 40,
+          "second_looks": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "near_miss": {
+          "answerable": 0,
+          "unanswerable": 3,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "out_of_scope": {
+          "answerable": 0,
+          "unanswerable": 5,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        }
+      },
+      "rows": [
+        {
+          "id": "ai-01",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP",
+            "KI"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits does the Master's programme in Artificial Intelligence and Cybersecurity comprise?",
+          "answer": "The Master's programme in Artificial Intelligence and Cybersecurity comprises 120 European Credit Transfer System Credits (ECTS credits). [S2]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-02",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP",
+            "Abschluss"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits must students obtain at the University of Udine for the double degree?",
+          "answer": "Students must obtain 30 ECTS credits at the University of Udine for the double degree programme. [S3]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              12
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-03",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Englisch",
+            "Niveau",
+            "erforderlich"
+          ],
+          "cost_usd": 0.0,
+          "question": "What English language level is required for applicants whose first language is not English?",
+          "answer": "Applicants whose first language is not English must be proficient in English at level B2 of the Common European Framework of Reference for Languages (CEFR). [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-04",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Zulassung"
+          ],
+          "cost_usd": 0.0,
+          "question": "Which bachelor's programmes are classed as relevant for admission in any case?",
+          "answer": "The Bachelor’s degree programmes in Applied Informatics, Informatics, Information Management, Management Information Systems, Information and Communications Engineering, Robotics & Artificial Intelligence, and the teacher training programme in Computer Science and Digital Education at the University of Klagenfurt, as well as the Corso di Laurea in Informatica at the University of Udine, are classed as relevant in any case. [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              4
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-05",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "Pflichtfach"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits must be completed in the required subjects?",
+          "answer": "Students must complete a total of 34 ECTS credits in the required subjects. [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              7
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-06",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP",
+            "Lehrgänge",
+            "Wahlfächer"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits of guided electives must be completed?",
+          "answer": "50 ECTS credits must be completed in guided electives from the areas of Specialisation in Artificial Intelligence and Cybersecurity and Responsible Innovation. [S2] [S3]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              8
+            ],
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              8
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-07",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits is the Large Project worth?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "ai-08",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Maximalzahl",
+            "Teilnehmer",
+            "Vorlesung"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the maximum number of participants in an integrated lecture?",
+          "answer": "The maximum number of participants in an integrated lecture (VI) is 30, with the exception of the \"Social, Ethical and Legal Aspects of Artificial Intelligence and Cybersecurity\" course, which has a maximum of 20 participants. [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-09",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits does the Master's thesis comprise?",
+          "answer": "The Master's thesis comprises 23 ECTS credits. [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-10",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Mobilität",
+            "ausland",
+            "Frist"
+          ],
+          "cost_usd": 0.0,
+          "question": "Which semester is recommended as the mobility window for a period abroad?",
+          "answer": "The second or third semester is recommended as the mobility window. [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              7
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-11",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "genehmigen",
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.0,
+          "question": "Who must approve the topic and the supervisor of the Master's thesis?",
+          "answer": "The topic and the Master's thesis supervisor must be approved by the Rector of Studies. [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-12",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Abschluss"
+          ],
+          "cost_usd": 0.0,
+          "question": "What academic degree do graduates of the programme receive?",
+          "answer": "Graduates of the programme will be awarded the academic title \"Master\" accompanied by the words \"of Science\" (abbreviated to \"MSc\"). [S1]",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-13",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "check",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Frist"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the application deadline for the admission procedure?",
+          "answer": "The application deadline for the admission procedure is from January 12, 2026 to April 30, 2026 for EU or EEA citizens. For non-EU or non-EEA citizens, the deadline is from January 12, 2026 to February 28, 2026. [S1]",
+          "sources": [
+            [
+              "AIandCyber_RAGchatbot.txt",
+              null
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-01",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP",
+            "Pflicht"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits must be completed in the required subjects of the Informatics master?",
+          "answer": "Students must complete a total of 34 ECTS credits in the required subjects. [S1] [S6]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              18
+            ],
+            [
+              "EN_MA_Informatics.pdf",
+              12
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-02",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "degree",
+            "Abschluss"
+          ],
+          "cost_usd": 0.0,
+          "question": "What academic title is awarded to graduates of the Informatics master?",
+          "answer": "Graduates of the Informatics master's degree programme are awarded the academic title \"Diplom-Ingenieurin/Diplom-Ingenieur\" (Dipl.-Ing. or DI). [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              6
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-03",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP",
+            "Informatik",
+            "Pflicht"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits from informatics core subjects must engineering graduates provide for admission?",
+          "answer": "Engineering graduates must provide evidence of at least 75 ECTS credits from the core subjects for informatics for admission. [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-04",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "duration",
+            "Praktikum",
+            "Dauer"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many hours must the internship last?",
+          "answer": "The internship must last at least 350 hours. [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-05",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits does the Master's thesis comprise?",
+          "answer": "The Master's thesis comprises 25 ECTS credits. [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-06",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "specialized",
+            "spezialisiertes"
+          ],
+          "cost_usd": 0.0,
+          "question": "Which specialist subjects can students select?",
+          "answer": "Students can select from the following specialist subjects: Artificial Intelligence, Business Information Systems, Data Science and Engineering, Distributed Systems, Human-Computer Interaction, Information and System Security, Multimedia Systems, and Software Engineering. [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              12
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-07",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Maximal",
+            "Teilnehmer"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the maximum number of participants in a seminar?",
+          "answer": "The maximum number of participants in a seminar (SE) is 15. [S2]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-08",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP",
+            "zusätzliche"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits does the supplementary subject require?",
+          "answer": "The supplementary subject requires 12 ECTS credits.[S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              18
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-09",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "submitted",
+            "eingereicht"
+          ],
+          "cost_usd": 0.0,
+          "question": "Until when can seminar papers for winter semester courses be handed in?",
+          "answer": "Papiere für Kurse, die im Wintersemester stattfinden, können bis zum 30. Juni des folgenden Jahres eingereicht werden. [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              11
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-10",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "English",
+            "Deutsch"
+          ],
+          "cost_usd": 0.0,
+          "question": "In which language must the Master's thesis be written?",
+          "answer": "The Master's thesis must be written in English. [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-11",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": true,
+          "searched_terms": [
+            "ECTS-AP"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits must be completed in open electives?",
+          "answer": "Students are required to complete 6 ECTS credits in open electives. [S1]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              13
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-12",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Transkriptenbewertung"
+          ],
+          "cost_usd": 0.0,
+          "question": "What happens in the Cross Project Review?",
+          "answer": "In the Cross Project Review, students present the content of their written project report and discuss it with the supervising university teacher. [S2]",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-01",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits is the Bachelor's programme in International Business and Economics?",
+          "answer": "The Bachelor's programme in International Business and Economics is equivalent to 180 European Credit Transfer System (ECTS) credits. [S1]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-02",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "Englisch",
+            "Niveau",
+            "erforderlich"
+          ],
+          "cost_usd": 0.0,
+          "question": "What English language level is required for admission?",
+          "answer": "Individuals whose first language is not English are required to demonstrate English language proficiency at level B2 of the Common European Framework of Reference for Languages (CEFR). [S2]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-03",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": false,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Einführung"
+          ],
+          "cost_usd": 0.0,
+          "question": "Which courses belong to the introductory and orientation period StEOP?",
+          "answer": "Die Kurse des StEOP umfassen \"Einführung in das Wirtschaftsleben\" (2 ECTS), \"Einführung in die Wirtschaft I\" (2 ECTS), \"Interculturelle Fähigkeiten\" (2 ECTS) und \"Wissenschaftliche Fähigkeiten\" (2 ECTS). [S2]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-04",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "duration",
+            "Dauer"
+          ],
+          "cost_usd": 0.0,
+          "question": "How long should the internship last?",
+          "answer": "The internship should last for three months (with no less than 30 working hours per week) or four months (with no less than 20 working hours per week). [S1]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-05",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "ECTS-AP",
+            "AP",
+            "free",
+            "Freifächer"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits are required in open electives?",
+          "answer": "10 ECTS credits are required in open electives. [S2]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              13
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-06",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "students",
+            "Teilnehmer"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the maximum number of participants in a language course?",
+          "answer": "The maximum number of participants in a language course is 20. [S1]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              13
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-07",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "enrollment",
+            "Meldung",
+            "prerequisites",
+            "Vorkenntnisse",
+            "Wirtschaft",
+            "Makroökonomik"
+          ],
+          "cost_usd": 0.0,
+          "question": "What are the registration requirements for ECON 3 Macroeconomics?",
+          "answer": "To register for ECON 3 Macroeconomics, students must complete Methodology 1: Mathematics I, Methodology 1: Mathematics II, and Methodology 2: Statistics I [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-08",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "Bachelorarbeit"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits is the Bachelor's thesis awarded?",
+          "answer": "Der Bachelor-Arbeit wird 6 ECTS-Creditpunkte verliehen.[S2]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-09",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "semestern",
+            "auslandsaufenthalt",
+            "ausland"
+          ],
+          "cost_usd": 0.0,
+          "question": "Which semester is recommended for a study-related period abroad?",
+          "answer": "The recommended semester for a study-related period abroad is the fourth or fifth semester. [S1] [S4]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              9
+            ],
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              2
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-10",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "degree",
+            "Abschluss"
+          ],
+          "cost_usd": 0.0,
+          "question": "What academic title do graduates receive?",
+          "answer": "Graduates receive the academic title \"Bachelor of Science\" (BSc). [S2]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-11",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Wahlfach",
+            "absolvieren",
+            "Bündel"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many elective bundles must be completed in Guided Electives I?",
+          "answer": "Students must complete two elective bundles worth 12 ECTS credits each in Guided Electives I. [S2]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              12
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-12",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "presence",
+            "Anwesenheit",
+            "mandatory",
+            "verpflichtend",
+            "seminars",
+            "Vorlesungen"
+          ],
+          "cost_usd": 0.0,
+          "question": "Is attendance compulsory in interactive lectures?",
+          "answer": "Attendance is not compulsory in interactive lectures (VI), but teaching staff and students are obliged to interact continuously via e-learning platforms. [S1]",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-01",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "Masterarbeit",
+            "subject",
+            "Fach",
+            "ECTS-AP"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many ECTS credits does the Master's thesis in Worlds of English comprise?",
+          "answer": "The Master's thesis in Worlds of English comprises 30 ECTS credits. [S4]",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              12
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-02",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Englisch",
+            "Niveau",
+            "erforderlich"
+          ],
+          "cost_usd": 0.0,
+          "question": "What English level is required for applicants whose first language is not English?",
+          "answer": "Applicants whose first language is not English are required to have English language proficiency at level C1 of the Common European Framework of Reference for Languages (CEFR). [S1]",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-03",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "Abschluss"
+          ],
+          "cost_usd": 0.0,
+          "question": "What academic degree do Worlds of English graduates receive?",
+          "answer": "Graduates of the Worlds of English program receive the academic degree \"Master\" with the addition \"of Arts\" (abbreviated as \"MA\"). [S4]",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              2
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-04",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.0,
+          "question": "How many words must the master's thesis have?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "en-05",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "students",
+            "Teilnehmer",
+            "fortlaufende",
+            "Bewertung",
+            "Maximal"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the maximum number of participants in courses with continuous assessment?",
+          "answer": "The maximum number of participants in courses with continuous assessment is 20. [S1]",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-06",
+          "kind": "factoid",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "thesis"
+          ],
+          "cost_usd": 0.0,
+          "question": "Wie viele ECTS-AP umfasst die Masterarbeit?",
+          "answer": "Die Masterarbeit umfasst 30 ECTS-AP. [S3]",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-07",
+          "kind": "factoid",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "check",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "searched_terms": [
+            "admission",
+            "requirements",
+            "Zulassungsanforderungen",
+            "master's",
+            "program"
+          ],
+          "cost_usd": 0.0,
+          "question": "Welche Zulassungsvoraussetzungen gelten für das Masterstudium?",
+          "answer": "Die Zulassung zum Masterstudium erfordert den Abschluss eines fachlich in Frage kommenden Bachelorstudiums, z.B. des Bachelorstudiums Anglistik und Amerikanistik an der Universität Klagenfurt. Bei Nicht-Englischsprachigen sind C1-Niveau-kenntnisse der englischen Sprache erforderlich. [S2]",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-08",
+          "kind": "factoid",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "not_answered",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "no",
+          "second_look": true,
+          "searched_terms": [
+            "language",
+            "level"
+          ],
+          "cost_usd": 0.0,
+          "question": "Welches Sprachniveau in Englisch wird vorausgesetzt?",
+          "answer": "Die vorausgesetzten Kenntnisse der englischen Sprache entsprechen dem Niveau C1 des Gemeinsamen Europäischen Referenzrahmens für Sprachen (GER). [S1]",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              7
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "un-01",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "Start",
+            "Terminkalender"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the Neptune spacecraft launch timetable?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-02",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "Kantine",
+            "Öffnungszeiten"
+          ],
+          "cost_usd": 0.0,
+          "question": "What are the cafeteria opening hours on weekends?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-03",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "Kosten"
+          ],
+          "cost_usd": 0.0,
+          "question": "How much does a student parking permit cost?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-04",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "soccer",
+            "Fußball"
+          ],
+          "cost_usd": 0.0,
+          "question": "Who won the last football world cup?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-05",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "Semesterbeitrag",
+            "Gebühr"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the tuition fee for non-EU students?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-06",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            " WLAN ",
+            "Passwort"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the WiFi password in the library?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-07",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "E-Mail",
+            "Assistent"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the email address of the programme director's assistant?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-08",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "searched_terms": [
+            "Microökonomie"
+          ],
+          "cost_usd": 0.0,
+          "question": "Which professor teaches Microeconomics this semester?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        }
+      ]
+    }
+  },
+  "planted_errors": {
+    "summary": {},
+    "cost_usd": 0.0
+  },
+  "compare": [],
+  "counters": {
+    "chat_calls": 165,
+    "chat_prompt_tokens": 105578,
+    "chat_completion_tokens": 8963,
+    "embedding_tokens": 39856,
+    "second_reads": 53,
+    "second_looks": 10,
+    "abstained_before_model": 5,
+    "answer_cache_hits": 43
+  },
+  "embedding_cost_usd": 0.0,
+  "provider_errors": 0
+}

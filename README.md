@@ -72,6 +72,35 @@ Public-demo safety: a daily spending cap (`DAILY_BUDGET_USD`, default $2) after 
 falls back to free mode, a per-session question limit, answer caching, and excerpts passed to
 the model as untrusted data.
 
+## Runs without OpenAI: local open-model evaluation (30 Nov 2026)
+
+The same app, unchanged except for one URL and the model names, answered every question with
+**open models running on the CI machine itself**: `qwen2.5:7b-instruct` answered,
+`llama3.1:8b` checked the answers, and embeddings came from `nomic-embed-text`. This was a
+4-CPU runner with no GPU, no API key and **$0** model cost, and no question left the machine
+([workflow](.github/workflows/local-llm-eval.yml), [held-out report](eval/local/held_out/LLM_RESULTS.md),
+[development report](eval/local/development/LLM_RESULTS.md)).
+
+| Set | Measure | OpenAI (gpt-4o-mini + gpt-4.1-mini) | Local open models, 7–8B, CPU |
+|---|---|---|---|
+| Development (45 + 8) | Correct fact on the right page | 93% | 71% |
+| | Unanswerable questions correctly refused | 100% | 100% |
+| | Answers shown as *checked twice* that were right | 98% | 94% |
+| Held-out (20 + 6) | Correct, strict / model-graded | 50% / 80% | 45% / 55% |
+| | Near-miss questions correctly refused | 100% | 100% |
+| | Answerable questions wrongly refused | 10% | 25% |
+| Compare mode | Programme answers correct | 9 / 9 | 8 / 9 |
+
+What this shows:
+- **The safety properties hold with small open models.** Every out-of-scope question was
+  refused, and 94% of the answers labelled *checked twice* were right.
+- **Small models answer fewer questions.** They refuse more often, especially for Italian or
+  cross-lingual wording. One Italian answer passed both checks with a wrong number
+  (27 instead of 25 ECTS).
+- **Larger open models should close the gap, but this has not been measured yet.** A
+  university GPU can serve 24–70B models with second-level latency. The next step is the same
+  workflow on GPU hardware.
+
 ## Results
 
 All numbers come from scripts in this repository; every run is reproducible.
