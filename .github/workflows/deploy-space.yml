@@ -1,11 +1,11 @@
 name: Deploy public demo to Hugging Face
 # One-time setup: add the secret HF_TOKEN (a Hugging Face *write* token) and the
 # repository variable HF_SPACE, e.g. "your-hf-name/course-compass". OPENAI_API_KEY is
-# copied into the Space as a secret. Runs by hand, or on every push to main.
+# copied into the Space as a secret. Runs by hand only: since 2026 Hugging Face Docker
+# Spaces need a paid plan (HTTP 402 on free accounts). The public demo runs on Streamlit
+# Community Cloud instead (see MAINTENANCE.md, section 5).
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 jobs:
   deploy:
     if: ${{ vars.HF_SPACE != '' }}

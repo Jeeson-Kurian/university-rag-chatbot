@@ -126,7 +126,8 @@ python scripts/evaluate.py              # offline retrieval evaluation; fails be
 |---|---|
 | Single server | `docker build -t course-compass . && docker run -p 8000:8000 --env-file .env course-compass` (API). For the UI: `streamlit run streamlit_app.py --server.port 8501`, or use the image in `deploy/huggingface/Dockerfile` (port 8501). |
 | Kubernetes | `deploy/kubernetes/`. Put the key in the secret `openai-secret`, then `kubectl apply -f deploy/kubernetes/`. |
-| Public demo | `deploy/huggingface/`. The GitHub workflow publishes it automatically on every push to `main` once `HF_TOKEN` (secret) and `HF_SPACE` (variable) are set in the repository settings. |
+| Public demo (free) | Streamlit Community Cloud: share.streamlit.io → *Create app* → this repo, branch `main`, file `streamlit_app.py`, Python 3.12; under *Secrets* add `OPENAI_API_KEY = "..."` (or the local-model variables from section 3). It redeploys automatically on every push to `main`. |
+| Hugging Face Space | `deploy/huggingface/`, run by hand from the Actions tab; needs a paid Hugging Face plan for Docker Spaces, plus `HF_TOKEN` (secret) and `HF_SPACE` (variable). |
 
 * **Resources:** 1 vCPU and 1–2 GB RAM per instance is enough. Searching takes milliseconds.
 * **Rollback:** redeploy the previous image tag. `scripts/rehearse_offline_release.sh`
