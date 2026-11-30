@@ -1,11 +1,11 @@
 """Citation excerpts must include the evidence actually used for an answer."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 import unittest
 
 from Code.course_core import CHUNK_SIZE, CourseAssistant
 from Code.main import QueryResponse
+from Code.tests.test_course_core import FakeClient
 
 
 class ExcerptBoundaryTests(unittest.TestCase):
@@ -33,22 +33,13 @@ class ExcerptBoundaryTests(unittest.TestCase):
         self.assertEqual(result["grounding"]["verdict"], "passed")
 
     def test_model_context_and_citation_share_the_complete_passage(self):
-        calls = []
-
-        def create(**kwargs):
-            calls.append(kwargs)
-            return SimpleNamespace(
-                choices=[SimpleNamespace(message=SimpleNamespace(
-                    content="The thesis carries 30 ECTS credits [S1]."))],
-                usage=SimpleNamespace(prompt_tokens=0, completion_tokens=0))
-
-        client = SimpleNamespace(chat=SimpleNamespace(
-            completions=SimpleNamespace(create=create)))
+        client = FakeClient(message="The thesis carries 30 ECTS credits [S1].")
         assistant = CourseAssistant(self.root, client=client,
                                     use_environment_key=False, vector_enabled=False)
         result = assistant.ask("How many ECTS credits for the thesis?", "Informatics")
         QueryResponse(**result)
-        self.assertEqual(len(calls), 1)
-        self.assertIn(self.text, calls[0]["messages"][1]["content"])
+        answer_calls = client.answer_calls
+        self.assertEqual(len(answer_calls), 1)
+        self.assertIn(self.text, answer_calls[0]["messages"][1]["content"])
         self.assertEqual(result["sources"][0]["excerpt"], self.text)
         self.assertEqual(result["grounding"]["verdict"], "passed")

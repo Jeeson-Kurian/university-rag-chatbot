@@ -2,11 +2,11 @@
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 import unittest
 
 from Code.course_core import CourseAssistant
 from Code.main import QueryResponse
+from Code.tests.test_course_core import FakeClient
 
 
 class AnswerCacheIsolationTests(unittest.TestCase):
@@ -18,18 +18,9 @@ class AnswerCacheIsolationTests(unittest.TestCase):
         folder.mkdir()
         (folder / "synthetic.txt").write_text("The thesis carries 30 ECTS credits.",
                                               encoding="utf-8")
-        self.calls = []
-
-        def create(**kwargs):
-            self.calls.append(kwargs)
-            return SimpleNamespace(
-                choices=[SimpleNamespace(message=SimpleNamespace(
-                    content="The thesis carries 30 ECTS credits [S1]."))],
-                usage=SimpleNamespace(prompt_tokens=10, completion_tokens=10))
-
-        client = SimpleNamespace(chat=SimpleNamespace(
-            completions=SimpleNamespace(create=create)))
-        self.assistant = CourseAssistant(root, client=client,
+        self.client = FakeClient(message="The thesis carries 30 ECTS credits [S1].")
+        self.calls = self.client.calls
+        self.assistant = CourseAssistant(root, client=self.client,
                                          use_environment_key=False, vector_enabled=False)
 
     def ask(self):
@@ -48,24 +39,27 @@ class AnswerCacheIsolationTests(unittest.TestCase):
 
     def test_initial_response_cannot_mutate_cache(self):
         first = self.ask()
+        calls_for_one_answer = len(self.calls)
         expected = deepcopy(first)
         self.corrupt(first)
         cached = self.ask()
         self.assertTrue(cached["cached"])
         self.assert_unchanged(cached, expected)
-        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(len(self.calls), calls_for_one_answer)  # cache hit: no model call
 
     def test_cached_response_cannot_mutate_cache_or_earlier_response(self):
         first = self.ask()
+        calls_for_one_answer = len(self.calls)
         expected = deepcopy(first)
         cached = self.ask()
         self.corrupt(cached)
         self.assert_unchanged(first, expected)
         self.assert_unchanged(self.ask(), expected)
-        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(len(self.calls), calls_for_one_answer)  # cache hit: no model call
 
     def test_cache_hit_reports_the_current_question(self):
         original = self.ask()
+        calls_for_one_answer = len(self.calls)
         question = "  HOW many ECTS credits for the thesis?  "
         cached = self.assistant.ask(question, "Informatics")
         QueryResponse(**cached)
@@ -74,4 +68,4 @@ class AnswerCacheIsolationTests(unittest.TestCase):
         self.assertEqual(original["question"], "How many ECTS credits for the thesis?")
         self.assertEqual(cached["answer"], original["answer"])
         self.assert_unchanged(cached, original)
-        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(len(self.calls), calls_for_one_answer)  # cache hit: no model call
