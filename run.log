@@ -1,0 +1,163 @@
+[development/ai] ai-01: llm/verified fact=True cite=True
+[development/ai] ai-02: llm/not_answered fact=True cite=False
+[development/ai] ai-03: llm/verified fact=True cite=True
+[development/ai] ai-04: llm/verified fact=True cite=True
+[development/ai] ai-05: llm/verified fact=True cite=True
+[development/ai] ai-06: llm/verified fact=True cite=True
+[development/ai] ai-07: abstained/abstained fact=False cite=False
+[development/ai] ai-08: llm/verified fact=True cite=True
+[development/ai] ai-09: llm/verified fact=True cite=True
+[development/ai] ai-10: llm/verified fact=True cite=True
+[development/ai] ai-11: llm/verified fact=True cite=True
+[development/ai] ai-12: llm/verified fact=True cite=True
+[development/ai] ai-13: llm/check fact=True cite=True
+[development/ai] in-01: llm/not_answered fact=True cite=False
+[development/ai] in-02: llm/verified fact=True cite=True
+[development/ai] in-03: llm/verified fact=True cite=True
+[development/ai] in-04: llm/verified fact=True cite=True
+[development/ai] in-05: llm/verified fact=True cite=True
+[development/ai] in-06: llm/verified fact=True cite=True
+[development/ai] in-07: llm/verified fact=True cite=True
+[development/ai] in-08: llm/verified fact=False cite=False
+[development/ai] in-09: llm/not_answered fact=True cite=True
+[development/ai] in-10: llm/verified fact=True cite=True
+[development/ai] in-11: llm/verified fact=True cite=True
+[development/ai] in-12: llm/verified fact=True cite=True
+[development/ai] bu-01: llm/verified fact=True cite=True
+[development/ai] bu-02: llm/not_answered fact=True cite=False
+[development/ai] bu-03: llm/verified fact=False cite=True
+[development/ai] bu-04: llm/verified fact=True cite=True
+[development/ai] bu-05: llm/verified fact=True cite=True
+[development/ai] bu-06: llm/verified fact=True cite=True
+[development/ai] bu-07: llm/verified fact=True cite=True
+[development/ai] bu-08: llm/not_answered fact=True cite=False
+[development/ai] bu-09: llm/verified fact=True cite=True
+[development/ai] bu-10: llm/not_answered fact=True cite=False
+[development/ai] bu-11: llm/verified fact=True cite=True
+[development/ai] bu-12: llm/verified fact=True cite=True
+[development/ai] en-01: llm/not_answered fact=True cite=False
+[development/ai] en-02: llm/verified fact=True cite=True
+[development/ai] en-03: llm/verified fact=True cite=False
+[development/ai] en-04: abstained/abstained fact=False cite=False
+[development/ai] en-05: llm/verified fact=True cite=True
+[development/ai] en-06: llm/not_answered fact=True cite=False
+[development/ai] en-07: llm/check fact=True cite=True
+[development/ai] en-08: llm/not_answered fact=True cite=False
+[development/ai] un-01: abstained/abstained fact=False cite=False
+[development/ai] un-02: abstained/abstained fact=False cite=False
+[development/ai] un-03: abstained/abstained fact=False cite=False
+[development/ai] un-04: abstained/abstained fact=False cite=False
+[development/ai] un-05: abstained/abstained fact=False cite=False
+[development/ai] un-06: abstained/abstained fact=False cite=False
+[development/ai] un-07: abstained/abstained fact=False cite=False
+[development/ai] un-08: abstained/abstained fact=False cite=False
+[development/free] ai-01: extractive/screened fact=True cite=True
+[development/free] ai-02: extractive/screened fact=True cite=True
+[development/free] ai-03: extractive/screened fact=True cite=True
+[development/free] ai-04: extractive/screened fact=False cite=True
+[development/free] ai-05: extractive/screened fact=True cite=True
+[development/free] ai-06: extractive/screened fact=True cite=True
+[development/free] ai-07: extractive/screened fact=True cite=False
+[development/free] ai-08: extractive/screened fact=True cite=True
+[development/free] ai-09: extractive/screened fact=True cite=True
+[development/free] ai-10: extractive/screened fact=True cite=True
+[development/free] ai-11: extractive/screened fact=True cite=True
+[development/free] ai-12: extractive/screened fact=True cite=True
+[development/free] ai-13: extractive/screened fact=True cite=True
+[development/free] in-01: extractive/screened fact=True cite=True
+[development/free] in-02: extractive/screened fact=True cite=True
+[development/free] in-03: extractive/screened fact=True cite=True
+[development/free] in-04: extractive/screened fact=True cite=True
+[development/free] in-05: extractive/screened fact=True cite=True
+[development/free] in-06: extractive/screened fact=True cite=True
+[development/free] in-07: extractive/screened fact=True cite=True
+[development/free] in-08: extractive/screened fact=False cite=True
+[development/free] in-09: extractive/screened fact=True cite=True
+[development/free] in-10: extractive/screened fact=True cite=True
+[development/free] in-11: extractive/screened fact=True cite=True
+[development/free] in-12: extractive/screened fact=True cite=True
+[development/free] bu-01: extractive/screened fact=True cite=True
+[development/free] bu-02: extractive/screened fact=True cite=True
+[development/free] bu-03: extractive/screened fact=False cite=True
+[development/free] bu-04: extractive/screened fact=True cite=True
+[development/free] bu-05: extractive/screened fact=True cite=True
+[development/free] bu-06: extractive/screened fact=True cite=True
+[development/free] bu-07: extractive/screened fact=False cite=False
+[development/free] bu-08: extractive/screened fact=True cite=True
+[development/free] bu-09: extractive/screened fact=False cite=True
+[development/free] bu-10: extractive/screened fact=True cite=True
+[development/free] bu-11: extractive/screened fact=True cite=False
+[development/free] bu-12: extractive/screened fact=True cite=True
+[development/free] en-01: extractive/screened fact=False cite=False
+[development/free] en-02: extractive/screened fact=True cite=True
+[development/free] en-03: extractive/screened fact=True cite=True
+[development/free] en-04: extractive/screened fact=False cite=False
+[development/free] en-05: extractive/screened fact=True cite=True
+[development/free] en-06: extractive/screened fact=True cite=True
+[development/free] en-07: extractive/screened fact=False cite=True
+[development/free] en-08: extractive/screened fact=True cite=True
+[development/free] un-01: abstained/abstained fact=False cite=False
+[development/free] un-02: abstained/abstained fact=False cite=False
+[development/free] un-03: abstained/abstained fact=False cite=False
+[development/free] un-04: abstained/abstained fact=False cite=False
+[development/free] un-05: abstained/abstained fact=False cite=False
+[development/free] un-06: abstained/abstained fact=False cite=False
+[development/free] un-07: abstained/abstained fact=False cite=False
+[development/free] un-08: abstained/abstained fact=False cite=False
+{
+  "run_at_utc": "2026-11-30 13:55",
+  "chat_model": "qwen2.5:7b-instruct",
+  "review_model": "llama3.1:8b",
+  "embedding_model": "nomic-embed-text",
+  "planted_errors": {
+    "summary": {},
+    "cost_usd": 0.0
+  },
+  "compare": [],
+  "counters": {
+    "chat_calls": 165,
+    "chat_prompt_tokens": 105578,
+    "chat_completion_tokens": 8963,
+    "embedding_tokens": 39856,
+    "second_reads": 53,
+    "second_looks": 10,
+    "abstained_before_model": 5,
+    "answer_cache_hits": 43
+  },
+  "embedding_cost_usd": 0.0,
+  "provider_errors": 0,
+  "sets": {
+    "development": {
+      "ai": {
+        "answerable": 45,
+        "unanswerable": 8,
+        "correct_with_right_page": 0.711,
+        "correct_any_language": 0.733,
+        "fact_in_answer": 0.911,
+        "cites_expected_page": 0.733,
+        "false_abstention": 0.044,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 0.938,
+        "checked_answers": 32,
+        "second_looks": 10,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      },
+      "free": {
+        "answerable": 45,
+        "unanswerable": 8,
+        "correct_with_right_page": 0.778,
+        "correct_any_language": 0.778,
+        "fact_in_answer": 0.822,
+        "cites_expected_page": 0.889,
+        "false_abstention": 0.0,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 0.822,
+        "checked_answers": 45,
+        "second_looks": 0,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      }
+    }
+  }
+}
