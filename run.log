@@ -1,0 +1,158 @@
+[held_out/ai] h-ai-01: llm/verified fact=True cite=True
+[held_out/ai] h-ai-02: abstained/abstained fact=False cite=False
+[held_out/ai] h-ai-03: llm/not_answered fact=True cite=False
+[held_out/ai] h-ai-04: llm/verified fact=True cite=True
+[held_out/ai] h-ai-05: llm/not_answered fact=False cite=True
+[held_out/ai] h-ai-06: llm/verified fact=True cite=True
+[held_out/ai] h-in-01: llm/verified fact=True cite=True
+[held_out/ai] h-in-02: llm/verified fact=False cite=False
+[held_out/ai] h-in-03: llm/verified fact=True cite=True
+[held_out/ai] h-in-04: llm/screened fact=True cite=True
+[held_out/ai] h-in-05: llm/verified fact=False cite=True
+[held_out/ai] h-bu-01: llm/verified fact=True cite=True
+[held_out/ai] h-bu-02: abstained/abstained fact=False cite=False
+[held_out/ai] h-bu-03: llm/verified fact=True cite=True
+[held_out/ai] h-bu-04: llm/verified fact=True cite=True
+[held_out/ai] h-en-01: abstained/abstained fact=False cite=False
+[held_out/ai] h-en-02: llm/not_answered fact=False cite=True
+[held_out/ai] h-en-03: abstained/abstained fact=False cite=False
+[held_out/ai] h-en-04: abstained/abstained fact=False cite=False
+[held_out/ai] h-en-05: llm/verified fact=False cite=True
+[held_out/ai] h-un-01: abstained/abstained fact=False cite=False
+[held_out/ai] h-un-02: abstained/abstained fact=False cite=False
+[held_out/ai] h-un-03: abstained/abstained fact=False cite=False
+[held_out/ai] h-un-04: abstained/abstained fact=False cite=False
+[held_out/ai] h-un-05: abstained/abstained fact=False cite=False
+[held_out/ai] h-un-06: abstained/abstained fact=False cite=False
+[held_out/free] h-ai-01: abstained/abstained fact=False cite=False
+[held_out/free] h-ai-02: abstained/abstained fact=False cite=False
+[held_out/free] h-ai-03: abstained/abstained fact=False cite=False
+[held_out/free] h-ai-04: extractive/screened fact=False cite=True
+[held_out/free] h-ai-05: abstained/abstained fact=False cite=False
+[held_out/free] h-ai-06: abstained/abstained fact=False cite=False
+[held_out/free] h-in-01: extractive/screened fact=False cite=False
+[held_out/free] h-in-02: abstained/abstained fact=False cite=False
+[held_out/free] h-in-03: extractive/screened fact=False cite=True
+[held_out/free] h-in-04: extractive/screened fact=False cite=True
+[held_out/free] h-in-05: abstained/abstained fact=False cite=False
+[held_out/free] h-bu-01: extractive/screened fact=False cite=False
+[held_out/free] h-bu-02: abstained/abstained fact=False cite=False
+[held_out/free] h-bu-03: extractive/screened fact=True cite=True
+[held_out/free] h-bu-04: abstained/abstained fact=False cite=False
+[held_out/free] h-en-01: abstained/abstained fact=False cite=False
+[held_out/free] h-en-02: abstained/abstained fact=False cite=False
+[held_out/free] h-en-03: extractive/screened fact=True cite=True
+[held_out/free] h-en-04: abstained/abstained fact=False cite=False
+[held_out/free] h-en-05: abstained/abstained fact=False cite=False
+[held_out/free] h-un-01: abstained/abstained fact=False cite=False
+[held_out/free] h-un-02: abstained/abstained fact=False cite=False
+[held_out/free] h-un-03: abstained/abstained fact=False cite=False
+[held_out/free] h-un-04: abstained/abstained fact=False cite=False
+[held_out/free] h-un-05: abstained/abstained fact=False cite=False
+[held_out/free] h-un-06: extractive/screened fact=False cite=False
+[compare] How many ECTS credits does the Master's thesis comprise?: {'AIandCybersecurity': True, 'Informatics': True, 'English': True}
+[compare] What English level is required for admission?: {'AIandCybersecurity': True, 'English': True, 'Business': True}
+[compare] How many ECTS credits must be completed in open electives?: {'AIandCybersecurity': False, 'Informatics': True, 'Business': True}
+{
+  "run_at_utc": "2026-11-30 13:55",
+  "chat_model": "qwen2.5:7b-instruct",
+  "review_model": "llama3.1:8b",
+  "embedding_model": "nomic-embed-text",
+  "planted_errors": {
+    "summary": {},
+    "cost_usd": 0.0
+  },
+  "compare": [
+    {
+      "question": "How many ECTS credits does the Master's thesis comprise?",
+      "per_programme_correct": {
+        "AIandCybersecurity": true,
+        "Informatics": true,
+        "English": true
+      },
+      "summary": "The ECTS credits for the Master's thesis differ between AI & Cybersecurity (23 ECTS) and Informatics (25 ECTS), but both programmes require a Master's thesis.",
+      "answers": {
+        "AIandCybersecurity": "The Master's thesis comprises 23 ECTS credits. [S1]",
+        "Informatics": "The Master's thesis comprises 25 ECTS credits. [S1]",
+        "English": "The Master's thesis comprises 30 ECTS credits. [S2]",
+        "Business": "I cannot find this information in the selected university documents."
+      }
+    },
+    {
+      "question": "What English level is required for admission?",
+      "per_programme_correct": {
+        "AIandCybersecurity": true,
+        "English": true,
+        "Business": true
+      },
+      "summary": "AI & Cybersecurity requires B2 level, while Worlds of English requires C1 level of English proficiency.",
+      "answers": {
+        "AIandCybersecurity": "Persons whose first language is not English must be proficient in the English language at level B2 of the Common European Framework of Reference for Languages (CEFR). [S1]",
+        "Informatics": "I cannot find this information in the selected university documents.",
+        "English": "For admission, persons whose first language is not English are required to have English language proficiency at level C1 of the Common European Framework of Reference for Languages (CEFR) [S1].",
+        "Business": "Individuals whose first language is not English are required to demonstrate English language proficiency at level B2 of the Common European Framework of Reference for Languages (CEFR). [S2]"
+      }
+    },
+    {
+      "question": "How many ECTS credits must be completed in open electives?",
+      "per_programme_correct": {
+        "AIandCybersecurity": false,
+        "Informatics": true,
+        "Business": true
+      },
+      "summary": "In Informatics, students need 6 ECTS credits, while in International Business & Economics, they need 10 ECTS credits in open electives.",
+      "answers": {
+        "AIandCybersecurity": "I cannot find this information in the selected university documents.",
+        "Informatics": "Students are required to complete 6 ECTS credits in open electives. [S1]",
+        "English": "12 ECTS-AP must be completed in open electives. [S3]",
+        "Business": "Students must complete a total of 10 ECTS credits in Open Electives. [S2]"
+      }
+    }
+  ],
+  "counters": {
+    "chat_calls": 106,
+    "chat_prompt_tokens": 67885,
+    "chat_completion_tokens": 5518,
+    "embedding_tokens": 39648,
+    "second_reads": 29,
+    "abstained_before_model": 7,
+    "second_looks": 7,
+    "answer_cache_hits": 15
+  },
+  "embedding_cost_usd": 0.0,
+  "provider_errors": 0,
+  "sets": {
+    "held_out": {
+      "ai": {
+        "answerable": 20,
+        "unanswerable": 6,
+        "correct_with_right_page": 0.45,
+        "correct_any_language": 0.55,
+        "fact_in_answer": 0.5,
+        "cites_expected_page": 0.65,
+        "false_abstention": 0.25,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 0.75,
+        "checked_answers": 12,
+        "second_looks": 4,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      },
+      "free": {
+        "answerable": 20,
+        "unanswerable": 6,
+        "correct_with_right_page": 0.1,
+        "correct_any_language": 0.1,
+        "fact_in_answer": 0.1,
+        "cites_expected_page": 0.25,
+        "false_abstention": 0.65,
+        "correct_abstention": 0.833,
+        "precision_of_checked_answers": 0.286,
+        "checked_answers": 7,
+        "second_looks": 0,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      }
+    }
+  }
+}
