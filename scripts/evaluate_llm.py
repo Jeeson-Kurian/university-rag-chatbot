@@ -12,6 +12,8 @@ Three parts:
 Writes eval/LLM_RESULTS.md and eval/llm_results.json. Exit status 1 on provider errors.
 
 Usage:  OPENAI_API_KEY=... python scripts/evaluate_llm.py [--quick]
+        Optional: EVAL_SETS=held_out, EVAL_SKIP_PLANTED=1, EVAL_SKIP_COMPARE=1,
+        EVAL_OUT_DIR=eval/local (used for the local open-model run).
 """
 from __future__ import annotations
 
@@ -242,7 +244,10 @@ def main() -> int:
               "embedding_model": ai.embedding_model if ai.vector_enabled else None,
               "sets": {}}
     all_rows = {}
+    wanted = [x for x in os.getenv("EVAL_SETS", "").split(",") if x] or list(SETS)
     for name, path in SETS.items():
+        if name not in wanted:
+            continue
         questions = load(path)
         if quick:
             questions = questions[::4]
@@ -263,17 +268,20 @@ def main() -> int:
             if row["mode"] == "llm":
                 results[row["id"]] = ai.ask(row["question"], questions_by_id[row["id"]]["department"])
         rows += ai_rows
-    report["planted_errors"] = planted_errors(ai, questions_by_id, rows, results)
-    report["compare"] = run_compare(ai)
+    report["planted_errors"] = ({"summary": {}, "cost_usd": 0.0} if os.getenv("EVAL_SKIP_PLANTED")
+                                else planted_errors(ai, questions_by_id, rows, results))
+    report["compare"] = [] if os.getenv("EVAL_SKIP_COMPARE") else run_compare(ai)
     stats = dict(ai.stats)
     report["counters"] = stats
     report["embedding_cost_usd"] = round(usage_cost(ai.embedding_model, stats.get("embedding_tokens", 0), 0) or 0.0, 5)
     errors = sum(s["ai"]["model_errors"] for s in report["sets"].values())
     report["provider_errors"] = errors
 
-    (ROOT / "eval" / "llm_results.json").write_text(
+    out = ROOT / os.getenv("EVAL_OUT_DIR", "eval")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "llm_results.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "eval" / "LLM_RESULTS.md").write_text(render(report), encoding="utf-8")
+    (out / "LLM_RESULTS.md").write_text(render(report), encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "sets"} | {
         "sets": {k: {"ai": v["ai"], "free": v["free"]} for k, v in report["sets"].items()}},
         indent=2, ensure_ascii=False)[:6000])
@@ -321,7 +329,8 @@ def render(r: dict) -> str:
                      f"{pct(m['correct_with_right_page'])} (free {pct(free_m['correct_with_right_page'])}) | "
                      f"{pct(m['false_abstention'])} | {pct(m['correct_abstention'])} |")
     p = r["planted_errors"]["summary"]
-    lines += ["", "## B. Planted errors: does the checking catch wrong answers?", "",
+    if p:
+        lines += ["", "## B. Planted errors: does the checking catch wrong answers?", "",
               "Correct AI answers were corrupted on purpose and re-checked. \"Caught\" means the "
               "student sees *contradicted*, *not answered* or *check the page* instead of a "
               "checked answer.", "",
@@ -335,7 +344,8 @@ def render(r: dict) -> str:
         lines += ["", f"Untouched correct answers (n={p['original']['n']}): "
                   f"{pct(p['original']['shown_as_checked'])} shown as checked twice, "
                   f"{pct(p['original']['false_alarm'])} wrongly marked contradicted or not answered."]
-    lines += ["", "## C. Compare mode", ""]
+    if r["compare"]:
+        lines += ["", "## C. Compare mode", ""]
     for c in r["compare"]:
         marks = ", ".join(f"{d} {'✓' if ok else '✗'}" for d, ok in c["per_programme_correct"].items())
         lines.append(f"- *{c['question']}* — {marks}" +

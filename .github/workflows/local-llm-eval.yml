@@ -1,0 +1,70 @@
+name: Local open-model evaluation (no OpenAI)
+# Runs the same evaluation as llm-eval.yml, but every model call goes to open models
+# served by Ollama on the CI machine itself (CPU only, no API key, no data leaves the
+# runner). This shows the app works unchanged on university-hosted models: only
+# OPENAI_BASE_URL and the model names change.
+# Trigger: Actions tab -> Run workflow, or a push to run/local-llm-eval.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["run/local-llm-eval"]
+permissions:
+  contents: write
+concurrency:
+  group: local-llm-eval-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - set: held_out
+            skip_compare: ""
+          - set: development
+            skip_compare: "1"
+    env:
+      OPENAI_BASE_URL: http://127.0.0.1:11434/v1
+      OPENAI_API_KEY: ollama            # placeholder; Ollama ignores it
+      UNIVERSITY_CHAT_MODEL: qwen2.5:7b-instruct
+      UNIVERSITY_REVIEW_MODEL: llama3.1:8b   # a different model family checks the answer
+      UNIVERSITY_EMBEDDING_MODEL: nomic-embed-text
+      UNIVERSITY_TIMEOUT_S: "900"       # CPU inference is slow; a GPU needs seconds
+      EVAL_SETS: ${{ matrix.set }}
+      EVAL_SKIP_PLANTED: "1"
+      EVAL_SKIP_COMPARE: ${{ matrix.skip_compare }}
+      EVAL_OUT_DIR: eval/local/${{ matrix.set }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Install Ollama and pull open models
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_MAX_LOADED_MODELS=3 OLLAMA_KEEP_ALIVE=-1 \
+            nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 2; done
+          ollama pull "$UNIVERSITY_CHAT_MODEL"
+          ollama pull "$UNIVERSITY_REVIEW_MODEL"
+          ollama pull "$UNIVERSITY_EMBEDDING_MODEL"
+          nproc; free -g
+      - name: Run evaluation on local models
+        run: |
+          set -o pipefail
+          python scripts/evaluate_llm.py 2>&1 | tee run.log
+      - name: Publish results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp -r "$EVAL_OUT_DIR"/. /tmp/out/ 2>/dev/null || true
+          cp run.log /tmp/ollama.log /tmp/out/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan results-tmp && git rm -rqf . && git clean -fdxq && cp -r /tmp/out/. .
+          echo "source commit: $GITHUB_SHA" > SOURCE.txt
+          git add -A && git commit -qm "Local open-model results ($EVAL_SETS) for $GITHUB_SHA"
+          git push -f origin "HEAD:refs/heads/results/local-llm-eval-${{ matrix.set }}"

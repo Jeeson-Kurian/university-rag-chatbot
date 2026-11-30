@@ -240,7 +240,8 @@ class CourseAssistant:
         self.client = client
         if client is None and use_environment_key and os.getenv("OPENAI_API_KEY"):
             from openai import OpenAI  # honours OPENAI_BASE_URL for compatible servers
-            self.client = OpenAI(timeout=30.0, max_retries=1)
+            self.client = OpenAI(timeout=_env_float("UNIVERSITY_TIMEOUT_S", 30.0) or 30.0,
+                                 max_retries=1)
         self.vector_enabled = vector_enabled and self.client is not None
         self.ai_query = ai_query and self.client is not None
         self.second_reader = second_reader and self.client is not None
