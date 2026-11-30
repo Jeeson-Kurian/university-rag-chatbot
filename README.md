@@ -8,6 +8,15 @@ AI OpenBuild 2026 · University of Klagenfurt curricula · student prototype, no
 
 ---
 
+## Live demo, tested on 30 Nov 2026
+
+**https://aau-course-compass.streamlit.app** (AI mode, with a daily spending cap)
+
+| Worlds of English: German-only curriculum, English question | Informatics: thesis credits |
+|---|---|
+| ![C1 answer from the German curriculum, checked twice](docs/submission/screenshots/live_demo_english_c1.png) | ![25 ECTS from page 14, checked twice](docs/submission/screenshots/live_demo_informatics_thesis.png) |
+| Correct (C1), cited from page 5 of the German PDF; the AI also searched *Sprachniveau* and *Muttersprache*. About $0.0005 | Correct (25 ECTS), page 14. About $0.0004 |
+
 ## The problem
 
 A curriculum question looks simple: *how many credits is the thesis worth?* The right answer depends
