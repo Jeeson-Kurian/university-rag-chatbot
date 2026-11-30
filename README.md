@@ -4,7 +4,7 @@
 
 AI OpenBuild 2026 · University of Klagenfurt curricula · student prototype, not an official university service
 
-> **Live demo:** _Hugging Face Space link added after deployment_ · **Evaluation:** [`eval/`](eval/) · **Limits:** [below](#limitations)
+> **Live demo:** https://aau-course-compass.streamlit.app · **Evaluation:** [`eval/`](eval/) · **Limits:** [below](#limitations)
 
 ---
 
