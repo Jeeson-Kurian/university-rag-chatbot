@@ -45,18 +45,23 @@ from .text_tools import (clean_sentence, content_terms, expand, glossary_words, 
                          sentences, stem, tokens)
 
 ROOT = Path(__file__).resolve().parent.parent
-DEPARTMENTS = {
-    "AIandCybersecurity": "AI and Cybersecurity (Master)",
-    "Informatics": "Informatics (Master)",
-    "English": "Worlds of English (Master, German curriculum)",
-    "Business": "International Business and Economics (Bachelor)",
-}
-SHORT_NAMES = {
-    "AIandCybersecurity": "AI & Cybersecurity",
-    "Informatics": "Informatics",
-    "English": "Worlds of English",
-    "Business": "Int. Business & Economics",
-}
+
+
+def _load_programmes() -> list[dict]:
+    """Programme registry: data/programmes.json (or $UNIVERSITY_DATA_DIR/programmes.json).
+    Adding a programme = one folder of PDFs + one entry here; no code change."""
+    path = Path(os.getenv("UNIVERSITY_DATA_DIR", str(ROOT / "data"))) / "programmes.json"
+    entries = json.loads(path.read_text(encoding="utf-8"))["programmes"]
+    for entry in entries:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", entry["id"]):
+            raise ValueError(f"Invalid programme id in programmes.json: {entry['id']!r}")
+    return entries
+
+
+PROGRAMMES = _load_programmes()
+DEPARTMENTS = {p["id"]: p["name"] for p in PROGRAMMES}
+SHORT_NAMES = {p["id"]: p.get("short_name") or p["name"] for p in PROGRAMMES}
+EXAMPLES = {p["id"]: list(p.get("examples", []))[:3] for p in PROGRAMMES}
 MAX_FILE_BYTES = 6 * 1024 * 1024
 MAX_PDF_PAGES = 150
 CHUNK_SIZE = 900

@@ -10,34 +10,13 @@ import os
 
 import streamlit as st
 
-from Code.course_core import DEPARTMENTS, SHORT_NAMES, CourseAssistant, document_path
+from Code.course_core import DEPARTMENTS, EXAMPLES, SHORT_NAMES, CourseAssistant, document_path
 from Code.page_view import best_sentence, render_page
 
 API_URL = os.getenv("UNIVERSITY_API_URL", "").rstrip("/")
 SESSION_AI_LIMIT = int(os.getenv("SESSION_AI_LIMIT", "25"))
 
-ASK_EXAMPLES = {
-    "AIandCybersecurity": [
-        "How many ECTS credits does the Master's thesis comprise?",
-        "Quanti crediti devo ottenere all'Università di Udine per il doppio titolo?",
-        "How much does student housing in Klagenfurt cost?",
-    ],
-    "Informatics": [
-        "How many hours must the internship last?",
-        "Which specialisation subjects can I choose?",
-        "Can I take the thesis defence online?",
-    ],
-    "English": [
-        "How many words must the master's thesis have?",
-        "Wie viele ECTS-AP umfasst die Masterarbeit?",
-        "What English level do I need if English is not my first language?",
-    ],
-    "Business": [
-        "How long should the internship last?",
-        "How many ECTS credits are required in open electives?",
-        "How much does a student parking permit cost?",
-    ],
-}
+ASK_EXAMPLES = EXAMPLES  # from data/programmes.json
 COMPARE_EXAMPLES = [
     "How many ECTS credits does the thesis comprise?",
     "How long must the internship last?",
@@ -244,7 +223,7 @@ with ask_tab:
     department = st.selectbox("Your programme", list(DEPARTMENTS),
                               format_func=lambda k: DEPARTMENTS[k], key="dept")
     st.caption("Try:")
-    for column, example in zip(st.columns(3), ASK_EXAMPLES[department]):
+    for column, example in zip(st.columns(3), ASK_EXAMPLES.get(department, [])):
         if column.button(example, key=f"ex-{department}-{example}"):
             st.session_state["question"] = example
     question = st.text_area("Your question", key="question", max_chars=800, height=90,

@@ -1,0 +1,45 @@
+{
+  "_help": "One entry per programme. 'id' must equal the folder name under data/ that holds its PDF/TXT files. See MAINTENANCE.md.",
+  "programmes": [
+    {
+      "id": "AIandCybersecurity",
+      "name": "AI and Cybersecurity (Master)",
+      "short_name": "AI & Cybersecurity",
+      "examples": [
+        "How many ECTS credits does the Master's thesis comprise?",
+        "Quanti crediti devo ottenere all'Università di Udine per il doppio titolo?",
+        "How much does student housing in Klagenfurt cost?"
+      ]
+    },
+    {
+      "id": "Informatics",
+      "name": "Informatics (Master)",
+      "short_name": "Informatics",
+      "examples": [
+        "How many hours must the internship last?",
+        "Which specialisation subjects can I choose?",
+        "Can I take the thesis defence online?"
+      ]
+    },
+    {
+      "id": "English",
+      "name": "Worlds of English (Master, German curriculum)",
+      "short_name": "Worlds of English",
+      "examples": [
+        "How many words must the master's thesis have?",
+        "Wie viele ECTS-AP umfasst die Masterarbeit?",
+        "What English level do I need if English is not my first language?"
+      ]
+    },
+    {
+      "id": "Business",
+      "name": "International Business and Economics (Bachelor)",
+      "short_name": "Int. Business & Economics",
+      "examples": [
+        "How long should the internship last?",
+        "How many ECTS credits are required in open electives?",
+        "How much does a student parking permit cost?"
+      ]
+    }
+  ]
+}

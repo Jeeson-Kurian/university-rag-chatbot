@@ -1,14 +1,20 @@
 """HTTP boundary for Course Compass. Run: uvicorn Code.main:app --host 127.0.0.1 --port 8000"""
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Annotated, Any
 
 from fastapi import FastAPI, HTTPException, Query, Response
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field
 
 from .course_core import DEPARTMENTS, document_path, get_assistant
 
-Department = Literal["AIandCybersecurity", "Business", "English", "Informatics"]
+
+def _known_department(value: str) -> str:
+    if value not in DEPARTMENTS:
+        raise ValueError(f"Unknown programme; choose one of: {', '.join(DEPARTMENTS)}")
+    return value
+
+Department = Annotated[str, AfterValidator(_known_department)]
 
 
 class QueryRequest(BaseModel):
