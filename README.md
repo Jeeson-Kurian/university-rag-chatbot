@@ -189,6 +189,8 @@ the planted-error evaluation, and the Hugging Face deployment.
 
 ## Repository map
 
+Running or maintaining it (curricula updates, local/GPU models, deployment): **[MAINTENANCE.md](MAINTENANCE.md)**.
+
 | Path | Contents |
 |---|---|
 | `Code/course_core.py` | Engine: ingestion, search, gate, answers, second look, compare, budget |
