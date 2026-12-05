@@ -8,7 +8,7 @@ afternoon.
 - [ ] Project name and overview: [`SLAY_HACKS_Devpost.md`](SLAY_HACKS_Devpost.md), tagline and *What it does*
 - [ ] Problem, solution and intended users: *What it does*
 - [ ] AI implementation (models, APIs, frameworks): *How we built it*
-- [ ] Working demo link with access instructions: *Links and access*. Merge pull request #15
+- [x] Working demo link with access instructions: *Links and access*. Pull request #15 merged on 5 Dec
       first, so the live demo (Streamlit Cloud, deployed from `main`) has the planner and the
       table re-read. Then open it in a private window and try both tabs.
 - [ ] Screenshots: `docs/submission/screenshots/` 00, 01, 02, 05, 06, 08, 09, 10
