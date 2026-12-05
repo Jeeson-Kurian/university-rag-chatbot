@@ -35,7 +35,7 @@ VERDICTS = {
 }
 READER_ICONS = {"supported": "✅", "contradicted": "❌", "not_in_source": "⚠️", "unchecked": "·"}
 TABLE_ICONS = {"matches": "✅", "differs": "❌", "not_in_table": "·", "unavailable": "·"}
-METHOD_TEXT = {"title": "📄 same title as the curriculum", "ai": "🤖 placed by AI",
+METHOD_TEXT = {"title": "📄 title match", "ai": "🤖 placed by AI",
                "student": "✋ chosen by you", "unassigned": "not placed yet", "failed": "not passed"}
 LABEL_LEGEND = """
 | Label | Meaning |
@@ -237,8 +237,9 @@ st.markdown('<div class="cc-hero"><h1>🧭 Course Compass</h1>'
                "and the assistant says so when the documents don't cover your question.</p></div>"),
             unsafe_allow_html=True)
 st.markdown('<div class="cc-badges"><span>📄 Every answer opens its PDF page, highlighted</span>'
-            '<span>🔎 A second AI checks each sentence, and re-reads tables from the page image</span>'
-            '<span>○ Refuses instead of guessing</span>'
+            + ('<span>🔎 A second AI checks each sentence, and re-reads tables from the page image</span>'
+               if AI_ON or API_URL else "")
+            + '<span>○ Refuses instead of guessing</span>'
             '<span>🔒 Study planner: personal data removed before any AI call</span></div>',
             unsafe_allow_html=True)
 if engine is not None:
@@ -313,8 +314,12 @@ def show_plan(result, stored: dict) -> None:
     st.progress(min(1.0, result.total_done / (result.total_required or 1)))
     ai = stored.get("ai") or {}
     if ai.get("status") == "done":
-        st.caption(f"Courses without a matching curriculum title were placed by {ai.get('model')} "
-                   "from their titles and credits only. Check them below.")
+        st.caption(f"{ai.get('placed', 0)} of {ai.get('sent', 0)} courses without a matching "
+                   f"curriculum title were placed by {ai.get('model')} from their titles and "
+                   "credits only. Check them in the table below.")
+    elif ai.get("status") == "unparseable":
+        st.warning("The AI's reply could not be used, so only title matches were placed. "
+                   "Place the other courses yourself in the table below.")
     elif ai.get("status") == "blocked":
         st.error("Nothing was sent: the send check found personal data in the course list.")
     elif ai.get("status") in {"unavailable", "error"} or not AI_ON:
@@ -422,7 +427,7 @@ with plan_tab:
             with theirs:
                 st.markdown("**What the AI receives**")
                 st.code(prepared["payload"] or "(nothing: every course matched a curriculum course "
-                        "by its title, so no AI call is needed)", language=None)
+                        "by its title, so no AI call is needed)", language=None, wrap_lines=True)
                 st.caption("Course titles and credits only: no name, student number, date of "
                            "birth, address or grade. Courses that match the curriculum by title "
                            "are placed without the AI.")

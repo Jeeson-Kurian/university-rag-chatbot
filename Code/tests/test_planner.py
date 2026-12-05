@@ -172,3 +172,14 @@ def test_surplus_credits_are_not_counted_twice():
     open_electives = next(s for s in subjects if s["id"] == "open_electives")
     assert open_electives["done"] == 18 and open_electives["surplus"] == 12
     assert done == 6
+
+
+def test_model_replies_naming_subjects_differently_are_understood():
+    subjects = {"specialisation": "Guided elective: Specialisation in AI", "open_electives": "Open electives"}
+    reply = {"assignments": [{"n": "11.", "subject": "id=specialisation"},
+                             {"n": 14, "subject": "Open electives"},
+                             {"n": 12, "subject": "unknown"},
+                             {"n": 13, "subject": "Astrophysics"},
+                             {"n": 99, "subject": "open_electives"}]}
+    assert planner.parse_assignments(reply, subjects, {11, 12, 13, 14}) == {
+        11: ("specialisation", ""), 14: ("open_electives", ""), 12: ("unknown", "")}

@@ -175,18 +175,38 @@ def subjects_brief(requirements: dict) -> str:
     return "\n".join(lines)
 
 
-def parse_assignments(data: dict | None, valid_ids: set[str], valid_n: set[int]) -> dict[int, tuple[str, str]]:
+def _subject_id(value: Any, subjects: dict[str, str]) -> str | None:
+    """A subject id from the model's reply: the id itself, or the subject's name."""
+    text = re.sub(r"^id\s*=\s*", "", str(value or "").strip(), flags=re.I).strip(" .'\"`")
+    low = text.lower()
+    if low in {"unknown", "none", "", "null"}:
+        return "unknown"
+    for sid, name in subjects.items():
+        if low == sid.lower() or low == name.lower():
+            return sid
+    for sid, name in subjects.items():       # "Specialisation in AI and Cybersecurity"
+        if low and (low in name.lower() or name.lower() in low):
+            return sid
+    return None
+
+
+def parse_assignments(data: Any, subjects: dict[str, str], valid_n: set[int]
+                      ) -> dict[int, tuple[str, str]]:
+    """Validated {row number: (subject id or "unknown", reason)}. Subjects that are not in
+    the programme and rows that were not sent are dropped."""
+    items = data.get("assignments", data) if isinstance(data, dict) else data
+    if isinstance(items, dict):                # {"11": "specialisation", ...}
+        items = [{"n": k, "subject": v} for k, v in items.items()]
     out: dict[int, tuple[str, str]] = {}
-    for item in (data or {}).get("assignments") or []:
+    for item in items or []:
         if not isinstance(item, dict):
             continue
-        try:
-            n = int(item.get("n"))
-        except (TypeError, ValueError):
+        number = re.search(r"\d+", str(item.get("n", item.get("number", ""))))
+        if not number or int(number.group()) not in valid_n:
             continue
-        subject = str(item.get("subject", "")).strip()
-        if n in valid_n and subject in valid_ids:
-            out[n] = (subject, str(item.get("reason", ""))[:120])
+        subject = _subject_id(item.get("subject", item.get("subject_id")), subjects)
+        if subject:
+            out[int(number.group())] = (subject, str(item.get("reason", ""))[:120])
     return out
 
 
@@ -202,7 +222,7 @@ def assign_with_model(assistant: Any, rows: list[CourseRow], requirements: dict,
     gate = send_gate(payload, known)
     if gate:
         return {"status": "blocked", "gate": gate, "payload": payload}
-    valid_ids = {s["id"] for s in requirements["subjects"] if s.get("kind") != "exam"}
+    subjects = {s["id"]: s["name"] for s in requirements["subjects"] if s.get("kind") != "exam"}
     try:
         text, usage = assistant._chat(assistant.chat_model, [
             {"role": "system", "content": PLANNER_SYSTEM},
@@ -212,12 +232,14 @@ def assign_with_model(assistant: Any, rows: list[CourseRow], requirements: dict,
         return {"status": "error", "reason": type(exc).__name__, "payload": payload}
     from .ai_steps import parse_json
 
-    chosen = parse_assignments(parse_json(text), valid_ids | {"unknown"}, {r.n for r in open_rows})
+    chosen = parse_assignments(parse_json(text), subjects, {r.n for r in open_rows})
     for row in open_rows:
         subject, reason = chosen.get(row.n, ("unknown", ""))
         if subject != "unknown":
             row.subject, row.method, row.reason = subject, "ai", reason
-    return {"status": "done", "payload": payload, "usage": usage, "model": assistant.chat_model}
+    placed = sum(1 for r in open_rows if r.method == "ai")
+    return {"status": "done" if chosen else "unparseable", "payload": payload, "usage": usage,
+            "model": assistant.chat_model, "placed": placed, "sent": len(open_rows)}
 
 
 def summarise(rows: list[CourseRow], requirements: dict) -> tuple[list[dict], float, float]:
