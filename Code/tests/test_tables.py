@@ -107,7 +107,10 @@ def test_matching_table_reading_keeps_checked_twice(passages):
                            "Informatics")
     assert result["table_check"]["checks"][0]["verdict"] == "matches"
     assert result["verdict"] in {"verified", "check"}  # never lowered by a matching read
-    assert assistant.stats["second_looks"] == 0
+    # A table-only answer gets one wider look; here it finds only the same table, so the
+    # first answer stays.
+    assert assistant.stats["second_looks"] == 1
+    assert "30 ECTS" in result["answer"]
 
 
 def test_table_reader_can_be_switched_off(passages):
@@ -124,3 +127,26 @@ def test_parse_table_check_rejects_unknown_verdicts():
     assert ai_steps.parse_table_check(None) is None
     parsed = ai_steps.parse_table_check({"verdict": "DIFFERS", "table_says": "x" * 500})
     assert parsed["verdict"] == "differs" and len(parsed["table_says"]) == 240
+
+
+def test_table_only_answer_is_replaced_when_running_text_states_the_rule(passages):
+    table_passage = next(p for p in informatics(passages, 18) if p.table)
+    prose = next(p for p in informatics(passages, 14) if "comprises 25 ECTS" in p.text)
+
+    def answer(call):
+        system = call["messages"][0]["content"]
+        if system == ai_steps.TABLE_CHECK_SYSTEM:
+            return MATCHES
+        prompt = call["messages"][1]["content"] if len(call["messages"]) > 1 else ""
+        if isinstance(prompt, str) and "comprises 25 ECTS" in prompt:
+            return "The Master's thesis comprises 25 ECTS credits [S1]."
+        return "The thesis is worth 30 ECTS credits [S1]."
+
+    client = FakeClient(message=answer)
+    assistant = CourseAssistant(DATA, client=client, use_environment_key=False,
+                                vector_enabled=False, daily_budget_usd=None)
+    assistant.retrieve = lambda question, department, k=4, understood=None: (
+        ([table_passage] if k == 4 else [prose, table_passage]), "lexical", None)
+    result = assistant.ask("How many ECTS credits is the thesis worth?", "Informatics")
+    assert "25 ECTS" in result["answer"] and result["second_look"]
+    assert not result["sources"][0]["table"]

@@ -764,7 +764,11 @@ class CourseAssistant:
             review = base.get("review") or {}
             not_answered = review.get("status") == "done" and review["answers_question"] == "no"
             table_misread = bool(self.table_differs(base.get("table_check")))
-            if not _wide and base["mode"] == "llm" and (not_answered or table_misread):
+            # An answer resting only on flattened tables (e.g. a semester plan) gets one wider
+            # look too: the rule it reports is usually stated in running text elsewhere.
+            table_only = base["mode"] == "llm" and bool(base["sources"]) and all(
+                src.get("table") for src in base["sources"])
+            if not _wide and base["mode"] == "llm" and (not_answered or table_misread or table_only):
                 # Second look: search wider once before telling the student we failed, or
                 # when the page image shows the table was misread.
                 self.stats["second_looks"] += 1
@@ -772,6 +776,9 @@ class CourseAssistant:
                 wider_ok = (wider["mode"] == "llm"
                             and (wider.get("review") or {}).get("answers_question") != "no"
                             and not self.table_differs(wider.get("table_check")))
+                if table_only and not (not_answered or table_misread):
+                    # keep the table answer unless the wider look found running text
+                    wider_ok = wider_ok and not all(src.get("table") for src in wider["sources"])
                 if wider_ok:
                     return wider
                 if not_answered:
