@@ -196,7 +196,7 @@ def show_meta(result: dict) -> None:
         parts.append("also searched for " + ", ".join(f"<i>{html.escape(t)}</i>"
                                                        for t in result["searched_terms"][:8]))
     if result.get("second_look"):
-        parts.append("looked twice (wider search after the first answer missed)")
+        parts.append("looked twice (a wider search, because the first answer missed or rested only on a table)")
     cost = 0.0
     for usage in [result.get("usage"), (result.get("review") or {}).get("usage"),
                   (result.get("table_check") or {}).get("usage")]:
