@@ -30,6 +30,7 @@ from functools import lru_cache
 from hashlib import sha256
 from math import log
 from pathlib import Path
+import base64
 import json
 import os
 import re
@@ -41,8 +42,8 @@ from pypdf import PdfReader
 from . import ai_steps
 from .ai_steps import NO_EVIDENCE
 from .grounding import CITATION_RE, verify
-from .text_tools import (clean_sentence, content_terms, expand, glossary_words, inflections, numbers,
-                         sentences, stem, tokens)
+from .text_tools import (clean_sentence, content_terms, expand, glossary_words, inflections,
+                         looks_like_table, numbers, sentences, stem, tokens)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -72,6 +73,8 @@ EXPANSION_WEIGHT = 0.7
 MIN_COVERAGE = 0.35         # idf-weighted share of question terms found in best passage
 EXTRA_LINE_RATIO = 0.75     # extractive answer: extra lines must score >= 75% of the best
 BM25_K1, BM25_B = 1.5, 0.75
+TABLE_WEIGHT = float(os.getenv("UNIVERSITY_TABLE_WEIGHT", "0.6"))  # prose rules outrank table rows
+MAX_TABLE_CHECKS = 2        # page images re-read per answer
 
 DEFAULT_CHAT_MODEL = "gpt-4o-mini"
 DEFAULT_REVIEW_MODEL = "gpt-4.1-mini"      # a different model family member checks the answer
@@ -95,6 +98,7 @@ class Passage:
     document: str
     page: int | None
     text: str
+    table: bool = False      # flattened from a PDF table: rows/columns may be misaligned
 
 
 HYPHEN_BREAK_RE = re.compile(r"(?<=[a-zäöüß])-[ \t]*\n[ \t]*(?=[a-zäöüß])")
@@ -152,6 +156,7 @@ def load_passages(data_dir: Path) -> list[Passage]:
                     passages.append(Passage(
                         sha256(token.encode("utf-8")).hexdigest()[:16],
                         department, path.name, page, piece,
+                        table=page is not None and looks_like_table(piece),
                     ))
     return passages
 
@@ -233,6 +238,7 @@ class CourseAssistant:
         use_glossary: bool = True,
         ai_query: bool = True,
         second_reader: bool = True,
+        table_reader: bool | None = None,
         daily_budget_usd: float | None | str = "env",
     ) -> None:
         self.data_dir = Path(data_dir or ROOT / "data")
@@ -250,6 +256,9 @@ class CourseAssistant:
         self.vector_enabled = vector_enabled and self.client is not None
         self.ai_query = ai_query and self.client is not None
         self.second_reader = second_reader and self.client is not None
+        if table_reader is None:  # off for providers without image input (e.g. small local models)
+            table_reader = os.getenv("UNIVERSITY_TABLE_CHECK", "1").strip().lower() not in {"0", "off", "false"}
+        self.table_reader = table_reader and self.second_reader
         self.chat_model = os.getenv("UNIVERSITY_CHAT_MODEL", DEFAULT_CHAT_MODEL)
         self.review_model = os.getenv("UNIVERSITY_REVIEW_MODEL", DEFAULT_REVIEW_MODEL)
         self.fallback_model = os.getenv("UNIVERSITY_FALLBACK_MODEL") or None
@@ -394,6 +403,11 @@ class CourseAssistant:
                     score += weight * s * damp.get(original, 1.0)
                     covered.add(original)
             if score > 0:
+                if passage.table:
+                    # A flattened table row often repeats the words of a question next to a
+                    # semester total or subtotal; when running text states the same rule, it
+                    # should come first. Coverage (the evidence gate) is unchanged.
+                    score *= TABLE_WEIGHT
                 coverage = sum(weight_of[o] for o in covered) / total
                 results.append((passage, score, round(coverage, 4)))
         results.sort(key=lambda r: (-r[1], r[0].identifier))
@@ -529,13 +543,14 @@ class CourseAssistant:
     @staticmethod
     def _sources(selected: list[Passage]) -> list[dict]:
         return [{"id": f"S{i}", "document": p.document, "page": p.page,
-                 "department": p.department, "excerpt": p.text}
+                 "department": p.department, "excerpt": p.text, "table": p.table}
                 for i, p in enumerate(selected, start=1)]
 
     def _write(self, question: str, selected: list[Passage], language: str | None = None
                ) -> tuple[str | None, dict | None, Exception | None]:
         excerpts = "\n\n".join(
-            f"[S{i}] Document: {p.document}; page: {p.page or 'text file'}\n{p.text}"
+            f"[S{i}] Document: {p.document}; page: {p.page or 'text file'}"
+            f"{'; TABLE (flattened from a PDF table)' if p.table else ''}\n{p.text}"
             for i, p in enumerate(selected, start=1))
         target = ai_steps.language_name(language)
         messages = [
@@ -560,7 +575,9 @@ class CourseAssistant:
         if not (self.second_reader and self.ai_available):
             return None
         answer_sentences = [s for s in (sentences(answer) or [answer]) if s.strip()]
-        excerpts = "\n\n".join(f"[{s['id']}] page {s['page'] or '-'}\n{s['excerpt']}" for s in sources)
+        excerpts = "\n\n".join(
+            f"[{s['id']}] page {s['page'] or '-'}{' (TABLE, flattened from a PDF table)' if s.get('table') else ''}"
+            f"\n{s['excerpt']}" for s in sources)
         try:
             text, usage = self._chat(self.review_model, [
                 {"role": "system", "content": ai_steps.SECOND_READER_SYSTEM},
@@ -579,9 +596,67 @@ class CourseAssistant:
         self.stats["second_reads"] += 1
         return review
 
+    def _page_image(self, source: dict) -> str:
+        """The cited PDF page as a PNG data URL (no highlight: the model reads it fresh)."""
+        from .page_view import render_page
+
+        path = document_path(source["department"], source["document"], self.data_dir)
+        png = render_page(path, int(source["page"]), "", scale=1.5)
+        return "data:image/png;base64," + base64.b64encode(png).decode("ascii")
+
+    def table_check(self, question: str, answer: str, sources: list[dict]) -> dict | None:
+        """Re-read cited *table* pages from their image. Text extraction flattens tables, so
+        the second-reader model looks at the page itself and reads the row and column."""
+        tables = [s for s in sources if s.get("table") and s.get("page")
+                  and str(s.get("document", "")).lower().endswith(".pdf")][:MAX_TABLE_CHECKS]
+        if not tables or not (self.table_reader and self.ai_available):
+            return None
+        checks, usages = [], []
+        for source in tables:
+            claim = "\n".join(line for line in sentences(answer) or [answer]
+                              if f"[{source['id']}]" in line) or answer
+            try:
+                image = self._page_image(source)
+                text, usage = self._chat(self.review_model, [
+                    {"role": "system", "content": ai_steps.TABLE_CHECK_SYSTEM},
+                    {"role": "user", "content": [
+                        {"type": "text", "text": (
+                            f"QUESTION:\n{question}\n\nANSWER (cites page {source['page']}):\n"
+                            f"{CITATION_RE.sub('', claim).strip()}")},
+                        {"type": "image_url", "image_url": {"url": image, "detail": "high"}}]}],
+                    json_mode=True, max_tokens=250)
+            except Exception as exc:
+                checks.append({"source": source["id"], "page": source["page"],
+                               "verdict": "unavailable", "table_says": "",
+                               "reason": type(exc).__name__})
+                continue
+            usages.append(usage)
+            parsed = ai_steps.parse_table_check(ai_steps.parse_json(text))
+            checks.append({"source": source["id"], "page": source["page"],
+                           **(parsed or {"verdict": "unavailable", "table_says": "",
+                                         "reason": "unparseable"})})
+            self.stats["table_checks"] += 1
+        cost = sum((u.get("estimated_cost_usd") or 0.0) for u in usages)
+        return {"status": "done" if usages else "unavailable", "model": self.review_model,
+                "checks": checks,
+                "usage": {"model": self.review_model,
+                          "prompt_tokens": sum(u["prompt_tokens"] for u in usages),
+                          "completion_tokens": sum(u["completion_tokens"] for u in usages),
+                          "estimated_cost_usd": round(cost, 8) if usages else None}}
+
     @staticmethod
-    def verdict(grounding: dict | None, review: dict | None) -> tuple[str, str]:
-        """Combine the lexical screen and the second reader into one student-facing label."""
+    def table_differs(table: dict | None) -> dict | None:
+        """The first table reading that disagrees with the answer, if any."""
+        for check in (table or {}).get("checks", []):
+            if check.get("verdict") == "differs":
+                return check
+        return None
+
+    @classmethod
+    def verdict(cls, grounding: dict | None, review: dict | None,
+                table: dict | None = None) -> tuple[str, str]:
+        """Combine the lexical screen, the second reader and the table re-read into one
+        student-facing label."""
         lexical_ok = bool(grounding) and grounding.get("verdict") == "passed"
         if review and review.get("status") == "done":
             rows = [r["verdict"] for r in review["sentences"]]
@@ -594,6 +669,11 @@ class CourseAssistant:
                 return "not_answered", "The second reader found that the cited pages do not answer this question."
             if "contradicted" in rows:
                 return "contradicted", "The second reader found a statement that the cited page contradicts."
+            differs = cls.table_differs(table)
+            if differs:
+                said = f" It reads: {differs['table_says']}." if differs.get("table_says") else ""
+                return "check", (f"Read from the image of page {differs['page']}, the table does "
+                                 f"not match this answer.{said} Check the page.")
             if review["answers_question"] == "partly" or "not_in_source" in rows or not lexical_ok:
                 return "check", "Partly confirmed: check the highlighted sentences against the pages."
             return "verified", "Both checks passed: every sentence matches its cited page."
@@ -620,8 +700,11 @@ class CourseAssistant:
         cited_sources = [s for i, s in enumerate(sources, start=1) if i in citations]
         grounding = verify(answer, excerpt_by_number)
         review = self.second_read(question, answer, cited_sources)
+        table = None
+        if not review or review.get("answers_question") != "no":
+            table = self.table_check(question, answer, cited_sources)
         base.update({"answer": answer, "mode": "llm", "sources": cited_sources,
-                     "grounding": grounding, "review": review})
+                     "grounding": grounding, "review": review, "table_check": table})
         return base
 
     def ask(self, question: str, department: str, _wide: bool = False) -> dict[str, Any]:
@@ -652,6 +735,7 @@ class CourseAssistant:
             "answer": NO_EVIDENCE,
             "grounding": None,
             "review": None,
+            "table_check": None,
             "verdict": "abstained",
             "verdict_text": "The documents do not cover this question, so nothing was generated.",
             "usage": None,
@@ -678,17 +762,25 @@ class CourseAssistant:
         else:
             base = self._model_answer(question, department, selected, base)
             review = base.get("review") or {}
-            if (not _wide and base["mode"] == "llm" and review.get("status") == "done"
-                    and review["answers_question"] == "no"):
-                # Second look: search wider once before telling the student we failed.
+            not_answered = review.get("status") == "done" and review["answers_question"] == "no"
+            table_misread = bool(self.table_differs(base.get("table_check")))
+            if not _wide and base["mode"] == "llm" and (not_answered or table_misread):
+                # Second look: search wider once before telling the student we failed, or
+                # when the page image shows the table was misread.
                 self.stats["second_looks"] += 1
                 wider = self.ask(question, department, _wide=True)
-                if wider["mode"] == "llm" and (wider.get("review") or {}).get("answers_question") != "no":
+                wider_ok = (wider["mode"] == "llm"
+                            and (wider.get("review") or {}).get("answers_question") != "no"
+                            and not self.table_differs(wider.get("table_check")))
+                if wider_ok:
                     return wider
-                base = wider if wider["mode"] in {"llm", "abstained"} else base
+                if not_answered:
+                    base = wider if wider["mode"] in {"llm", "abstained"} else base
+                # a misread table keeps its first answer, labelled "check the page"
 
         if base["mode"] in {"llm", "extractive"}:
-            base["verdict"], base["verdict_text"] = self.verdict(base["grounding"], base.get("review"))
+            base["verdict"], base["verdict_text"] = self.verdict(
+                base["grounding"], base.get("review"), base.get("table_check"))
         elif base["mode"] == "abstained":
             base["verdict"] = "abstained"
         else:
