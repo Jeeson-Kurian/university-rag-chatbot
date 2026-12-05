@@ -80,6 +80,7 @@ try:
                 page.get_by_text("How this answer was checked").first.click()
                 page.wait_for_timeout(800)
 
+        step("00_first_screen", lambda: None)
         thesis = "How many ECTS credits does the Master's thesis comprise?"
         step("01_ask_answer_with_page", lambda: ask(thesis))
         step("02_how_it_was_checked", lambda: ask(thesis, expand_checks=True))
@@ -106,6 +107,26 @@ try:
         def about():
             tab("How it works · limits")
         step("07_how_it_works", about)
+
+        def planner_protect():
+            tab("Plan my studies")
+            page.get_by_role("button", name="Load the fictional sample transcript").click()
+            page.wait_for_timeout(1500)
+            expect(page.get_by_text("What the AI receives").first).to_be_visible(timeout=60000)
+        step("08_planner_your_data_stays_here", planner_protect)
+
+        def planner_progress():
+            page.get_by_role("button", name="Check my progress").click()
+            page.wait_for_timeout(1000)
+            expect(page.get_by_text("Credits counted").first).to_be_visible(timeout=120000)
+            page.wait_for_timeout(2000)
+        step("09_planner_progress", planner_progress)
+
+        def table_reread():
+            tab("Ask a question")
+            choose("Informatics (Master)")
+            ask("Quanti crediti ECTS vale la tesi magistrale in Informatica?", expand_checks=True)
+        step("10_italian_informatics_thesis", table_reread)
         browser.close()
 finally:
     server.terminate()

@@ -9,15 +9,15 @@ Questions were drafted with an AI assistant (Claude) from the four curriculum fi
 | System | Hit@1 | Hit@4 | MRR@4 | Evidence keyword@4 | False abstention | Correct abstention |
 |---|---|---|---|---|---|---|
 | legacy_baseline | 64.4% | 91.1% | 0.756 | 88.9% | 2.2% | 37.5% |
-| bm25_no_glossary | 66.7% | 88.9% | 0.778 | 88.9% | 6.7% | 100.0% |
-| course_compass_v3 | 73.3% | 97.8% | 0.850 | 97.8% | 0.0% | 100.0% |
+| bm25_no_glossary | 73.3% | 86.7% | 0.800 | 88.9% | 6.7% | 100.0% |
+| course_compass_v3 | 80.0% | 97.8% | 0.878 | 100.0% | 0.0% | 100.0% |
 
 ## Course Compass v3 by question type
 
 | Type | n | Hit@4 | False abstention | Correct abstention |
 |---|---|---|---|---|
-| cross_lingual | 5 | 80.0% | 0.0% | - |
-| factoid | 37 | 100.0% | 0.0% | - |
+| cross_lingual | 5 | 100.0% | 0.0% | - |
+| factoid | 37 | 97.3% | 0.0% | - |
 | german_question | 3 | 100.0% | 0.0% | - |
 | unanswerable | 8 | - | - | 100.0% |
 
@@ -28,19 +28,19 @@ Questions were drafted with an AI assistant (Claude) from the four curriculum fi
 | 0.0 | 97.8% | 0.0% | 37.5% |
 | 0.2 | 97.8% | 0.0% | 62.5% |
 | 0.35 | 97.8% | 0.0% | 100.0% |
-| 0.5 | 95.6% | 4.4% | 100.0% |
-| 0.6 | 86.7% | 13.3% | 100.0% |
-| 0.7 | 75.6% | 24.4% | 100.0% |
+| 0.5 | 91.1% | 6.7% | 100.0% |
+| 0.6 | 82.2% | 15.6% | 100.0% |
+| 0.7 | 71.1% | 26.7% | 100.0% |
 
 ## Free extractive answers (no model provider)
 
 - Answerable questions answered: 45
-- Evidence keyword appears in the extractive answer: 82.2%
-- Grounding screen passed: 97.8%
+- Evidence keyword appears in the extractive answer: 80.0%
+- Grounding screen passed: 100.0%
 
 ## Remaining failures (v3)
 
-- `en-04` (cross_lingual): expected page not in top 4
+- `bu-05` (factoid): expected page not in top 4
 
 ## Held-out set, free mode (frozen before any system ran on it)
 
@@ -48,7 +48,7 @@ Questions were drafted with an AI assistant (Claude) from the four curriculum fi
 
 | Hit@4 | MRR@4 | False abstention | Correct abstention | Keyword in copied answer |
 |---|---|---|---|---|
-| 35.0% | 0.258 | 65.0% | 83.3% | 10.0% |
+| 35.0% | 0.267 | 65.0% | 83.3% | 10.0% |
 
 | Type | n | Hit@4 | False abstention |
 |---|---|---|---|

@@ -1,0 +1,84 @@
+{
+  "programme": "Informatics",
+  "curriculum": "EN_MA_Informatics.pdf",
+  "total_ects": 120,
+  "note": "Subjects and credits from Table 1 and Sections 8-16 of the curriculum. Every number is checked against the quoted page by Code/tests/test_planner.py.",
+  "subjects": [
+    {
+      "id": "required",
+      "name": "Required subjects",
+      "ects": 34,
+      "kind": "fixed_courses",
+      "evidence": [{"document": "EN_MA_Informatics.pdf", "page": 11,
+                    "quote": "Students must complete a total of 34 ECTS credits in the required subjects"}],
+      "courses": [
+        {"code": "1.1", "title": "Data Engineering", "ects": 4},
+        {"code": "1.2", "title": "Distributed Computing Infrastructures", "ects": 4},
+        {"code": "1.3", "title": "Advanced Software Engineering", "ects": 4},
+        {"code": "1.4", "title": "Artificial Intelligence & Machine Learning", "ects": 4},
+        {"code": "1.5", "title": "Compiler Construction", "ects": 6},
+        {"code": "2.1", "title": "Scientific Writing", "ects": 4},
+        {"code": "2.2", "title": "Technology Assessment", "ects": 4},
+        {"code": "2.3", "title": "Reflecting on the Limits of Formal Sciences", "ects": 4, "alternative": "or a course from the elective programme in Feminist Science/Gender Studies"}
+      ],
+      "courses_evidence": {"document": "EN_MA_Informatics.pdf", "page": 12}
+    },
+    {
+      "id": "specialist_subject",
+      "name": "Guided electives: specialist subject",
+      "ects": 32,
+      "kind": "elective",
+      "description": "One specialist subject (Artificial Intelligence, Business Information Systems, Data Science and Engineering, Distributed Systems, Human-Computer Interaction, Information and System Security, Multimedia Systems or Software Engineering): one seminar, further courses from it, and further courses from it or other specialist subjects.",
+      "evidence": [{"document": "EN_MA_Informatics.pdf", "page": 12,
+                    "quote": "A total of 32 ECTS credits must be completed in guided electives"}],
+      "courses": []
+    },
+    {
+      "id": "open_electives",
+      "name": "Optional subjects (open electives)",
+      "ects": 6,
+      "kind": "elective",
+      "description": "Any course from recognised universities.",
+      "evidence": [{"document": "EN_MA_Informatics.pdf", "page": 13,
+                    "quote": "Students are required to complete 6 ECTS credits in open electives"}],
+      "courses": []
+    },
+    {
+      "id": "project_or_supplementary",
+      "name": "Project (Study Variant I) or supplementary subject (Study Variant II)",
+      "ects": 18,
+      "kind": "elective",
+      "description": "Variant I: a relevant internship or project with report (17) plus the Cross Project Review (1). Variant II: STEM courses agreed with the Programme Director.",
+      "evidence": [{"document": "EN_MA_Informatics.pdf", "page": 13,
+                    "quote": "natural sciences, technology) totalling 18 ECTS credits"},
+                   {"document": "EN_MA_Informatics.pdf", "page": 15,
+                    "quote": "17 ECTS credits are allocated to the internship including the internship report"}],
+      "courses": [
+        {"code": "12", "title": "Project / internship (incl. report)", "ects": 17},
+        {"code": "12", "title": "Cross Project Review", "ects": 1}
+      ]
+    },
+    {
+      "id": "thesis",
+      "name": "Master's thesis and research seminar",
+      "ects": 27,
+      "parts": [25, 2],
+      "kind": "thesis",
+      "evidence": [{"document": "EN_MA_Informatics.pdf", "page": 14,
+                    "quote": "The Master's thesis comprises 25 ECTS credits. In relation to the Master's thesis, the research seminar (2 ECTS credits)"}],
+      "courses": [
+        {"code": "14", "title": "Master's thesis", "ects": 25},
+        {"code": "15", "title": "Research seminar", "ects": 2}
+      ]
+    },
+    {
+      "id": "final_exam",
+      "name": "Final overall examination",
+      "ects": 3,
+      "kind": "exam",
+      "evidence": [{"document": "EN_MA_Informatics.pdf", "page": 10,
+                    "quote": "Final overall examination 3 Total: 120"}],
+      "courses": [{"code": "16", "title": "Final overall examination", "ects": 3}]
+    }
+  ]
+}

@@ -16,9 +16,9 @@
     "bm25_no_glossary": {
       "answerable": 45,
       "unanswerable": 8,
-      "hit_at_1": 0.667,
-      "hit_at_4": 0.889,
-      "mrr_at_4": 0.778,
+      "hit_at_1": 0.733,
+      "hit_at_4": 0.867,
+      "mrr_at_4": 0.8,
       "evidence_keyword_at_4": 0.889,
       "false_abstention_rate": 0.067,
       "abstention_accuracy": 1.0
@@ -26,10 +26,10 @@
     "course_compass_v3": {
       "answerable": 45,
       "unanswerable": 8,
-      "hit_at_1": 0.733,
+      "hit_at_1": 0.8,
       "hit_at_4": 0.978,
-      "mrr_at_4": 0.85,
-      "evidence_keyword_at_4": 0.978,
+      "mrr_at_4": 0.878,
+      "evidence_keyword_at_4": 1.0,
       "false_abstention_rate": 0.0,
       "abstention_accuracy": 1.0
     }
@@ -39,18 +39,18 @@
       "answerable": 5,
       "unanswerable": 0,
       "hit_at_1": 0.6,
-      "hit_at_4": 0.8,
-      "mrr_at_4": 0.65,
-      "evidence_keyword_at_4": 0.8,
+      "hit_at_4": 1.0,
+      "mrr_at_4": 0.7,
+      "evidence_keyword_at_4": 1.0,
       "false_abstention_rate": 0.0,
       "abstention_accuracy": 0.0
     },
     "factoid": {
       "answerable": 37,
       "unanswerable": 0,
-      "hit_at_1": 0.757,
-      "hit_at_4": 1.0,
-      "mrr_at_4": 0.878,
+      "hit_at_1": 0.838,
+      "hit_at_4": 0.973,
+      "mrr_at_4": 0.905,
       "evidence_keyword_at_4": 1.0,
       "false_abstention_rate": 0.0,
       "abstention_accuracy": 0.0
@@ -97,37 +97,37 @@
     },
     {
       "min_coverage": 0.5,
-      "hit_at_4": 0.956,
-      "false_abstention_rate": 0.044,
+      "hit_at_4": 0.911,
+      "false_abstention_rate": 0.067,
       "abstention_accuracy": 1.0
     },
     {
       "min_coverage": 0.6,
-      "hit_at_4": 0.867,
-      "false_abstention_rate": 0.133,
+      "hit_at_4": 0.822,
+      "false_abstention_rate": 0.156,
       "abstention_accuracy": 1.0
     },
     {
       "min_coverage": 0.7,
-      "hit_at_4": 0.756,
-      "false_abstention_rate": 0.244,
+      "hit_at_4": 0.711,
+      "false_abstention_rate": 0.267,
       "abstention_accuracy": 1.0
     }
   ],
   "extractive_answers": {
     "answers": 45,
-    "keyword_in_extractive_answer": 0.822,
-    "grounding_passed": 0.978
+    "keyword_in_extractive_answer": 0.8,
+    "grounding_passed": 1.0
   },
   "v3_failures": [
     {
-      "id": "en-04",
-      "kind": "cross_lingual",
+      "id": "bu-05",
+      "kind": "factoid",
       "language": "en",
       "answerable": true,
       "abstained": false,
       "hit_rank": null,
-      "keyword_in_top4": false
+      "keyword_in_top4": true
     }
   ],
   "heldout_free_mode": {
@@ -136,7 +136,7 @@
       "unanswerable": 6,
       "hit_at_1": 0.2,
       "hit_at_4": 0.35,
-      "mrr_at_4": 0.258,
+      "mrr_at_4": 0.267,
       "evidence_keyword_at_4": 0.35,
       "false_abstention_rate": 0.65,
       "abstention_accuracy": 0.833
@@ -177,7 +177,7 @@
         "unanswerable": 0,
         "hit_at_1": 0.375,
         "hit_at_4": 0.75,
-        "mrr_at_4": 0.521,
+        "mrr_at_4": 0.542,
         "evidence_keyword_at_4": 0.75,
         "false_abstention_rate": 0.25,
         "abstention_accuracy": 0.0
@@ -248,7 +248,7 @@
       "language": "en",
       "answerable": true,
       "abstained": false,
-      "hit_rank": 2,
+      "hit_rank": 1,
       "keyword_in_top4": true
     },
     {
@@ -365,7 +365,7 @@
       "language": "en",
       "answerable": true,
       "abstained": false,
-      "hit_rank": 2,
+      "hit_rank": 1,
       "keyword_in_top4": true
     },
     {
@@ -383,7 +383,7 @@
       "language": "en",
       "answerable": true,
       "abstained": false,
-      "hit_rank": 2,
+      "hit_rank": 1,
       "keyword_in_top4": true
     },
     {
@@ -464,7 +464,7 @@
       "language": "en",
       "answerable": true,
       "abstained": false,
-      "hit_rank": 2,
+      "hit_rank": null,
       "keyword_in_top4": true
     },
     {
@@ -482,7 +482,7 @@
       "language": "en",
       "answerable": true,
       "abstained": false,
-      "hit_rank": 1,
+      "hit_rank": 2,
       "keyword_in_top4": true
     },
     {
@@ -518,7 +518,7 @@
       "language": "en",
       "answerable": true,
       "abstained": false,
-      "hit_rank": 2,
+      "hit_rank": 1,
       "keyword_in_top4": true
     },
     {
@@ -563,8 +563,8 @@
       "language": "en",
       "answerable": true,
       "abstained": false,
-      "hit_rank": null,
-      "keyword_in_top4": false
+      "hit_rank": 4,
+      "keyword_in_top4": true
     },
     {
       "id": "en-05",
@@ -686,7 +686,7 @@
       "id": "ai-02",
       "mode": "extractive",
       "keyword_in_answer": true,
-      "grounding": "flagged"
+      "grounding": "passed"
     },
     {
       "id": "ai-03",
@@ -805,7 +805,7 @@
     {
       "id": "in-09",
       "mode": "extractive",
-      "keyword_in_answer": true,
+      "keyword_in_answer": false,
       "grounding": "passed"
     },
     {

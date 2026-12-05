@@ -55,6 +55,14 @@ Optional: FastAPI JSON service (port 8000), same engine.
    `examples` are the clickable sample questions in the UI (up to 3, optional).
 3. Run the checks (section 4). `test_programmes.py` fails if a folder or an entry is missing.
 
+**Study planner for a programme (optional).** The *Plan my studies* tab appears for every
+programme with a `data/<Id>/requirements.json` (see `data/AIandCybersecurity/requirements.json`).
+Each subject lists its credits, the curriculum courses that belong to it, and at least one
+`evidence` quote copied from a curriculum page. `Code/tests/test_planner.py` checks that every
+quote is on its page, that every credit number is in a quote, and that the subjects add up to
+the programme total, so a mistyped number fails the checks. When the curriculum changes, update
+the quotes and numbers together.
+
 **German-only curricula.** English questions are matched to German pages through two
 mechanisms. First, the AI step translates the question's terms. Second, a built-in
 English↔German glossary (`_RAW_GLOSSARY` in `Code/text_tools.py`) does the same in free mode.
@@ -77,6 +85,8 @@ If a common term is missing from the glossary, add a line in the same format, fo
 | `UNIVERSITY_DATA_DIR` | `./data` | Document folder, if mounted elsewhere |
 | `UNIVERSITY_CACHE_DIR` | `./.cache` | Embedding cache. Safe to delete; it is rebuilt automatically. |
 | `UNIVERSITY_API_URL` | – | Makes the UI call the FastAPI service instead of running in-process |
+| `UNIVERSITY_TABLE_WEIGHT` | `0.6` | Ranking weight of passages flattened from PDF tables (1 = no preference for running text) |
+| `UNIVERSITY_TABLE_CHECK` | `1` | Re-read cited table pages from the page image. Set `0` for models without image input (e.g. small local models) |
 
 ### Run on university hardware (no external AI provider)
 
@@ -172,9 +182,11 @@ python scripts/evaluate.py              # offline retrieval evaluation; fails be
 |---|---|
 | `data/programmes.json` | List of programmes (the only file most maintainers edit) |
 | `Code/course_core.py` | Loading documents, search, evidence gate, answering, caching, budget |
-| `Code/ai_steps.py` | The prompts for the three AI steps |
+| `Code/ai_steps.py` | The prompts for the AI steps (understand, answer, second reader, table re-read, compare) |
 | `Code/grounding.py` | Deterministic check of citations and numbers |
 | `Code/text_tools.py` | Tokeniser, stemming, English↔German glossary |
 | `Code/page_view.py` | Highlighted PDF page images |
+| `Code/planner.py` / `Code/privacy.py` | Study planner / personal-data removal and send check |
+| `data/<Id>/requirements.json` | A programme's subjects and credits for the planner, each quoted from its page |
 | `Code/main.py` / `streamlit_app.py` | JSON API / web interface |
 | `eval/`, `scripts/` | Question sets, evaluation and benchmark scripts |

@@ -29,6 +29,7 @@ jobs:
       OPENAI_BASE_URL: http://127.0.0.1:11434/v1
       OPENAI_API_KEY: ollama            # placeholder; Ollama ignores it
       UNIVERSITY_CHAT_MODEL: qwen2.5:7b-instruct
+      UNIVERSITY_TABLE_CHECK: "0"   # llama3.1:8b has no image input
       UNIVERSITY_REVIEW_MODEL: llama3.1:8b   # a different model family checks the answer
       UNIVERSITY_EMBEDDING_MODEL: nomic-embed-text
       UNIVERSITY_TIMEOUT_S: "900"       # CPU inference is slow; a GPU needs seconds

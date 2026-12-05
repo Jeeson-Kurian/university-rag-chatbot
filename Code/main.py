@@ -28,6 +28,7 @@ class SourceReference(BaseModel):
     page: int | None
     department: str
     excerpt: str
+    table: bool = False
 
 
 class QueryResponse(BaseModel):
@@ -40,6 +41,7 @@ class QueryResponse(BaseModel):
     warning: str | None = None
     grounding: dict[str, Any] | None = None
     review: dict[str, Any] | None = None
+    table_check: dict[str, Any] | None = None
     verdict: str | None = None
     verdict_text: str | None = None
     searched_terms: list[str] = []
