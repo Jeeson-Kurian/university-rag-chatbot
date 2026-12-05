@@ -707,7 +707,8 @@ class CourseAssistant:
                      "grounding": grounding, "review": review, "table_check": table})
         return base
 
-    def ask(self, question: str, department: str, _wide: bool = False) -> dict[str, Any]:
+    def ask(self, question: str, department: str, _wide: bool = False,
+            _prose_only: bool = False) -> dict[str, Any]:
         question = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", question).strip()
         if not 4 <= len(question) <= 800:
             raise ValueError("Question must be between 4 and 800 characters.")
@@ -725,6 +726,10 @@ class CourseAssistant:
         understood = self.understand(question) if use_ai else {}
         k = WIDE_K if _wide else TOP_K
         selected, retrieval_mode, warning = self.retrieve(question, department, k, understood)
+        if _prose_only and any(not p.table for p in selected):
+            # The first answer rested only on table rows: this look reads running text only,
+            # where curricula state their rules.
+            selected = [p for p in selected if not p.table]
         base: dict[str, Any] = {
             "question": question,
             "department": department,
@@ -772,7 +777,8 @@ class CourseAssistant:
                 # Second look: search wider once before telling the student we failed, or
                 # when the page image shows the table was misread.
                 self.stats["second_looks"] += 1
-                wider = self.ask(question, department, _wide=True)
+                prose_only = table_only and not (not_answered or table_misread)
+                wider = self.ask(question, department, _wide=True, _prose_only=prose_only)
                 wider_ok = (wider["mode"] == "llm"
                             and (wider.get("review") or {}).get("answers_question") != "no"
                             and not self.table_differs(wider.get("table_check")))
@@ -783,11 +789,17 @@ class CourseAssistant:
                     return wider
                 if not_answered:
                     base = wider if wider["mode"] in {"llm", "abstained"} else base
+                elif prose_only:
+                    base["table_only"] = True     # the running text did not confirm it
                 # a misread table keeps its first answer, labelled "check the page"
 
         if base["mode"] in {"llm", "extractive"}:
             base["verdict"], base["verdict_text"] = self.verdict(
                 base["grounding"], base.get("review"), base.get("table_check"))
+            if base.get("table_only") and base["verdict"] == "verified":
+                base["verdict"], base["verdict_text"] = "check", (
+                    "This answer rests only on a table row (such as a semester plan), and no "
+                    "running text confirmed it. Check the page.")
         elif base["mode"] == "abstained":
             base["verdict"] = "abstained"
         else:

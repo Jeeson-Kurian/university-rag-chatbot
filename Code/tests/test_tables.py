@@ -111,6 +111,8 @@ def test_matching_table_reading_keeps_checked_twice(passages):
     # first answer stays.
     assert assistant.stats["second_looks"] == 1
     assert "30 ECTS" in result["answer"]
+    # ... but an answer that rests on a table row alone is never labelled "checked twice".
+    assert result["verdict"] == "check" and result.get("table_only")
 
 
 def test_table_reader_can_be_switched_off(passages):
@@ -150,3 +152,32 @@ def test_table_only_answer_is_replaced_when_running_text_states_the_rule(passage
     result = assistant.ask("How many ECTS credits is the thesis worth?", "Informatics")
     assert "25 ECTS" in result["answer"] and result["second_look"]
     assert not result["sources"][0]["table"]
+
+
+def test_the_wider_look_after_a_table_only_answer_reads_running_text_only(passages):
+    """The supplementary-subject case: the semester plan says 12 (1st semester) + 6 (2nd);
+    the rule in running text says 18. Given both again, the model would repeat the table."""
+    table_passage = next(p for p in informatics(passages, 18) if p.table)
+    prose = next(p for p in informatics(passages, 13) if "totalling 18 ECTS" in p.text)
+    prompts = []
+
+    def answer(call):
+        system = call["messages"][0]["content"]
+        if system == ai_steps.TABLE_CHECK_SYSTEM:
+            return MATCHES
+        prompt = call["messages"][1]["content"] if len(call["messages"]) > 1 else ""
+        if system == ai_steps.ANSWER_SYSTEM:
+            prompts.append(prompt)
+        if isinstance(prompt, str) and "TABLE" in prompt:
+            return "The supplementary subject requires 12 ECTS credits [S1]."
+        return "The supplementary subject totals 18 ECTS credits [S1]."
+
+    client = FakeClient(message=answer)
+    assistant = CourseAssistant(DATA, client=client, use_environment_key=False,
+                                vector_enabled=False, daily_budget_usd=None)
+    assistant.retrieve = lambda question, department, k=4, understood=None: (
+        ([table_passage] if k == 4 else [table_passage, prose]), "lexical", None)
+    result = assistant.ask("How many ECTS credits does the supplementary subject require?",
+                           "Informatics")
+    assert "18 ECTS" in result["answer"] and result["second_look"]
+    assert "TABLE" not in prompts[-1]
