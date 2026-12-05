@@ -1,0 +1,48 @@
+TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_text("How this answer was checked").first
+
+
+Skip to main content
+🧭 Course Compass
+
+Curriculum answers you can check. Every answer shows the page it came from, and the assistant says so when the documents don't cover your question.
+
+📄 Every answer opens its PDF page, highlighted
+○ Refuses instead of guessing
+🔒 Study planner: personal data removed before any AI call
+📄
+
+Free mode: no AI key is configured, so answers are sentences copied from the documents and nothing is generated.
+
+keyboard_arrow_right
+
+What the labels mean
+
+Ask a question
+
+Plan my studies
+
+Compare programmes
+
+How it works · limits
+
+Your programme
+
+Try:
+
+How many hours must the internship last?
+
+Which specialisation subjects can I choose?
+
+Can I take the thesis defence online?
+
+Your question
+
+Find the answer
+
+○ Not in the documents
+
+The documents do not cover this question, so nothing was generated.
+
+I cannot find this information in the selected university documents.
