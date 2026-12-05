@@ -534,7 +534,7 @@ class CourseAssistant:
         # An extra line must either cover the question words of the best line (all but the
         # least informative one) or add a question word the best line lacks; so a thesis
         # question does not also return the degree total, but "seminar" can complete a list.
-        required = set(sorted(top_cover, key=bm25.idf)[1:])
+        required = set(sorted(top_cover, key=lambda t: (bm25.idf(t), t))[1:])
         lines = [f"- {text} [S{idx}]" for score, idx, text, cover in scored
                  if text and score >= EXTRA_LINE_RATIO * top_score
                  and (required <= cover or cover - top_cover)]
