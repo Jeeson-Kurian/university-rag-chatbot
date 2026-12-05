@@ -129,17 +129,18 @@ def ai_plan(reply, programme="AIandCybersecurity"):
 
 
 def test_model_sees_only_titles_and_credits_and_its_choices_are_validated():
+    # The model sees the open courses numbered 1..3 (rows 11, 12 and 14 of the transcript).
     reply = json.dumps({"assignments": [
-        {"n": 11, "subject": "specialisation", "reason": "robotics, AI application"},
-        {"n": 12, "subject": "specialisation", "reason": "advanced AI"},
-        {"n": 14, "subject": "made_up_subject", "reason": "x"},
-        {"n": 1, "subject": "open_electives", "reason": "not an open row"},
+        {"n": 1, "subject": "specialisation", "reason": "robotics, AI application"},
+        {"n": 2, "subject": "specialisation", "reason": "advanced AI"},
+        {"n": 3, "subject": "made_up_subject", "reason": "x"},
+        {"n": 4, "subject": "open_electives", "reason": "not a course that was sent"},
     ]})
     result, client = ai_plan(reply)
     sent = client.step_calls(planner.PLANNER_SYSTEM)[0]["messages"][1]["content"]
     for secret in ["Maria", "Beispiel", "12345678", "14.03.2000", "Musterstraße", "sehr gut", "623.4"]:
         assert secret not in sent, secret
-    assert "11. Mobile Robots (6 ECTS)" in sent
+    assert "1. Mobile Robots (6 ECTS)" in sent and "3. Spanish A1 (4 ECTS)" in sent
     assert "Applied Cryptography" not in sent           # failed: not counted, not sent
     rows = {r.n: r for r in result.rows}
     assert rows[11].subject == "specialisation" and rows[11].method == "ai"

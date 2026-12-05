@@ -19,6 +19,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 from typing import Any
 
 from .privacy import Finding, redact, send_gate
@@ -160,8 +161,9 @@ def match_by_title(rows: list[CourseRow], requirements: dict) -> None:
 
 
 def model_payload(rows: list[CourseRow]) -> str:
-    """The only text about the student that can reach the model: titles and credits."""
-    return "\n".join(f"{r.n}. {r.title} ({r.ects:g} ECTS)" for r in rows)
+    """The only text about the student that can reach the model: titles and credits, numbered
+    1..k in this list (models tend to renumber lists that do not start at 1)."""
+    return "\n".join(f"{i}. {r.title} ({r.ects:g} ECTS)" for i, r in enumerate(rows, start=1))
 
 
 def subjects_brief(requirements: dict) -> str:
@@ -232,9 +234,11 @@ def assign_with_model(assistant: Any, rows: list[CourseRow], requirements: dict,
         return {"status": "error", "reason": type(exc).__name__, "payload": payload}
     from .ai_steps import parse_json
 
-    chosen = parse_assignments(parse_json(text), subjects, {r.n for r in open_rows})
-    for row in open_rows:
-        subject, reason = chosen.get(row.n, ("unknown", ""))
+    chosen = parse_assignments(parse_json(text), subjects, set(range(1, len(open_rows) + 1)))
+    if not chosen:
+        print(f"[planner] unusable model reply: {text[:400]!r}", file=sys.stderr, flush=True)
+    for i, row in enumerate(open_rows, start=1):
+        subject, reason = chosen.get(i, ("unknown", ""))
         if subject != "unknown":
             row.subject, row.method, row.reason = subject, "ai", reason
     placed = sum(1 for r in open_rows if r.method == "ai")
