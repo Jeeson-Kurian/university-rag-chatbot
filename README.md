@@ -1,10 +1,15 @@
 # 🧭 Course Compass
 
-**Ask your curriculum in any language. Get the answer, the page that proves it, and a second AI that checks it.**
+**An evidence-checked AI layer for official documents. First use case: university curricula.**
 
-AI OpenBuild 2026 · SLAY HACKS 2026 · University of Klagenfurt curricula · student prototype, not an official university service
+Ask in any language and get the answer, the PDF page that proves it, and a second AI that checks it,
+or an honest *not in the documents*. Paste your transcript and see what you still need, with your
+personal data removed before any AI call. Swap the PDFs and it works for any university, or for any
+official rules (visa, tax, insurance).
 
-> **Live demo:** https://aau-course-compass.streamlit.app · **Evaluation:** [`eval/`](eval/) · **Limits:** [below](#limitations)
+![Course Compass in six steps: answer with citation, highlighted page, second-AI check, refusal, privacy-first planner, credits still needed](docs/submission/course_compass_demo.gif)
+
+**[Live demo](https://aau-course-compass.streamlit.app)** · **[Demo video (2 min)](docs/submission/Course_Compass_SLAY_HACKS_demo.mp4)** · **[Results](#results)** · **[Limits](#limitations)** · AI OpenBuild 2026 · SLAY HACKS 2026 · student prototype, not an official university service
 
 ---
 
@@ -12,8 +17,8 @@ AI OpenBuild 2026 · SLAY HACKS 2026 · University of Klagenfurt curricula · st
 
 | | |
 |---|---|
-| **Tables are re-read from the page image.** PDF tables lose their layout in text extraction, so a number can land in the wrong row; this was the main source of wrong *checked twice* answers. Table passages are now detected and ranked below running text. When an answer cites a table page, the second-reader model looks at the *image* of the page. An answer that rests only on tables gets one wider search for the rule in running text. | ![Italian question, Informatics: 25 ECTS from the rule on page 14 after a wider look](docs/submission/screenshots/10_italian_informatics_thesis.png) |
-| **Study planner: "what do I still need?"** Paste a transcript. Name, student number, birth date, address and e-mail are removed in the app *before* any AI call, and a send check re-tests the exact text. The AI sees course titles and credits only, and only for courses that do not match a curriculum course by title. Every requirement is counted in code against the curriculum page that sets it. The privacy design comes from the author's [BriefSafe](https://github.com/Jeeson-Kurian/BreifSafe). | ![Your data stays here: removed values highlighted, the exact AI payload, send check passed](docs/submission/screenshots/08_planner_your_data_stays_here.png) |
+| **Tables are re-read from the page image.** PDF tables lose their layout in text extraction, so a number can land in the wrong row; this was the main source of wrong *checked twice* answers. Table passages are now detected and ranked below running text. When an answer cites a table page, the second-reader model looks at the *image* of the page. An answer that rests only on table rows gets one wider search that reads running text only; if running text does not confirm it, it is never labelled *checked twice*. | ![Italian question, Informatics: 25 ECTS from the rule on page 14 after a wider look](docs/submission/screenshots/10_italian_informatics_thesis.png) |
+| **Study planner: "what do I still need?"** Paste a transcript. Name, student number, birth date, address and e-mail are removed in the app *before* any AI call, and a send check re-tests the exact text. The AI sees course titles and credits only, and only for courses that do not match a curriculum course by title. Every requirement is counted in code against the curriculum page that sets it. All four programmes are covered. The privacy design comes from the author's [BriefSafe](https://github.com/Jeeson-Kurian/BreifSafe). | ![Your data stays here: removed values highlighted, the exact AI payload, send check passed](docs/submission/screenshots/08_planner_your_data_stays_here.png) |
 
 Measured in live run 8 (5 Dec) on the held-out set: **60% / 90%** correct (strict / any language,
 up from 50% / 80% in run 5), and **16 of 16** answers labelled *checked twice* were right (run 5: 12 of 13).
@@ -104,9 +109,12 @@ credits per subject, computed in code ── each requirement opens its curricul
 the student can change every assignment; totals recompute without any model call
 ```
 
-Requirements live in `data/<programme>/requirements.json` (AI and Cybersecurity, Informatics). A
-test checks every quote against its PDF page, every credit number against its quote, and that
-the subjects add up to 120 ECTS. It is a planning aid, not an official audit: recognition and
+Requirements live in `data/<programme>/requirements.json` for all four programmes. A test checks
+every quote against its PDF page, every credit number against its quote, and that the subjects
+add up to the programme total (120 ECTS, or 180 for the bachelor). Writing them turned up an
+inconsistency in the German Worlds of English curriculum: the binding table (§ 8) gives the
+Research Colloquium 4 ECTS and Thesis Writing 6, the recommended plan in the appendix the reverse.
+The planner follows § 8. It is a planning aid, not an official audit: recognition and
 elective rules are the Programme Director's decision.
 
 ## Runs without OpenAI: local open-model evaluation (30 Nov 2026)
@@ -245,7 +253,7 @@ Hugging Face* workflow. It copies `OPENAI_API_KEY` into the Space as a secret.
   The planted-error test measures catch and false-alarm rates on this data; it is not proof.
 - **Tables** remain the main source of wrong "checked" answers (one in run 8, on the
   development set). The table detector is a heuristic tuned on these four curricula.
-- **The planner** covers two programmes, parses transcripts line by line (each course needs a
+- **The planner** parses transcripts line by line (each course needs a
   credit value), and its redaction rules are a screen tuned to transcripts, not a guarantee:
   the send check is the last line. The model's subject choices are suggestions the student can
   change. Not an official audit; nothing is stored.

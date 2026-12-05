@@ -56,7 +56,9 @@ def test_every_requirement_is_quoted_from_its_page(programme, pages):
             text = pages(programme, ev["document"], ev["page"])
             for course in subject["courses"]:
                 words = [w for w in re.findall(r"[a-z]{4,}", course["title"].lower())]
-                assert all(w in text for w in words), (subject["id"], course["title"])
+                # letters only: hyphenation at line breaks differs between pypdf versions
+                compact = re.sub(r"[^a-zäöüß]", "", text)
+                assert all(w in compact for w in words), (subject["id"], course["title"])
 
 
 def test_required_course_credits_add_up():
