@@ -1,0 +1,74 @@
+[
+  {
+    "file": "01_home.jpg",
+    "narration": "How many credits is the master's thesis worth? At my university the answer is 23, 25 or 30, depending on the programme, and one curriculum exists only in German."
+  },
+  {
+    "file": "02_home.jpg",
+    "narration": "A chatbot that answers fluently from the wrong page is worse than no answer, because students plan their semesters on it. Course Compass gives answers you can check."
+  },
+  {
+    "file": "03_question.jpg",
+    "narration": "Pick your programme and ask. Here: how many credits is the thesis in A.I. and Cybersecurity?"
+  },
+  {
+    "file": "04_answer.jpg",
+    "narration": "Every sentence of the answer cites a page, and the green label says it was checked twice."
+  },
+  {
+    "file": "05_evidence.jpg",
+    "narration": "The real page of the curriculum opens, with the supporting sentence highlighted."
+  },
+  {
+    "file": "06_checks.jpg",
+    "narration": "A second A.I. model, a different one, judged every sentence against that page, and a deterministic check confirmed that every number in the answer is on it."
+  },
+  {
+    "file": "07_german_answer.jpg",
+    "narration": "This curriculum exists only in German. Ask in English anyway, and the answer comes back in English,"
+  },
+  {
+    "file": "08_german_page.jpg",
+    "narration": "with the German sentence highlighted on the page: at least thirty thousand words."
+  },
+  {
+    "file": "09_refusal.jpg",
+    "narration": "And when the documents don't say it, Course Compass says so, and writes nothing."
+  },
+  {
+    "file": "10_italian_answer.jpg",
+    "narration": "Tables are tricky, because PDF text loses their layout. Here, in Italian, the first answer came only from a semester-plan table, so Course Compass searched wider,"
+  },
+  {
+    "file": "11_italian_page.jpg",
+    "narration": "and found the rule in running text: 25 credits, on page fourteen. When an answer does cite a table, the second reader also looks at the image of the page."
+  },
+  {
+    "file": "12_planner.jpg",
+    "narration": "New for SLAY HACKS: what do I still need? Paste your transcript. This one is fictional."
+  },
+  {
+    "file": "13_protect.jpg",
+    "narration": "Name, student number, birth date and address are removed in the app, before any A.I. call. On the right is exactly what the A.I. receives: course titles and credits, nothing else."
+  },
+  {
+    "file": "14_progress.jpg",
+    "narration": "A send check re-tests that text before it leaves. Then every requirement is counted in code, not by the model."
+  },
+  {
+    "file": "15_missing.jpg",
+    "narration": "One required course is still missing,"
+  },
+  {
+    "file": "16_rule_page.jpg",
+    "narration": "and here is the line in the curriculum that sets the requirement."
+  },
+  {
+    "file": "17_editor.jpg",
+    "narration": "Every placement can be changed, and the totals update at once."
+  },
+  {
+    "file": "end_card",
+    "narration": "Everything is measured. On a question set frozen before testing: ninety percent correct in any language, every unanswerable question refused, and sixteen of sixteen checked answers right. Course Compass: curriculum answers you can check."
+  }
+]
