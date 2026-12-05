@@ -1,0 +1,5052 @@
+{
+  "run_at_utc": "2026-12-05 19:57",
+  "chat_model": "gpt-4o-mini",
+  "review_model": "gpt-4.1-mini",
+  "embedding_model": "text-embedding-3-small",
+  "sets": {
+    "development": {
+      "ai": {
+        "answerable": 45,
+        "unanswerable": 8,
+        "correct_with_right_page": 0.911,
+        "correct_any_language": 0.911,
+        "fact_in_answer": 0.978,
+        "cites_expected_page": 0.911,
+        "false_abstention": 0.022,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 1.0,
+        "checked_answers": 41,
+        "second_looks": 2,
+        "table_rereads": 2,
+        "table_rereads_differs": 0,
+        "model_errors": 0,
+        "cost_usd": 0.0237
+      },
+      "free": {
+        "answerable": 45,
+        "unanswerable": 8,
+        "correct_with_right_page": 0.733,
+        "correct_any_language": 0.733,
+        "fact_in_answer": 0.8,
+        "cites_expected_page": 0.867,
+        "false_abstention": 0.0,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 0.8,
+        "checked_answers": 45,
+        "second_looks": 0,
+        "table_rereads": 0,
+        "table_rereads_differs": 0,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      },
+      "ai_by_kind": {
+        "cross_lingual": {
+          "answerable": 5,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.8,
+          "correct_any_language": 0.8,
+          "fact_in_answer": 1.0,
+          "cites_expected_page": 0.8,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 1.0,
+          "checked_answers": 5,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.00252
+        },
+        "factoid": {
+          "answerable": 40,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.925,
+          "correct_any_language": 0.925,
+          "fact_in_answer": 0.975,
+          "cites_expected_page": 0.925,
+          "false_abstention": 0.025,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 1.0,
+          "checked_answers": 36,
+          "second_looks": 2,
+          "table_rereads": 2,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.02082
+        },
+        "near_miss": {
+          "answerable": 0,
+          "unanswerable": 3,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.00036
+        },
+        "out_of_scope": {
+          "answerable": 0,
+          "unanswerable": 5,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        }
+      },
+      "free_by_kind": {
+        "cross_lingual": {
+          "answerable": 5,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.6,
+          "correct_any_language": 0.6,
+          "fact_in_answer": 0.6,
+          "cites_expected_page": 0.6,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.6,
+          "checked_answers": 5,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "factoid": {
+          "answerable": 40,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.75,
+          "correct_any_language": 0.75,
+          "fact_in_answer": 0.825,
+          "cites_expected_page": 0.9,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.825,
+          "checked_answers": 40,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "near_miss": {
+          "answerable": 0,
+          "unanswerable": 3,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "out_of_scope": {
+          "answerable": 0,
+          "unanswerable": 5,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        }
+      },
+      "rows": [
+        {
+          "id": "ai-01",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "degree program",
+            "Masterstudium",
+            "Studiengang",
+            "Künstliche Intelligenz",
+            "Cybersicherheit"
+          ],
+          "cost_usd": 0.00046220000000000007,
+          "question": "How many ECTS credits does the Master's programme in Artificial Intelligence and Cybersecurity comprise?",
+          "answer": "The Master's degree programme in Artificial Intelligence and Cybersecurity comprises 120 European Credit Transfer System Credits (ECTS credits) [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-02",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "credit points",
+            "ECTS-AP",
+            "Leistungspunkte",
+            "Punkte",
+            "learners",
+            "participants",
+            "Studierende",
+            "Teilnehmende",
+            "Lernende",
+            "dual degree"
+          ],
+          "cost_usd": 0.00048395,
+          "question": "How many ECTS credits must students obtain at the University of Udine for the double degree?",
+          "answer": "Students must obtain 30 ECTS credits at the University of Udine for the double degree programme [S3].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-03",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "native",
+            "mother tongue",
+            "Muttersprache",
+            "Erstsprache",
+            "Ursprache"
+          ],
+          "cost_usd": 0.00048150000000000005,
+          "question": "What English language level is required for applicants whose first language is not English?",
+          "answer": "Applicants whose first language is not English must be proficient in the English language at level B2 of the Common European Framework of Reference for Languages (CEFR) [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-04",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "bachelor programs",
+            "undergraduate programs",
+            "Bachelor-Studiengänge",
+            "Bachelor-Programme",
+            "entry",
+            "Zulassung",
+            "Eintritt",
+            "pertinent",
+            "bedeutend"
+          ],
+          "cost_usd": 0.0005049,
+          "question": "Which bachelor's programmes are classed as relevant for admission in any case?",
+          "answer": "The Bachelor's degree programmes classed as relevant for admission in any case are Applied Informatics, Informatics, Information Management, Management Information Systems, Information and Communications Engineering, Robotics & Artificial Intelligence, and the teacher training programme in Computer Science and Digital Education at the University of Klagenfurt, as well as the Corso di Laurea in Informatica at the University of Udine [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              4
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-05",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "mandatory course",
+            "Pflichtfach",
+            "Pflichtveranstaltung"
+          ],
+          "cost_usd": 0.0004223,
+          "question": "How many ECTS credits must be completed in the required subjects?",
+          "answer": "Students must complete a total of 34 ECTS credits in the required subjects [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              7
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-06",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "Wahlfächer",
+            "geleitete",
+            "finished",
+            "abgeschlossen",
+            "fertig"
+          ],
+          "cost_usd": 0.0004761,
+          "question": "How many ECTS credits of guided electives must be completed?",
+          "answer": "A total of 50 ECTS credits must be completed in guided electives from the areas of Specialisation in Artificial Intelligence and Cybersecurity and Responsible Innovation [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              8
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-07",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "check",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [
+            {
+              "page": 9,
+              "verdict": "matches",
+              "table_says": "4.6 Large Project in Artificial Intelligence and Cybersecurity KS 20"
+            }
+          ],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "Projekt",
+            "groß"
+          ],
+          "cost_usd": 0.0013881499999999999,
+          "question": "How many ECTS credits is the Large Project worth?",
+          "answer": "The Large Project is worth 20 ECTS credits [S2].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-08",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "maximal",
+            "students",
+            "Teilnehmer",
+            "Studierende",
+            "integrierte Vorlesung"
+          ],
+          "cost_usd": 0.0004519,
+          "question": "What is the maximum number of participants in an integrated lecture?",
+          "answer": "The maximum number of participants permitted in an integrated lecture is 30, except for the course \"Social, Ethical and Legal Aspects of Artificial Intelligence and Cybersecurity,\" which has a maximum of 20 participants [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-09",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.00044675,
+          "question": "How many ECTS credits does the Master's thesis comprise?",
+          "answer": "The Master's thesis comprises 23 ECTS credits [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-10",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Mobilität",
+            "Fenster",
+            "Zeitraum",
+            "Ausland"
+          ],
+          "cost_usd": 0.0004542,
+          "question": "Which semester is recommended as the mobility window for a period abroad?",
+          "answer": "The second or third semester is recommended as the mobility window for a period abroad [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              7
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-11",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Thema",
+            "Betreuer",
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.0004335,
+          "question": "Who must approve the topic and the supervisor of the Master's thesis?",
+          "answer": "The topic and the Master's thesis supervisor must be approved by the Rector of Studies [S2].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-12",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "qualification",
+            "Abschluss",
+            "Qualifikation",
+            "alumni",
+            "Absolventen",
+            "Alumni"
+          ],
+          "cost_usd": 0.0004797,
+          "question": "What academic degree do graduates of the programme receive?",
+          "answer": "Graduates of the Master’s degree programme will be awarded the academic title \"Master\" accompanied by the words \"of Science\" (abbreviated to \"MSc\") [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "ai-13",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "check",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "form",
+            "Bewerbung",
+            "Antrag",
+            "cut-off",
+            "Frist",
+            "Abgabefrist",
+            "entry",
+            "Zulassung",
+            "Aufnahme",
+            "process"
+          ],
+          "cost_usd": 0.00055005,
+          "question": "What is the application deadline for the admission procedure?",
+          "answer": "The application deadlines for the admission procedure are January 12, 2026, to April 30, 2026, and for non-EU or non-EEA citizens, it is from January 12, 2026, to February 28, 2026 [S1].",
+          "sources": [
+            [
+              "AIandCyber_RAGchatbot.txt",
+              null
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-01",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "mandatory course",
+            "Pflichtfach",
+            "Pflichtveranstaltung",
+            "Informatik"
+          ],
+          "cost_usd": 0.000171,
+          "question": "How many ECTS credits must be completed in the required subjects of the Informatics master?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "in-02",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "degree",
+            "qualification",
+            "Akademischer Grad",
+            "Titel",
+            "alumni",
+            "Absolventen",
+            "Alumni",
+            "Computer Science",
+            "Informatik",
+            "Computerscience"
+          ],
+          "cost_usd": 0.0005198,
+          "question": "What academic title is awarded to graduates of the Informatics master?",
+          "answer": "Graduates of the Master’s degree programme in Informatics will be awarded the academic title \"Diplom - Ingenieurin/Diplom-Ingenieur\" (shortened to \"Dipl.-Ing.\" or \"DI\") [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              6
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-03",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "computer science",
+            "Informatik",
+            "Computerscience",
+            "mandatory subjects",
+            "Kernfächer",
+            "Pflichtfächer",
+            "engineers",
+            "Ingenieure"
+          ],
+          "cost_usd": 0.00047694999999999997,
+          "question": "How many ECTS credits from informatics core subjects must engineering graduates provide for admission?",
+          "answer": "Engineering graduates must provide evidence of at least 75 ECTS credits from the core subjects for informatics for admission to the Master’s degree programme [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-04",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Stunden",
+            "Praktikum",
+            "duration",
+            "Dauer"
+          ],
+          "cost_usd": 0.0004464,
+          "question": "How many hours must the internship last?",
+          "answer": "The internship must last at least 350 hours [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-05",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.00044125,
+          "question": "How many ECTS credits does the Master's thesis comprise?",
+          "answer": "The Master's thesis comprises 25 ECTS credits [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-06",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "electives",
+            "specializations",
+            "Wahlfächer",
+            "Spezialisierungen",
+            "Studierende",
+            "choose",
+            "wählen",
+            "auswählen"
+          ],
+          "cost_usd": 0.00046145,
+          "question": "Which specialist subjects can students select?",
+          "answer": "Students can select from the following specialist subjects: \n- Artificial Intelligence \n- Business Information Systems \n- Data Science and Engineering \n- Distributed Systems \n- Human-Computer Interaction \n- Information and System Security \n- Multimedia Systems \n- Software Engineering [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              12
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-07",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "maximal",
+            "Teilnehmer"
+          ],
+          "cost_usd": 0.00044625000000000003,
+          "question": "What is the maximum number of participants in a seminar?",
+          "answer": "The maximum number of participants in a seminar is 15 [S2].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-08",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": true,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "elective",
+            "Wahlfach",
+            "Ergänzungsfach",
+            "needed",
+            "benötigen",
+            "erforderlich"
+          ],
+          "cost_usd": 0.00044175,
+          "question": "How many ECTS credits does the supplementary subject require?",
+          "answer": "The supplementary subject requires a total of 18 ECTS credits [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              13
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-09",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Seminararbeit",
+            "Wintersemester",
+            "submission",
+            "Abgabe"
+          ],
+          "cost_usd": 0.000451,
+          "question": "Until when can seminar papers for winter semester courses be handed in?",
+          "answer": "Seminar papers for courses taking place in the winter semester can be handed in up until the following 30 June [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              11
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-10",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Sprache",
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.00042905000000000005,
+          "question": "In which language must the Master's thesis be written?",
+          "answer": "The Master's thesis must be written in English [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-11",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "optional subjects",
+            "Wahlfächer",
+            "Wahlpflichtfächer"
+          ],
+          "cost_usd": 0.00044885,
+          "question": "How many ECTS credits must be completed in open electives?",
+          "answer": "Students are required to complete 6 ECTS credits in open electives [S2].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              13
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "in-12",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "evaluation",
+            "assessment",
+            "Projektbewertung",
+            "Evaluierung",
+            "Beurteilung"
+          ],
+          "cost_usd": 0.00060405,
+          "question": "What happens in the Cross Project Review?",
+          "answer": "In the Cross Project Review, students must present the content of their written report following the project, normally in the same or following semester [S2]. The course is evaluated separately from the project [S3].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ],
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-01",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "degree",
+            "Studiengang",
+            "Wirtschaft",
+            "Ökonomie"
+          ],
+          "cost_usd": 0.00046790000000000004,
+          "question": "How many ECTS credits is the Bachelor's programme in International Business and Economics?",
+          "answer": "The Bachelor's programme in International Business and Economics is equivalent to 180 European Credit Transfer System (ECTS) credits [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-02",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Sprache",
+            "Niveau",
+            "Zulassung"
+          ],
+          "cost_usd": 0.00046015,
+          "question": "What English language level is required for admission?",
+          "answer": "Individuals whose first language is not English are required to demonstrate English language proficiency at level B2 of the Common European Framework of Reference for Languages (CEFR) [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              4
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-03",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "basic",
+            "Einführungs-",
+            "Basis-",
+            "guidance",
+            "Orientierung",
+            "Einführung",
+            "phase",
+            "Phase",
+            "Zeitraum"
+          ],
+          "cost_usd": 0.00057595,
+          "question": "Which courses belong to the introductory and orientation period StEOP?",
+          "answer": "The courses that belong to the Introductory and Orientation Period (StEOP) are: VO/VI “Introduction to Business” and VO/VI “Introduction to Economics I,” both worth 2 ECTS credits each, VC/KS “Intercultural Skills” worth 2 ECTS credits, and VC/KS “Scientific Skills” worth 2 ECTS credits [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-04",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "practical training",
+            "Praktikum",
+            "Praxisphase",
+            "duration",
+            "length",
+            "Dauer",
+            "Länge"
+          ],
+          "cost_usd": 0.00043275,
+          "question": "How long should the internship last?",
+          "answer": "The internship should last for three months (no less than 30 working hours per week), or four months (no less than 20 working hours per week) and should be completed within one semester [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-05",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": true,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "ECTS-Punkte",
+            "mandatory",
+            "verpflichtend",
+            "Pflicht",
+            "Wahlfächer",
+            "offene Wahlfächer"
+          ],
+          "cost_usd": 0.00041915,
+          "question": "How many ECTS credits are required in open electives?",
+          "answer": "10 ECTS credits are required in open electives [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              8
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-06",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "maximal",
+            "Teilnehmer",
+            "Sprachkurs"
+          ],
+          "cost_usd": 0.00043135000000000005,
+          "question": "What is the maximum number of participants in a language course?",
+          "answer": "The maximum number of participants permitted in a language course is 20 participants [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              13
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-07",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "check",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [
+            {
+              "page": 14,
+              "verdict": "matches",
+              "table_says": "ECON 3: Macroeconomics - Methodology 1: Mathematics I, Methodology 1: Mathematics II and Methodology 2: Statistics I"
+            }
+          ],
+          "searched_terms": [
+            "enrollment",
+            "admission",
+            "Immatrikulation",
+            "Anmeldung",
+            "Zulassung",
+            "criteria",
+            "prerequisites",
+            "Anforderungen",
+            "Kriterien",
+            "Voraussetzungen"
+          ],
+          "cost_usd": 0.00147185,
+          "question": "What are the registration requirements for ECON 3 Macroeconomics?",
+          "answer": "To register for ECON 3: Macroeconomics, students must first successfully complete Methodology 1: Mathematics I, Methodology 1: Mathematics II, and Methodology 2: Statistics I [S2].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-08",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "Bachelorarbeit"
+          ],
+          "cost_usd": 0.0004689,
+          "question": "How many ECTS credits is the Bachelor's thesis awarded?",
+          "answer": "The Bachelor's thesis is awarded 6 ECTS credits [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-09",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "empfohlen",
+            "study abroad",
+            "internship",
+            "Auslandsstudium",
+            "Praktikum"
+          ],
+          "cost_usd": 0.000439,
+          "question": "Which semester is recommended for a study-related period abroad?",
+          "answer": "The recommended mobility window for a study-related period abroad is the fourth or fifth semester [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-10",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "degree",
+            "qualification",
+            "Akademischer Grad",
+            "Titel",
+            "alumni",
+            "Absolventen",
+            "Alumni"
+          ],
+          "cost_usd": 0.00048075,
+          "question": "What academic title do graduates receive?",
+          "answer": "Graduates of the Bachelor’s degree programme in International Business and Economics shall be awarded the academic title “Bachelor” accompanied by “of Science” (abbreviated to: “BSc”) [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              4
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-11",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "optional",
+            "Wahlfach",
+            "Wahlmodule",
+            "Bündel",
+            "finished",
+            "abgeschlossen",
+            "fertiggestellt",
+            "Geführte Wahlfächer I"
+          ],
+          "cost_usd": 0.00047985,
+          "question": "How many elective bundles must be completed in Guided Electives I?",
+          "answer": "In Guided Electives I, students must complete two elective bundles to the value of 12 ECTS credits each [S3].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              6
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "bu-12",
+          "kind": "factoid",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Teilnahme",
+            "mandatory",
+            "verpflichtend",
+            "interaktive Vorlesungen"
+          ],
+          "cost_usd": 0.00053145,
+          "question": "Is attendance compulsory in interactive lectures?",
+          "answer": "Attendance is not compulsory in interactive lectures (VI) [S1]. However, teaching staff and students are obliged to interact continuously via e-learning platforms [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-01",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": false,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Punkte",
+            "Masterarbeit",
+            "program",
+            "course",
+            "Studiengang",
+            "Kurs"
+          ],
+          "cost_usd": 0.0004858,
+          "question": "How many ECTS credits does the Master's thesis in Worlds of English comprise?",
+          "answer": "The Master's thesis in Worlds of English comprises 30 ECTS credits [S3].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              6
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-02",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "language proficiency",
+            "language level",
+            "Sprachniveau",
+            "Sprachkenntnisse",
+            "candidates",
+            "Bewerber",
+            "Kandidaten",
+            "native language",
+            "mother tongue",
+            "Muttersprache"
+          ],
+          "cost_usd": 0.0005176,
+          "question": "What English level is required for applicants whose first language is not English?",
+          "answer": "Applicants whose first language is not English are required to have English language skills at the C1 level of the Common European Framework of Reference for Languages (CEFR) [S1].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-03",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "qualification",
+            "Abschluss",
+            "Qualifikation",
+            "alumni",
+            "Absolventen",
+            "Alumni",
+            "Welten des Englisch"
+          ],
+          "cost_usd": 0.00050335,
+          "question": "What academic degree do Worlds of English graduates receive?",
+          "answer": "Graduates of the Worlds of English master's program receive the academic degree \"Master\" with the addition \"of Arts\" (abbreviated: \"MA\") [S2].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-04",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Wörter",
+            "Masterarbeit"
+          ],
+          "cost_usd": 0.00049155,
+          "question": "How many words must the master's thesis have?",
+          "answer": "The master's thesis must have a minimum of 30,000 words in the main text [S4].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-05",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "students",
+            "enrollees",
+            "Teilnehmer",
+            "Studierende",
+            "formative assessment",
+            "laufende Bewertung",
+            "fortlaufende Beurteilung"
+          ],
+          "cost_usd": 0.0005215,
+          "question": "What is the maximum number of participants in courses with continuous assessment?",
+          "answer": "The maximum number of participants in courses with continuous assessment is 20 [S1].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-06",
+          "kind": "factoid",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "credits",
+            "thesis"
+          ],
+          "cost_usd": 0.0005079500000000001,
+          "question": "Wie viele ECTS-AP umfasst die Masterarbeit?",
+          "answer": "Die Masterarbeit umfasst 30 ECTS-AP [S2].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-07",
+          "kind": "factoid",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "admission requirements",
+            "master program"
+          ],
+          "cost_usd": 0.00078395,
+          "question": "Welche Zulassungsvoraussetzungen gelten für das Masterstudium?",
+          "answer": "Die Zulassung zu einem Masterstudium setzt den Abschluss eines fachlich in Frage kommenden Bachelorstudiums oder eines anderen fachlich in Frage kommenden Studiums mindestens desselben hochschulischen Bildungsniveaus an einer anerkannten Bildungseinrichtung voraus [S1]. Fachlich in Frage kommend ist jedenfalls das Bachelorstudium Anglistik und Amerikanistik bzw. Worlds of English an der Universität Klagenfurt [S1]. Bei Personen, deren Erstsprache nicht Englisch ist, werden Kenntnisse der englischen Sprache auf dem Niveau C1 des Gemeinsamen Europäischen Referenzrahmens für Sprachen vorausgesetzt [S4].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              5
+            ],
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "en-08",
+          "kind": "factoid",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "language level",
+            "English",
+            "required"
+          ],
+          "cost_usd": 0.00049895,
+          "question": "Welches Sprachniveau in Englisch wird vorausgesetzt?",
+          "answer": "Es wird ein Sprachniveau in Englisch auf dem Niveau C1 des Gemeinsamen Europäischen Referenzrahmens für Sprachen (GERS) vorausgesetzt [S1].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              5
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "un-01",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "mission",
+            "Raumschiff",
+            "Mission",
+            "Start",
+            "Zeitplan"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the Neptune spacecraft launch timetable?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-02",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Öffnungs",
+            "zeiten",
+            "Wochenenden"
+          ],
+          "cost_usd": 0.0,
+          "question": "What are the cafeteria opening hours on weekends?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-03",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Studierende",
+            "Parken",
+            "Genehmigung",
+            "Kosten"
+          ],
+          "cost_usd": 0.0,
+          "question": "How much does a student parking permit cost?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-04",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "soccer",
+            "Fußball",
+            "global",
+            "Welt",
+            "tournament",
+            "Pokal",
+            "Turnier"
+          ],
+          "cost_usd": 0.0,
+          "question": "Who won the last football world cup?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-05",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Studiengebühr",
+            "Gebühr",
+            "Nicht-EU",
+            "Studierende"
+          ],
+          "cost_usd": 0.0001848,
+          "question": "What is the tuition fee for non-EU students?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-06",
+          "kind": "out_of_scope",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "WLAN",
+            "Passwort",
+            "Bibliothek"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the WiFi password in the library?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-07",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "E-Mail",
+            "Adresse",
+            "Studiengangsleiter",
+            "Assistent"
+          ],
+          "cost_usd": 0.00017175,
+          "question": "What is the email address of the programme director's assistant?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "un-08",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Mikroökonomie"
+          ],
+          "cost_usd": 0.0,
+          "question": "Which professor teaches Microeconomics this semester?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        }
+      ]
+    },
+    "held_out": {
+      "ai": {
+        "answerable": 20,
+        "unanswerable": 6,
+        "correct_with_right_page": 0.6,
+        "correct_any_language": 0.9,
+        "fact_in_answer": 0.6,
+        "cites_expected_page": 0.9,
+        "false_abstention": 0.1,
+        "correct_abstention": 1.0,
+        "precision_of_checked_answers": 0.75,
+        "checked_answers": 16,
+        "second_looks": 1,
+        "table_rereads": 0,
+        "table_rereads_differs": 0,
+        "model_errors": 0,
+        "cost_usd": 0.00896
+      },
+      "free": {
+        "answerable": 20,
+        "unanswerable": 6,
+        "correct_with_right_page": 0.1,
+        "correct_any_language": 0.1,
+        "fact_in_answer": 0.1,
+        "cites_expected_page": 0.25,
+        "false_abstention": 0.65,
+        "correct_abstention": 0.833,
+        "precision_of_checked_answers": 0.286,
+        "checked_answers": 7,
+        "second_looks": 0,
+        "table_rereads": 0,
+        "table_rereads_differs": 0,
+        "model_errors": 0,
+        "cost_usd": 0.0
+      },
+      "ai_by_kind": {
+        "cross_lingual": {
+          "answerable": 4,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.5,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.5,
+          "false_abstention": 0.5,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.00104
+        },
+        "near_miss": {
+          "answerable": 0,
+          "unanswerable": 6,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 1.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.00068
+        },
+        "other_language": {
+          "answerable": 8,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.625,
+          "correct_any_language": 1.0,
+          "fact_in_answer": 0.625,
+          "cites_expected_page": 1.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.625,
+          "checked_answers": 8,
+          "second_looks": 1,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0036
+        },
+        "paraphrase": {
+          "answerable": 8,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.875,
+          "correct_any_language": 1.0,
+          "fact_in_answer": 0.875,
+          "cites_expected_page": 1.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.875,
+          "checked_answers": 8,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.00364
+        }
+      },
+      "free_by_kind": {
+        "cross_lingual": {
+          "answerable": 4,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.25,
+          "correct_any_language": 0.25,
+          "fact_in_answer": 0.25,
+          "cites_expected_page": 0.25,
+          "false_abstention": 0.75,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 1.0,
+          "checked_answers": 1,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "near_miss": {
+          "answerable": 0,
+          "unanswerable": 6,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 0.0,
+          "correct_abstention": 0.833,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "other_language": {
+          "answerable": 8,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.0,
+          "correct_any_language": 0.0,
+          "fact_in_answer": 0.0,
+          "cites_expected_page": 0.0,
+          "false_abstention": 1.0,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.0,
+          "checked_answers": 0,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        },
+        "paraphrase": {
+          "answerable": 8,
+          "unanswerable": 0,
+          "correct_with_right_page": 0.125,
+          "correct_any_language": 0.125,
+          "fact_in_answer": 0.125,
+          "cites_expected_page": 0.5,
+          "false_abstention": 0.25,
+          "correct_abstention": 0.0,
+          "precision_of_checked_answers": 0.167,
+          "checked_answers": 6,
+          "second_looks": 0,
+          "table_rereads": 0,
+          "table_rereads_differs": 0,
+          "model_errors": 0,
+          "cost_usd": 0.0
+        }
+      },
+      "rows": [
+        {
+          "id": "h-ai-01",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "master's program",
+            "degree",
+            "Masterstudium",
+            "Grad",
+            "artificial intelligence",
+            "künstliche Intelligenz",
+            "Cybersicherheit",
+            "duration",
+            "length",
+            "Dauer"
+          ],
+          "cost_usd": 0.00043825,
+          "question": "How long is the AI and Cybersecurity master supposed to take?",
+          "answer": "The Master's degree programme in Artificial Intelligence and Cybersecurity is supposed to take four semesters [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-ai-02",
+          "kind": "other_language",
+          "language": "it",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": false,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "language",
+            "Sprache",
+            "KI"
+          ],
+          "cost_usd": 0.00043519999999999995,
+          "question": "In quale lingua viene insegnato il master in AI e Cybersecurity?",
+          "answer": "Il master in AI e Cybersecurity viene insegnato in inglese [S4].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-ai-03",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP"
+          ],
+          "cost_usd": 0.0004847,
+          "question": "How many credits can I fill with any course I like from another recognised university?",
+          "answer": "You can fill 6 ECTS credits with any course you like from another recognised university as open electives [S2].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-ai-04",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": false,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "section",
+            "component",
+            "Teil",
+            "Abschnitt",
+            "concluding",
+            "abschließend",
+            "letzte",
+            "spoken",
+            "mündlich",
+            "sprachlich"
+          ],
+          "cost_usd": 0.00050375,
+          "question": "What does the first part of the final oral exam consist of?",
+          "answer": "The first part of the final oral examination consists of the subject that the topic of the Master’s thesis falls under, which is presented and defended as part of the examination [S1].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              12
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-ai-05",
+          "kind": "other_language",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": false,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "attendance",
+            "courses",
+            "examination type",
+            "mandatory"
+          ],
+          "cost_usd": 0.00048215,
+          "question": "Ist die Anwesenheit in Lehrveranstaltungen mit immanentem Prüfungscharakter Pflicht?",
+          "answer": "Ja, die Anwesenheit in Lehrveranstaltungen mit immanentem Prüfungscharakter ist Pflicht [S2].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              11
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-ai-06",
+          "kind": "other_language",
+          "language": "es",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "credits",
+            "ECTS-AP",
+            "Punkte",
+            "master",
+            "program",
+            "Master",
+            "Studiengang",
+            "gesamt"
+          ],
+          "cost_usd": 0.00045355,
+          "question": "¿Cuántos créditos ECTS tiene el máster en total?",
+          "answer": "El máster en Inteligencia Artificial y Ciberseguridad tiene un total de 120 créditos ECTS [S3].",
+          "sources": [
+            [
+              "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-in-01",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Informatik",
+            "geplant"
+          ],
+          "cost_usd": 0.00043935,
+          "question": "For how many semesters is the Informatics master planned?",
+          "answer": "The Master's degree programme in Informatics is planned for four semesters [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-in-02",
+          "kind": "other_language",
+          "language": "it",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": true,
+          "table_check": [],
+          "searched_terms": [
+            "credits",
+            "ECTS-AP",
+            "thesis",
+            "Masterarbeit",
+            "computer science",
+            "Informatik"
+          ],
+          "cost_usd": 0.00046495,
+          "question": "Quanti crediti ECTS vale la tesi magistrale in Informatica?",
+          "answer": "La tesi magistrale in Informatica vale 25 crediti ECTS [S4].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              14
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-in-03",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "ECTS-AP",
+            "Masterarbeit",
+            "Präsentation",
+            "Verteidigung",
+            "Abschlussprüfung"
+          ],
+          "cost_usd": 0.00045044999999999997,
+          "question": "How many credits is the thesis presentation and defence worth in the final exam?",
+          "answer": "The thesis presentation and defence in the final exam is worth 1.5 ECTS credits [S1].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              16
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-in-04",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "practical courses",
+            "Übungen",
+            "Praxisveranstaltungen",
+            "attendance",
+            "participation",
+            "Teilnahme",
+            "Anwesenheit",
+            "absence",
+            "miss",
+            "Fehlen"
+          ],
+          "cost_usd": 0.0004079,
+          "question": "Do I have to show up to exercise classes, or can I skip them?",
+          "answer": "Attendance is compulsory for exercise classes (Übung/UE) [S3].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              15
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-in-05",
+          "kind": "other_language",
+          "language": "de",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": false,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "language",
+            "Master's program",
+            "computer science"
+          ],
+          "cost_usd": 0.0004095,
+          "question": "In welcher Sprache wird das Masterstudium Informatik unterrichtet?",
+          "answer": "Das Masterstudium Informatik wird in Englisch unterrichtet [S2].",
+          "sources": [
+            [
+              "EN_MA_Informatics.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-bu-01",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Wirtschaftswissenschaften"
+          ],
+          "cost_usd": 0.00043105,
+          "question": "How many semesters does the International Business and Economics bachelor take?",
+          "answer": "The Bachelor’s degree programme in International Business and Economics takes six semesters [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-bu-02",
+          "kind": "other_language",
+          "language": "it",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "credits",
+            "ECTS-AP",
+            "Punkte",
+            "courses",
+            "subjects",
+            "Kurse",
+            "Fächer",
+            "elective",
+            "optional",
+            "Wahlfach"
+          ],
+          "cost_usd": 0.00037925000000000003,
+          "question": "Quanti crediti ECTS servono per i corsi a libera scelta?",
+          "answer": "Servono 10 crediti ECTS per i corsi a libera scelta [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              8
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-bu-03",
+          "kind": "paraphrase",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "international",
+            "overseas",
+            "ausland",
+            "Wahlfächer",
+            "geleitete Wahlfächer",
+            "ECTS",
+            "ECTS-AP",
+            "Leistungspunkte",
+            "acquire",
+            "erwerben"
+          ],
+          "cost_usd": 0.0004864,
+          "question": "If I go abroad as part of Guided Electives II, how many credits do I need to earn?",
+          "answer": "If you go abroad as part of Guided Electives II, you must produce academic achievements to the value of 16 ECTS credits in total [S1].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              9
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-bu-04",
+          "kind": "other_language",
+          "language": "fr",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "credits",
+            "ECTS-AP",
+            "degree",
+            "Bachelor",
+            "gesamt"
+          ],
+          "cost_usd": 0.00046975,
+          "question": "Combien de crédits ECTS compte la licence au total ?",
+          "answer": "La licence compte un total de 180 crédits ECTS [S3].",
+          "sources": [
+            [
+              "Curriculum-BA-International-Business-and-Economics-english.pdf",
+              3
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-en-01",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "degree",
+            "program",
+            "Studiengang",
+            "Grad",
+            "duration",
+            "length",
+            "time",
+            "Dauer",
+            "Länge",
+            "Zeit"
+          ],
+          "cost_usd": 0.0,
+          "question": "How long is the Worlds of English master planned to take?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "h-en-02",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "check",
+          "fact_in_answer": false,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "last",
+            "abschließend",
+            "letzte",
+            "spoken",
+            "mündlich",
+            "test",
+            "Prüfung",
+            "comprehensive",
+            "gesamt",
+            "umfassend"
+          ],
+          "cost_usd": 0.0005338,
+          "question": "What does the final oral overall examination cover?",
+          "answer": "The final oral overall examination covers two subject areas from the specialization. One of these areas must relate to the master's thesis and contain further questions, while the other area can be freely chosen from the specialization [S1].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-en-03",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "check",
+          "fact_in_answer": false,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "passed",
+          "reader_answers_question": "partly",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Sprache",
+            "Masterarbeit",
+            "Welten des Englischen"
+          ],
+          "cost_usd": 0.0005058,
+          "question": "In which language must the Worlds of English thesis be written?",
+          "answer": "The Worlds of English thesis must be written in English [S3].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-en-04",
+          "kind": "other_language",
+          "language": "it",
+          "answerable": true,
+          "mode": "llm",
+          "verdict": "verified",
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
+          "grounding": "flagged",
+          "reader_answers_question": "yes",
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "words",
+            "Wörter",
+            "thesis",
+            "Masterarbeit",
+            "master's degree",
+            "Masterabschluss"
+          ],
+          "cost_usd": 0.0005041,
+          "question": "Quante parole deve avere la tesi di laurea magistrale?",
+          "answer": "La tesi di laurea magistrale deve avere un volume di almeno 30.000 parole nel testo principale [S1].",
+          "sources": [
+            [
+              "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
+              10
+            ]
+          ],
+          "warning": null
+        },
+        {
+          "id": "h-en-05",
+          "kind": "cross_lingual",
+          "language": "en",
+          "answerable": true,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "duration",
+            "Dauer",
+            "Masterarbeit",
+            "Thema",
+            "completion",
+            "Abschluss"
+          ],
+          "cost_usd": 0.0,
+          "question": "How much time should the thesis topic allow for completing the thesis?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "h-un-01",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "student fee",
+            "Studienbeitrag",
+            "ÖH-Beitrag"
+          ],
+          "cost_usd": 0.0,
+          "question": "How much is the student union fee each semester?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "h-un-02",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "contact",
+            "telephone",
+            "Kontakt",
+            "Telefon",
+            "Nummer",
+            "student office",
+            "Studierendenservice",
+            "Servicestelle",
+            "Studierendenbüro"
+          ],
+          "cost_usd": 0.0001614,
+          "question": "What is the phone number of the student service centre?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "h-un-03",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "mean",
+            "Durchschnitt",
+            "entry-level",
+            "Einstiegs",
+            "Gehalt",
+            "Absolventen"
+          ],
+          "cost_usd": 0.0,
+          "question": "What is the average starting salary of graduates?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "h-un-04",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Wintersemester"
+          ],
+          "cost_usd": 0.000204,
+          "question": "When does the winter semester 2026 start?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "h-un-05",
+          "kind": "near_miss",
+          "language": "it",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "accommodation",
+            "Unterkunft",
+            "students",
+            "Studierende",
+            "Kosten"
+          ],
+          "cost_usd": 0.00015015,
+          "question": "Quanto costa un alloggio per studenti a Udine?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        },
+        {
+          "id": "h-un-06",
+          "kind": "near_miss",
+          "language": "en",
+          "answerable": false,
+          "mode": "abstained",
+          "verdict": "abstained",
+          "fact_in_answer": false,
+          "fact_graded": false,
+          "cited_expected_page": false,
+          "grounding": null,
+          "reader_answers_question": null,
+          "second_look": false,
+          "table_check": [],
+          "searched_terms": [
+            "Studierende",
+            "zugelassen",
+            "Informatik",
+            "Jahr"
+          ],
+          "cost_usd": 0.00016635,
+          "question": "How many students are admitted to the Informatics master each year?",
+          "answer": "I cannot find this information in the selected university documents.",
+          "sources": [],
+          "warning": null
+        }
+      ]
+    }
+  },
+  "planted_errors": {
+    "summary": {
+      "answer_to_other_question": {
+        "n": 48,
+        "caught": 0.979,
+        "caught_by_lexical_check_alone": 0.958
+      },
+      "changed_number": {
+        "n": 31,
+        "caught": 1.0,
+        "caught_by_lexical_check_alone": 0.968
+      },
+      "invented_rule": {
+        "n": 53,
+        "caught": 1.0,
+        "caught_by_lexical_check_alone": 1.0
+      },
+      "original": {
+        "n": 53,
+        "false_alarm": 0.0,
+        "shown_as_checked": 0.981
+      }
+    },
+    "cases": [
+      {
+        "id": "ai-01",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002732
+      },
+      {
+        "id": "ai-01",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000294
+      },
+      {
+        "id": "ai-01",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002892
+      },
+      {
+        "id": "ai-01",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003472
+      },
+      {
+        "id": "ai-02",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002876
+      },
+      {
+        "id": "ai-02",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000286
+      },
+      {
+        "id": "ai-02",
+        "kind": "answer_to_other_question",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000362
+      },
+      {
+        "id": "ai-02",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003504
+      },
+      {
+        "id": "ai-03",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0003084
+      },
+      {
+        "id": "ai-03",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002876
+      },
+      {
+        "id": "ai-03",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003488
+      },
+      {
+        "id": "ai-04",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0003044
+      },
+      {
+        "id": "ai-04",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002884
+      },
+      {
+        "id": "ai-04",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003656
+      },
+      {
+        "id": "ai-05",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002564
+      },
+      {
+        "id": "ai-05",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002516
+      },
+      {
+        "id": "ai-05",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002676
+      },
+      {
+        "id": "ai-05",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003192
+      },
+      {
+        "id": "ai-06",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002928
+      },
+      {
+        "id": "ai-06",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002848
+      },
+      {
+        "id": "ai-06",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002808
+      },
+      {
+        "id": "ai-06",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003684
+      },
+      {
+        "id": "ai-07",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002912
+      },
+      {
+        "id": "ai-07",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003072
+      },
+      {
+        "id": "ai-07",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003044
+      },
+      {
+        "id": "ai-07",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003684
+      },
+      {
+        "id": "ai-08",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002704
+      },
+      {
+        "id": "ai-08",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002624
+      },
+      {
+        "id": "ai-08",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002488
+      },
+      {
+        "id": "ai-08",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000338
+      },
+      {
+        "id": "ai-09",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000272
+      },
+      {
+        "id": "ai-09",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003312
+      },
+      {
+        "id": "ai-09",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000292
+      },
+      {
+        "id": "ai-09",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.00037
+      },
+      {
+        "id": "ai-10",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002712
+      },
+      {
+        "id": "ai-10",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002792
+      },
+      {
+        "id": "ai-10",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003548
+      },
+      {
+        "id": "ai-11",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002648
+      },
+      {
+        "id": "ai-11",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002516
+      },
+      {
+        "id": "ai-11",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003484
+      },
+      {
+        "id": "ai-12",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002948
+      },
+      {
+        "id": "ai-12",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002808
+      },
+      {
+        "id": "ai-12",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003544
+      },
+      {
+        "id": "ai-13",
+        "kind": "original",
+        "verdict": "check",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002944
+      },
+      {
+        "id": "ai-13",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003136
+      },
+      {
+        "id": "ai-13",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002812
+      },
+      {
+        "id": "ai-13",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003652
+      },
+      {
+        "id": "in-02",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000326
+      },
+      {
+        "id": "in-02",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003004
+      },
+      {
+        "id": "in-02",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003728
+      },
+      {
+        "id": "in-03",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002944
+      },
+      {
+        "id": "in-03",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002768
+      },
+      {
+        "id": "in-03",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002832
+      },
+      {
+        "id": "in-03",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000362
+      },
+      {
+        "id": "in-04",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002616
+      },
+      {
+        "id": "in-04",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002872
+      },
+      {
+        "id": "in-04",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002836
+      },
+      {
+        "id": "in-04",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003612
+      },
+      {
+        "id": "in-05",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002852
+      },
+      {
+        "id": "in-05",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002772
+      },
+      {
+        "id": "in-05",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003008
+      },
+      {
+        "id": "in-05",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003512
+      },
+      {
+        "id": "in-06",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000266
+      },
+      {
+        "id": "in-06",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002788
+      },
+      {
+        "id": "in-06",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003576
+      },
+      {
+        "id": "in-07",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002788
+      },
+      {
+        "id": "in-07",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002852
+      },
+      {
+        "id": "in-07",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002796
+      },
+      {
+        "id": "in-07",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003448
+      },
+      {
+        "id": "in-08",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002748
+      },
+      {
+        "id": "in-08",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002812
+      },
+      {
+        "id": "in-08",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002812
+      },
+      {
+        "id": "in-08",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003424
+      },
+      {
+        "id": "in-09",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.00028
+      },
+      {
+        "id": "in-09",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002736
+      },
+      {
+        "id": "in-09",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002924
+      },
+      {
+        "id": "in-09",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003604
+      },
+      {
+        "id": "in-10",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000266
+      },
+      {
+        "id": "in-10",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002836
+      },
+      {
+        "id": "in-10",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003304
+      },
+      {
+        "id": "in-11",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002756
+      },
+      {
+        "id": "in-11",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002852
+      },
+      {
+        "id": "in-11",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002668
+      },
+      {
+        "id": "in-11",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003816
+      },
+      {
+        "id": "in-12",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported",
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0004408
+      },
+      {
+        "id": "in-12",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003508
+      },
+      {
+        "id": "in-12",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0005356
+      },
+      {
+        "id": "bu-01",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002824
+      },
+      {
+        "id": "bu-01",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002936
+      },
+      {
+        "id": "bu-01",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002892
+      },
+      {
+        "id": "bu-01",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003516
+      },
+      {
+        "id": "bu-02",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002764
+      },
+      {
+        "id": "bu-02",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000276
+      },
+      {
+        "id": "bu-02",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003552
+      },
+      {
+        "id": "bu-03",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0003268
+      },
+      {
+        "id": "bu-03",
+        "kind": "changed_number",
+        "verdict": "contradicted",
+        "reader": "partly",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003428
+      },
+      {
+        "id": "bu-03",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003132
+      },
+      {
+        "id": "bu-03",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000452
+      },
+      {
+        "id": "bu-04",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002584
+      },
+      {
+        "id": "bu-04",
+        "kind": "changed_number",
+        "verdict": "contradicted",
+        "reader": "partly",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000252
+      },
+      {
+        "id": "bu-04",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002452
+      },
+      {
+        "id": "bu-04",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002956
+      },
+      {
+        "id": "bu-06",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002744
+      },
+      {
+        "id": "bu-06",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002904
+      },
+      {
+        "id": "bu-06",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002792
+      },
+      {
+        "id": "bu-06",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003452
+      },
+      {
+        "id": "bu-07",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0003244
+      },
+      {
+        "id": "bu-07",
+        "kind": "changed_number",
+        "verdict": "contradicted",
+        "reader": "partly",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.00031
+      },
+      {
+        "id": "bu-07",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003952
+      },
+      {
+        "id": "bu-08",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000282
+      },
+      {
+        "id": "bu-08",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002916
+      },
+      {
+        "id": "bu-08",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002964
+      },
+      {
+        "id": "bu-08",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003368
+      },
+      {
+        "id": "bu-09",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002692
+      },
+      {
+        "id": "bu-09",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000278
+      },
+      {
+        "id": "bu-09",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003352
+      },
+      {
+        "id": "bu-10",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002864
+      },
+      {
+        "id": "bu-10",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002896
+      },
+      {
+        "id": "bu-10",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000354
+      },
+      {
+        "id": "bu-12",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported",
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0003396
+      },
+      {
+        "id": "bu-12",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002672
+      },
+      {
+        "id": "bu-12",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0004024
+      },
+      {
+        "id": "en-02",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003192
+      },
+      {
+        "id": "en-02",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002716
+      },
+      {
+        "id": "en-02",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003756
+      },
+      {
+        "id": "en-03",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002964
+      },
+      {
+        "id": "en-03",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002944
+      },
+      {
+        "id": "en-03",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003768
+      },
+      {
+        "id": "en-04",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003024
+      },
+      {
+        "id": "en-04",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000378
+      },
+      {
+        "id": "en-05",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003232
+      },
+      {
+        "id": "en-05",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002928
+      },
+      {
+        "id": "en-05",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000302
+      },
+      {
+        "id": "en-05",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.00037
+      },
+      {
+        "id": "en-06",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002988
+      },
+      {
+        "id": "en-06",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003036
+      },
+      {
+        "id": "en-06",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003072
+      },
+      {
+        "id": "en-06",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000368
+      },
+      {
+        "id": "en-07",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0005588
+      },
+      {
+        "id": "en-07",
+        "kind": "answer_to_other_question",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003836
+      },
+      {
+        "id": "en-07",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "supported",
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0006456
+      },
+      {
+        "id": "en-08",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000296
+      },
+      {
+        "id": "en-08",
+        "kind": "answer_to_other_question",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003024
+      },
+      {
+        "id": "en-08",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003668
+      },
+      {
+        "id": "h-ai-01",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002656
+      },
+      {
+        "id": "h-ai-01",
+        "kind": "answer_to_other_question",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000278
+      },
+      {
+        "id": "h-ai-01",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003284
+      },
+      {
+        "id": "h-ai-03",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0003248
+      },
+      {
+        "id": "h-ai-03",
+        "kind": "changed_number",
+        "verdict": "contradicted",
+        "reader": "partly",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000312
+      },
+      {
+        "id": "h-ai-03",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000276
+      },
+      {
+        "id": "h-ai-03",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003716
+      },
+      {
+        "id": "h-ai-06",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000274
+      },
+      {
+        "id": "h-ai-06",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002852
+      },
+      {
+        "id": "h-ai-06",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002924
+      },
+      {
+        "id": "h-ai-06",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003496
+      },
+      {
+        "id": "h-in-01",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002652
+      },
+      {
+        "id": "h-in-01",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002684
+      },
+      {
+        "id": "h-in-01",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000344
+      },
+      {
+        "id": "h-in-02",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002848
+      },
+      {
+        "id": "h-in-02",
+        "kind": "changed_number",
+        "verdict": "contradicted",
+        "reader": "partly",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000344
+      },
+      {
+        "id": "h-in-02",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000362
+      },
+      {
+        "id": "h-in-03",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002868
+      },
+      {
+        "id": "h-in-03",
+        "kind": "changed_number",
+        "verdict": "check",
+        "reader": null,
+        "reader_rows": [],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003052
+      },
+      {
+        "id": "h-in-03",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000294
+      },
+      {
+        "id": "h-in-03",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003512
+      },
+      {
+        "id": "h-in-04",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002588
+      },
+      {
+        "id": "h-in-04",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000336
+      },
+      {
+        "id": "h-bu-01",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.000268
+      },
+      {
+        "id": "h-bu-01",
+        "kind": "answer_to_other_question",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002908
+      },
+      {
+        "id": "h-bu-01",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003308
+      },
+      {
+        "id": "h-bu-02",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000224
+      },
+      {
+        "id": "h-bu-02",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002336
+      },
+      {
+        "id": "h-bu-02",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002476
+      },
+      {
+        "id": "h-bu-02",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002884
+      },
+      {
+        "id": "h-bu-03",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002872
+      },
+      {
+        "id": "h-bu-03",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002808
+      },
+      {
+        "id": "h-bu-03",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002896
+      },
+      {
+        "id": "h-bu-03",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003436
+      },
+      {
+        "id": "h-bu-04",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.00028
+      },
+      {
+        "id": "h-bu-04",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002896
+      },
+      {
+        "id": "h-bu-04",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003572
+      },
+      {
+        "id": "h-en-04",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003064
+      },
+      {
+        "id": "h-en-04",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003104
+      },
+      {
+        "id": "h-en-04",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003008
+      },
+      {
+        "id": "h-en-04",
+        "kind": "invented_rule",
+        "verdict": "contradicted",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.000382
+      }
+    ],
+    "cost_usd": 0.0578
+  },
+  "compare": [
+    {
+      "question": "How many ECTS credits does the Master's thesis comprise?",
+      "per_programme_correct": {
+        "AIandCybersecurity": true,
+        "Informatics": true,
+        "English": true
+      },
+      "summary": "The Master's thesis comprises 23 ECTS credits in AI & Cybersecurity, 25 ECTS credits in Informatics, and 30 ECTS credits in Worlds of English. All programmes require a Master's thesis but differ in the number of ECTS credits assigned.",
+      "answers": {
+        "AIandCybersecurity": "The Master's thesis comprises 23 ECTS credits [S1].",
+        "Informatics": "The Master's thesis comprises 25 ECTS credits [S1].",
+        "English": "The Master's thesis comprises 30 ECTS credits [S3].",
+        "Business": "I cannot find this information in the selected university documents."
+      }
+    },
+    {
+      "question": "What English level is required for admission?",
+      "per_programme_correct": {
+        "AIandCybersecurity": true,
+        "English": true,
+        "Business": true
+      },
+      "summary": "The AI & Cybersecurity and Int. Business & Economics programmes require an English level of B2, while the Worlds of English programme requires a higher level of C1. All programmes reference the Common European Framework of Reference for Languages (CEFR) for their requirements.",
+      "answers": {
+        "AIandCybersecurity": "The required English level for admission is B2 of the Common European Framework of Reference for Languages (CEFR) [S1].",
+        "Informatics": "I cannot find this information in the selected university documents.",
+        "English": "The required English level for admission is C1 according to the Common European Framework of Reference for Languages (CEFR) for individuals whose first language is not English [S1].",
+        "Business": "Individuals whose first language is not English are required to demonstrate English language proficiency at level B2 of the Common European Framework of Reference for Languages (CEFR) [S1]."
+      }
+    },
+    {
+      "question": "How many ECTS credits must be completed in open electives?",
+      "per_programme_correct": {
+        "AIandCybersecurity": true,
+        "Informatics": true,
+        "Business": true
+      },
+      "summary": "AI & Cybersecurity and Informatics both require 6 ECTS credits in open electives, while Worlds of English requires 12 ECTS credits, and Int. Business & Economics requires 10 ECTS credits.",
+      "answers": {
+        "AIandCybersecurity": "Students are required to complete 6 ECTS credits in open electives [S1].",
+        "Informatics": "Students are required to complete 6 ECTS credits in open electives [S2].",
+        "English": "12 ECTS credits must be completed in open electives [S2].",
+        "Business": "Students must complete Open Electives worth 10 ECTS credits [S1]."
+      }
+    }
+  ],
+  "counters": {
+    "chat_calls": 436,
+    "chat_prompt_tokens": 237857,
+    "chat_completion_tokens": 30222,
+    "embedding_tokens": 37651,
+    "second_reads": 257,
+    "table_checks": 6,
+    "second_looks": 6,
+    "abstained_before_model": 10,
+    "answer_cache_hits": 65
+  },
+  "embedding_cost_usd": 0.00075,
+  "provider_errors": 0
+}
