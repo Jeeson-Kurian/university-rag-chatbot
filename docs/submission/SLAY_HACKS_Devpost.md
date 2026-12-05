@@ -1,6 +1,6 @@
 # Course Compass: SLAY HACKS 2026 submission text
 
-Copy each section into the matching Devpost field. All numbers are from live run 8
+Copy each section into the matching Devpost field. All numbers are from live run 9
 (5 Dec 2026, [`eval/LLM_RESULTS.md`](../../eval/LLM_RESULTS.md)) and the offline tests.
 
 **Lines to check before submitting:** the *Team* line. The *Students* line: replace it if you
@@ -11,7 +11,7 @@ run the student check before the deadline (`docs/student_testing/`).
 **Project name:** Course Compass
 
 **Tagline (Devpost "elevator pitch", max 200 characters):**
-Curriculum answers you can check: ask in any language, get the answer, the PDF page that proves it and a second AI that checks it, or an honest "not in the documents".
+An evidence-checked AI layer for official documents: answers in any language with the page that proves them, a second AI that checks them, or an honest "not in the documents".
 
 ---
 
@@ -26,6 +26,11 @@ plan their semesters on it. I wanted an assistant whose every answer a student c
 ten seconds.
 
 ## What it does (problem, solution, intended users)
+
+Course Compass is an **evidence-checked AI layer for official documents**. Every answer comes
+with the page that proves it and a second AI's check, or the app refuses. Its first use case is
+university curricula. Swap the PDFs and it works for any university, or for any official rules
+(visa, tax, insurance).
 
 **Users:** students at the University of Klagenfurt, especially international students reading
 curricula that are long, legal and sometimes only in German. Study advisors and the
@@ -50,13 +55,15 @@ The student sees one plain label: *checked twice*, *check the page*, *not answer
 pages*, *contradicted* or *not in the documents*. **Compare mode** asks one question for every
 programme side by side.
 
-**Plan my studies (new):** paste your transcript and see what you still need. Your name,
+**Plan my studies (new, all four programmes):** paste your transcript and see what you still need. Your name,
 student number, birth date, address and e-mail are removed in the app **before any AI call**,
 and you see exactly what the AI receives: course titles and credits, nothing else. A send check
 re-tests that exact text and blocks it if personal data remains. Courses that match the
 curriculum by title are placed without AI. Each requirement (e.g. *34 ECTS in required
 subjects*) is quoted from the curriculum and opens its page highlighted, and all sums are
-computed in code. You can change any assignment.
+computed in code. You can change any assignment. Writing the requirements files even turned
+up an inconsistency in one curriculum: the German Worlds of English curriculum gives two courses
+different credits in its binding table and in its recommended plan.
 
 ## How we built it (AI implementation)
 
@@ -85,9 +92,10 @@ held. No model was trained or fine-tuned.
 
 - **A frozen held-out set**: 26 questions in five languages, with paraphrases and near-miss
   questions the documents do not answer. It was committed before any system ran on it.
-  AI mode, run 8: **60%** correct on the right page with a strict keyword match, **90%** in
+  AI mode, run 9: **60%** correct on the right page with a strict keyword match, **90%** in
   any language (model-graded), versus 10% for keyword-only search. **All 6 unanswerable
-  questions were refused**, and **16 of 16** answers labelled *checked twice* were right.
+  questions were refused**, and **16 of 16** answers labelled *checked twice* were right
+  (on the development set, 41 of 41).
 - **Planted errors**: 53 correct answers were corrupted on purpose. Changed numbers were
   caught **31/31**, answers to another question **47/48**, invented rules **53/53**, with
   **0/53** false alarms on untouched answers.
@@ -95,14 +103,15 @@ held. No model was trained or fine-tuned.
   number against its quote (the subjects add up to 120 ECTS). Other tests check that the
   model never receives a name, student number, birth date, address, grade or course code from
   the sample transcript, and that the send check blocks a payload containing one.
-- **Kept honest**: all eight live runs are in the repository, including run 7, which changed
+- **Kept honest**: all nine live runs are in the repository, including run 7, which changed
   nothing. Every fix after run 1 was made after seeing held-out misses, so these numbers are
-  not blind. Two development answers got worse in the last change (one is now refused, one
-  cites another page), and both are reported. One full evaluation costs about $0.09.
+  not blind. Some development answers changed for the worse along the way (one is now refused,
+  two cite another page that also states the fact), and all are reported. One full evaluation
+  costs about $0.09.
 - **Students:** the question sets were drafted with an AI assistant from the curriculum
   pages, not by students. A student check is prepared (`docs/student_testing/`) but has not
   been run yet.
-- CI runs more than 80 offline tests (engine, API, planner, Streamlit UI) and the offline evaluation
+- CI runs about 100 offline tests (engine, API, planner, Streamlit UI) and the offline evaluation
   with regression floors, and builds both Docker images.
 
 ## Challenges we ran into
@@ -114,8 +123,9 @@ held. No model was trained or fine-tuned.
   *checked twice*, because 30 really is on that page (thesis *including* research seminar, 4th
   semester). Showing the page image to the checker was not enough: it confirmed the row. The
   fix that worked changed the search instead: an answer resting only on tables gets one wider
-  look, and running text wins. One table case still fails (the supplementary subject: "12"
-  from one semester instead of 18), and it is listed in the README.
+  look, and running text wins. The last case (the supplementary subject, "12" from one
+  semester instead of 18) needed one more step: that wider look now reads running text only,
+  and a table row that running text does not confirm is never labelled *checked twice*.
 - **Models renumber lists.** The planner first sent courses numbered 11, 12, 14 and got
   answers for 1, 2, 3. They are now numbered 1..k and mapped back.
 - **Refusing versus answering.** Every threshold that stops a made-up answer also withholds
@@ -136,9 +146,11 @@ the student can *see* what is sent.
 
 ## What's next
 
-A student check with real questions. More programmes (each needs one requirements file).
-Table extraction that keeps the layout. A GPU-hosted open model so nothing leaves the
-university.
+A student check with real questions. More universities: each programme needs only its PDFs and
+one requirements file. The same layer for other official rules that people must act on, such as
+residence permits, tax letters and insurance terms. My BriefSafe project already explains German
+official letters with the same privacy-first design. Table extraction that keeps the layout. A
+GPU-hosted open model, so nothing leaves the university.
 
 ## Built with
 

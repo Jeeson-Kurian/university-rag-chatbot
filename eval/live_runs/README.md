@@ -13,9 +13,10 @@ held-out numbers of runs 2 and 3 are no longer fully blind. Run 1 is the first-c
 | 5 | 9f21d89 | answer prompt forbids sums and unrequested totals | 50% / 80% |
 | 6 | ee50cac | table-aware answers: passages flattened from PDF tables are marked and ranked below running text; cited table pages re-read from the page image | 55% / 85% |
 | 7 | a575963 | table re-read prompt: a semester figure, subtotal or bundled row does not answer a question about one item | 55% / 85% (unchanged: the reader still confirmed the semester-plan row) |
-| 8 | daffdb3 | an answer resting only on table pages gets one wider search; running text replaces it when found | 60% / 90% (current `../LLM_RESULTS.md`) |
+| 8 | daffdb3 | an answer resting only on table pages gets one wider search; running text replaces it when found | 60% / 90% |
+| 9 | 591c9f1 | that wider look reads running text only; a table row nothing in running text confirms is never *checked twice* | 60% / 90%; development: the last wrong *checked twice* answer (`in-08`) fixed, 41 of 41 checked answers right (current `../LLM_RESULTS.md`) |
 
-Runs 6–8 were made after the held-out misses of runs 1–5 were known (the Informatics thesis
+Runs 6–9 were made after the held-out misses of runs 1–5 were known (the Informatics thesis
 answered "30" from the semester plan was a documented failure), so they are not blind
 either. In run 8 all 16 held-out answers labelled *checked twice* were right (graded); in
 run 5 it was 12 of 13. On the development set, two answers changed for the worse between

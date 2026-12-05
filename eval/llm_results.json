@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-12-05 11:17",
+  "run_at_utc": "2026-12-05 19:57",
   "chat_model": "gpt-4o-mini",
   "review_model": "gpt-4.1-mini",
   "embedding_model": "text-embedding-3-small",
@@ -10,17 +10,17 @@
         "unanswerable": 8,
         "correct_with_right_page": 0.911,
         "correct_any_language": 0.911,
-        "fact_in_answer": 0.956,
+        "fact_in_answer": 0.978,
         "cites_expected_page": 0.911,
         "false_abstention": 0.022,
         "correct_abstention": 1.0,
-        "precision_of_checked_answers": 0.977,
-        "checked_answers": 43,
-        "second_looks": 0,
-        "table_rereads": 4,
+        "precision_of_checked_answers": 1.0,
+        "checked_answers": 41,
+        "second_looks": 2,
+        "table_rereads": 2,
         "table_rereads_differs": 0,
         "model_errors": 0,
-        "cost_usd": 0.02587
+        "cost_usd": 0.0237
       },
       "free": {
         "answerable": 45,
@@ -55,24 +55,24 @@
           "table_rereads": 0,
           "table_rereads_differs": 0,
           "model_errors": 0,
-          "cost_usd": 0.0025
+          "cost_usd": 0.00252
         },
         "factoid": {
           "answerable": 40,
           "unanswerable": 0,
           "correct_with_right_page": 0.925,
           "correct_any_language": 0.925,
-          "fact_in_answer": 0.95,
+          "fact_in_answer": 0.975,
           "cites_expected_page": 0.925,
           "false_abstention": 0.025,
           "correct_abstention": 0.0,
-          "precision_of_checked_answers": 0.974,
-          "checked_answers": 38,
-          "second_looks": 0,
-          "table_rereads": 4,
+          "precision_of_checked_answers": 1.0,
+          "checked_answers": 36,
+          "second_looks": 2,
+          "table_rereads": 2,
           "table_rereads_differs": 0,
           "model_errors": 0,
-          "cost_usd": 0.02281
+          "cost_usd": 0.02082
         },
         "near_miss": {
           "answerable": 0,
@@ -89,7 +89,7 @@
           "table_rereads": 0,
           "table_rereads_differs": 0,
           "model_errors": 0,
-          "cost_usd": 0.00056
+          "cost_usd": 0.00036
         },
         "out_of_scope": {
           "answerable": 0,
@@ -231,8 +231,8 @@
           "searched_terms": [
             "credit points",
             "ECTS-AP",
-            "Punkte",
             "Leistungspunkte",
+            "Punkte",
             "learners",
             "participants",
             "Studierende",
@@ -240,9 +240,9 @@
             "Lernende",
             "dual degree"
           ],
-          "cost_usd": 0.00047435,
+          "cost_usd": 0.00048395,
           "question": "How many ECTS credits must students obtain at the University of Udine for the double degree?",
-          "answer": "Students must obtain 30 ECTS credits at the University of Udine for the double degree programme [S2].",
+          "answer": "Students must obtain 30 ECTS credits at the University of Udine for the double degree programme [S3].",
           "sources": [
             [
               "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
@@ -266,13 +266,13 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "Englisch",
-            "Sprache",
-            "Niveau",
-            "Bewerber",
-            "Muttersprache"
+            "native",
+            "mother tongue",
+            "Muttersprache",
+            "Erstsprache",
+            "Ursprache"
           ],
-          "cost_usd": 0.00047190000000000003,
+          "cost_usd": 0.00048150000000000005,
           "question": "What English language level is required for applicants whose first language is not English?",
           "answer": "Applicants whose first language is not English must be proficient in the English language at level B2 of the Common European Framework of Reference for Languages (CEFR) [S1].",
           "sources": [
@@ -298,11 +298,17 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "bachelor's programs",
-            "Bachelorstudiengänge",
-            "Zulassung"
+            "bachelor programs",
+            "undergraduate programs",
+            "Bachelor-Studiengänge",
+            "Bachelor-Programme",
+            "entry",
+            "Zulassung",
+            "Eintritt",
+            "pertinent",
+            "bedeutend"
           ],
-          "cost_usd": 0.0005129,
+          "cost_usd": 0.0005049,
           "question": "Which bachelor's programmes are classed as relevant for admission in any case?",
           "answer": "The Bachelor's degree programmes classed as relevant for admission in any case are Applied Informatics, Informatics, Information Management, Management Information Systems, Information and Communications Engineering, Robotics & Artificial Intelligence, and the teacher training programme in Computer Science and Digital Education at the University of Klagenfurt, as well as the Corso di Laurea in Informatica at the University of Udine [S1].",
           "sources": [
@@ -334,7 +340,7 @@
             "Pflichtfach",
             "Pflichtveranstaltung"
           ],
-          "cost_usd": 0.0004207,
+          "cost_usd": 0.0004223,
           "question": "How many ECTS credits must be completed in the required subjects?",
           "answer": "Students must complete a total of 34 ECTS credits in the required subjects [S1].",
           "sources": [
@@ -361,12 +367,16 @@
           "table_check": [],
           "searched_terms": [
             "ECTS-AP",
+            "Punkte",
             "Wahlfächer",
-            "absolviert"
+            "geleitete",
+            "finished",
+            "abgeschlossen",
+            "fertig"
           ],
-          "cost_usd": 0.00049785,
+          "cost_usd": 0.0004761,
           "question": "How many ECTS credits of guided electives must be completed?",
-          "answer": "A total of 50 ECTS credits must be completed in guided electives, of which 42 ECTS credits must be selected from the area of Specialisation in Artificial Intelligence and Cybersecurity and 8 ECTS credits from the area of Responsible Innovation [S1].",
+          "answer": "A total of 50 ECTS credits must be completed in guided electives from the areas of Specialisation in Artificial Intelligence and Cybersecurity and Responsible Innovation [S1].",
           "sources": [
             [
               "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
@@ -381,7 +391,7 @@
           "language": "en",
           "answerable": true,
           "mode": "llm",
-          "verdict": "verified",
+          "verdict": "check",
           "fact_in_answer": true,
           "fact_graded": true,
           "cited_expected_page": true,
@@ -396,14 +406,10 @@
             }
           ],
           "searched_terms": [
-            "credit points",
             "ECTS-AP",
-            "Leistungspunkte",
             "Punkte",
-            "capstone project",
             "Projekt",
-            "Großprojekt",
-            "Abschlussprojekt"
+            "groß"
           ],
           "cost_usd": 0.0013881499999999999,
           "question": "How many ECTS credits is the Large Project worth?",
@@ -432,7 +438,9 @@
           "table_check": [],
           "searched_terms": [
             "maximal",
+            "students",
             "Teilnehmer",
+            "Studierende",
             "integrierte Vorlesung"
           ],
           "cost_usd": 0.0004519,
@@ -465,7 +473,7 @@
             "Punkte",
             "Masterarbeit"
           ],
-          "cost_usd": 0.00044035,
+          "cost_usd": 0.00044675,
           "question": "How many ECTS credits does the Master's thesis comprise?",
           "answer": "The Master's thesis comprises 23 ECTS credits [S1].",
           "sources": [
@@ -491,9 +499,10 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "Mobilitätsfenster",
-            "study abroad",
-            "Auslandsstudium"
+            "Mobilität",
+            "Fenster",
+            "Zeitraum",
+            "Ausland"
           ],
           "cost_usd": 0.0004542,
           "question": "Which semester is recommended as the mobility window for a period abroad?",
@@ -525,7 +534,7 @@
             "Betreuer",
             "Masterarbeit"
           ],
-          "cost_usd": 0.00043830000000000003,
+          "cost_usd": 0.0004335,
           "question": "Who must approve the topic and the supervisor of the Master's thesis?",
           "answer": "The topic and the Master's thesis supervisor must be approved by the Rector of Studies [S2].",
           "sources": [
@@ -595,14 +604,10 @@
             "Aufnahme",
             "process"
           ],
-          "cost_usd": 0.00059505,
+          "cost_usd": 0.00055005,
           "question": "What is the application deadline for the admission procedure?",
-          "answer": "The application deadlines for the admission procedure are January 12, 2026, to April 30, 2026, and for non-EU or non-EEA citizens, it is from January 12, 2026, to February 28, 2026 [S1][S2].",
+          "answer": "The application deadlines for the admission procedure are January 12, 2026, to April 30, 2026, and for non-EU or non-EEA citizens, it is from January 12, 2026, to February 28, 2026 [S1].",
           "sources": [
-            [
-              "AIandCyber_RAGchatbot.txt",
-              null
-            ],
             [
               "AIandCyber_RAGchatbot.txt",
               null
@@ -626,13 +631,13 @@
           "table_check": [],
           "searched_terms": [
             "ECTS-AP",
+            "Punkte",
             "mandatory course",
             "Pflichtfach",
             "Pflichtveranstaltung",
-            "Informatics master's program",
-            "Informatik Masterstudium"
+            "Informatik"
           ],
-          "cost_usd": 0.00017115,
+          "cost_usd": 0.000171,
           "question": "How many ECTS credits must be completed in the required subjects of the Informatics master?",
           "answer": "I cannot find this information in the selected university documents.",
           "sources": [],
@@ -691,12 +696,17 @@
           "table_check": [],
           "searched_terms": [
             "ECTS-AP",
+            "Punkte",
+            "computer science",
             "Informatik",
+            "Computerscience",
+            "mandatory subjects",
             "Kernfächer",
-            "Absolventen",
-            "Zulassung"
+            "Pflichtfächer",
+            "engineers",
+            "Ingenieure"
           ],
-          "cost_usd": 0.0004768,
+          "cost_usd": 0.00047694999999999997,
           "question": "How many ECTS credits from informatics core subjects must engineering graduates provide for admission?",
           "answer": "Engineering graduates must provide evidence of at least 75 ECTS credits from the core subjects for informatics for admission to the Master’s degree programme [S1].",
           "sources": [
@@ -757,7 +767,7 @@
             "Punkte",
             "Masterarbeit"
           ],
-          "cost_usd": 0.00044285,
+          "cost_usd": 0.00044125,
           "question": "How many ECTS credits does the Master's thesis comprise?",
           "answer": "The Master's thesis comprises 25 ECTS credits [S1].",
           "sources": [
@@ -792,7 +802,7 @@
             "wählen",
             "auswählen"
           ],
-          "cost_usd": 0.00045985,
+          "cost_usd": 0.00046145,
           "question": "Which specialist subjects can students select?",
           "answer": "Students can select from the following specialist subjects: \n- Artificial Intelligence \n- Business Information Systems \n- Data Science and Engineering \n- Distributed Systems \n- Human-Computer Interaction \n- Information and System Security \n- Multimedia Systems \n- Software Engineering [S1].",
           "sources": [
@@ -839,19 +849,13 @@
           "answerable": true,
           "mode": "llm",
           "verdict": "verified",
-          "fact_in_answer": false,
-          "fact_graded": false,
-          "cited_expected_page": false,
+          "fact_in_answer": true,
+          "fact_graded": true,
+          "cited_expected_page": true,
           "grounding": "passed",
           "reader_answers_question": "yes",
-          "second_look": false,
-          "table_check": [
-            {
-              "page": 18,
-              "verdict": "matches",
-              "table_says": "13 Supplementary subject: 12 ECTS credits (1st semester), 6 ECTS credits (2nd semester)"
-            }
-          ],
+          "second_look": true,
+          "table_check": [],
           "searched_terms": [
             "ECTS-AP",
             "Punkte",
@@ -862,13 +866,13 @@
             "benötigen",
             "erforderlich"
           ],
-          "cost_usd": 0.0013364499999999999,
+          "cost_usd": 0.00044175,
           "question": "How many ECTS credits does the supplementary subject require?",
-          "answer": "The supplementary subject requires 12 ECTS credits [S3].",
+          "answer": "The supplementary subject requires a total of 18 ECTS credits [S1].",
           "sources": [
             [
               "EN_MA_Informatics.pdf",
-              18
+              13
             ]
           ],
           "warning": null
@@ -893,7 +897,7 @@
             "submission",
             "Abgabe"
           ],
-          "cost_usd": 0.00047020000000000005,
+          "cost_usd": 0.000451,
           "question": "Until when can seminar papers for winter semester courses be handed in?",
           "answer": "Seminar papers for courses taking place in the winter semester can be handed in up until the following 30 June [S1].",
           "sources": [
@@ -981,10 +985,10 @@
           "table_check": [],
           "searched_terms": [
             "evaluation",
-            "feedback",
+            "assessment",
             "Projektbewertung",
             "Evaluierung",
-            "Rückmeldung"
+            "Beurteilung"
           ],
           "cost_usd": 0.00060405,
           "question": "What happens in the Cross Project Review?",
@@ -1023,7 +1027,7 @@
             "Wirtschaft",
             "Ökonomie"
           ],
-          "cost_usd": 0.00046469999999999997,
+          "cost_usd": 0.00046790000000000004,
           "question": "How many ECTS credits is the Bachelor's programme in International Business and Economics?",
           "answer": "The Bachelor's programme in International Business and Economics is equivalent to 180 European Credit Transfer System (ECTS) credits [S1].",
           "sources": [
@@ -1079,15 +1083,19 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "Einführung",
+            "basic",
+            "Einführungs-",
+            "Basis-",
+            "guidance",
             "Orientierung",
+            "Einführung",
             "phase",
             "Phase",
             "Zeitraum"
           ],
-          "cost_usd": 0.00057695,
+          "cost_usd": 0.00057595,
           "question": "Which courses belong to the introductory and orientation period StEOP?",
-          "answer": "The courses that belong to the Introductory and Orientation Period (StEOP) are: VO/VI “Introduction to Business” (2 ECTS credits), VO/VI “Introduction to Economics I” (2 ECTS credits), VC/KS “Intercultural Skills” (2 ECTS credits), and VC/KS “Scientific Skills” (2 ECTS credits) [S1].",
+          "answer": "The courses that belong to the Introductory and Orientation Period (StEOP) are: VO/VI “Introduction to Business” and VO/VI “Introduction to Economics I,” both worth 2 ECTS credits each, VC/KS “Intercultural Skills” worth 2 ECTS credits, and VC/KS “Scientific Skills” worth 2 ECTS credits [S1].",
           "sources": [
             [
               "Curriculum-BA-International-Business-and-Economics-english.pdf",
@@ -1113,13 +1121,13 @@
           "searched_terms": [
             "practical training",
             "Praktikum",
-            "Praxissemester",
+            "Praxisphase",
             "duration",
             "length",
             "Dauer",
             "Länge"
           ],
-          "cost_usd": 0.00043435,
+          "cost_usd": 0.00043275,
           "question": "How long should the internship last?",
           "answer": "The internship should last for three months (no less than 30 working hours per week), or four months (no less than 20 working hours per week) and should be completed within one semester [S1].",
           "sources": [
@@ -1139,33 +1147,27 @@
           "verdict": "verified",
           "fact_in_answer": true,
           "fact_graded": true,
-          "cited_expected_page": true,
+          "cited_expected_page": false,
           "grounding": "passed",
           "reader_answers_question": "yes",
-          "second_look": false,
-          "table_check": [
-            {
-              "page": 13,
-              "verdict": "matches",
-              "table_says": "§ 11 Open Electives (2) Students must complete a total of 10 ECTS credits in Open Electives."
-            }
-          ],
+          "second_look": true,
+          "table_check": [],
           "searched_terms": [
             "ECTS-AP",
-            "Punkte",
+            "ECTS-Punkte",
             "mandatory",
             "verpflichtend",
             "Pflicht",
             "Wahlfächer",
-            "freie Wahlfächer"
+            "offene Wahlfächer"
           ],
-          "cost_usd": 0.0014046,
+          "cost_usd": 0.00041915,
           "question": "How many ECTS credits are required in open electives?",
-          "answer": "Students must complete a total of 10 ECTS credits in Open Electives [S3].",
+          "answer": "10 ECTS credits are required in open electives [S1].",
           "sources": [
             [
               "Curriculum-BA-International-Business-and-Economics-english.pdf",
-              13
+              8
             ]
           ],
           "warning": null
@@ -1189,7 +1191,7 @@
             "Teilnehmer",
             "Sprachkurs"
           ],
-          "cost_usd": 0.00043775,
+          "cost_usd": 0.00043135000000000005,
           "question": "What is the maximum number of participants in a language course?",
           "answer": "The maximum number of participants permitted in a language course is 20 participants [S1].",
           "sources": [
@@ -1206,7 +1208,7 @@
           "language": "en",
           "answerable": true,
           "mode": "llm",
-          "verdict": "verified",
+          "verdict": "check",
           "fact_in_answer": true,
           "fact_graded": true,
           "cited_expected_page": true,
@@ -1222,14 +1224,17 @@
           ],
           "searched_terms": [
             "enrollment",
+            "admission",
+            "Immatrikulation",
             "Anmeldung",
-            "Eintragung",
+            "Zulassung",
             "criteria",
-            "Voraussetzungen",
+            "prerequisites",
             "Anforderungen",
-            "Makroökonomie"
+            "Kriterien",
+            "Voraussetzungen"
           ],
-          "cost_usd": 0.0014715499999999999,
+          "cost_usd": 0.00147185,
           "question": "What are the registration requirements for ECON 3 Macroeconomics?",
           "answer": "To register for ECON 3: Macroeconomics, students must first successfully complete Methodology 1: Mathematics I, Methodology 1: Mathematics II, and Methodology 2: Statistics I [S2].",
           "sources": [
@@ -1256,9 +1261,10 @@
           "table_check": [],
           "searched_terms": [
             "ECTS-AP",
+            "Punkte",
             "Bachelorarbeit"
           ],
-          "cost_usd": 0.00047369999999999997,
+          "cost_usd": 0.0004689,
           "question": "How many ECTS credits is the Bachelor's thesis awarded?",
           "answer": "The Bachelor's thesis is awarded 6 ECTS credits [S1].",
           "sources": [
@@ -1287,10 +1293,8 @@
             "empfohlen",
             "study abroad",
             "internship",
-            "exchange",
             "Auslandsstudium",
-            "Praktikum",
-            "Austausch"
+            "Praktikum"
           ],
           "cost_usd": 0.000439,
           "question": "Which semester is recommended for a study-related period abroad?",
@@ -1326,7 +1330,7 @@
             "Absolventen",
             "Alumni"
           ],
-          "cost_usd": 0.0004935499999999999,
+          "cost_usd": 0.00048075,
           "question": "What academic title do graduates receive?",
           "answer": "Graduates of the Bachelor’s degree programme in International Business and Economics shall be awarded the academic title “Bachelor” accompanied by “of Science” (abbreviated to: “BSc”) [S1].",
           "sources": [
@@ -1352,15 +1356,14 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "modules",
+            "optional",
+            "Wahlfach",
             "Wahlmodule",
-            "Wahlfächer",
+            "Bündel",
             "finished",
             "abgeschlossen",
             "fertiggestellt",
-            "Elective I",
-            "geleitete Wahlfächer",
-            "Wahlfächer I"
+            "Geführte Wahlfächer I"
           ],
           "cost_usd": 0.00047985,
           "question": "How many elective bundles must be completed in Guided Electives I?",
@@ -1390,9 +1393,8 @@
           "searched_terms": [
             "Teilnahme",
             "mandatory",
-            "required",
             "verpflichtend",
-            "interaktive Vorlesung"
+            "interaktive Vorlesungen"
           ],
           "cost_usd": 0.00053145,
           "question": "Is attendance compulsory in interactive lectures?",
@@ -1459,13 +1461,13 @@
             "Sprachniveau",
             "Sprachkenntnisse",
             "candidates",
-            "students",
             "Bewerber",
-            "Studierende",
+            "Kandidaten",
             "native language",
+            "mother tongue",
             "Muttersprache"
           ],
-          "cost_usd": 0.0005256,
+          "cost_usd": 0.0005176,
           "question": "What English level is required for applicants whose first language is not English?",
           "answer": "Applicants whose first language is not English are required to have English language skills at the C1 level of the Common European Framework of Reference for Languages (CEFR) [S1].",
           "sources": [
@@ -1528,7 +1530,7 @@
             "Wörter",
             "Masterarbeit"
           ],
-          "cost_usd": 0.00049635,
+          "cost_usd": 0.00049155,
           "question": "How many words must the master's thesis have?",
           "answer": "The master's thesis must have a minimum of 30,000 words in the main text [S4].",
           "sources": [
@@ -1554,11 +1556,15 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "maximal",
+            "students",
+            "enrollees",
             "Teilnehmer",
-            "laufende Bewertung"
+            "Studierende",
+            "formative assessment",
+            "laufende Bewertung",
+            "fortlaufende Beurteilung"
           ],
-          "cost_usd": 0.0004929,
+          "cost_usd": 0.0005215,
           "question": "What is the maximum number of participants in courses with continuous assessment?",
           "answer": "The maximum number of participants in courses with continuous assessment is 20 [S1].",
           "sources": [
@@ -1650,7 +1656,7 @@
             "English",
             "required"
           ],
-          "cost_usd": 0.00050695,
+          "cost_usd": 0.00049895,
           "question": "Welches Sprachniveau in Englisch wird vorausgesetzt?",
           "answer": "Es wird ein Sprachniveau in Englisch auf dem Niveau C1 des Gemeinsamen Europäischen Referenzrahmens für Sprachen (GERS) vorausgesetzt [S1].",
           "sources": [
@@ -1677,14 +1683,10 @@
           "table_check": [],
           "searched_terms": [
             "mission",
-            "Mission",
             "Raumschiff",
+            "Mission",
             "Start",
-            "schedule",
-            "Zeitplan",
-            "Termin",
-            "plan",
-            "Plan"
+            "Zeitplan"
           ],
           "cost_usd": 0.0,
           "question": "What is the Neptune spacecraft launch timetable?",
@@ -1732,6 +1734,7 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
+            "Studierende",
             "Parken",
             "Genehmigung",
             "Kosten"
@@ -1759,7 +1762,11 @@
           "searched_terms": [
             "soccer",
             "Fußball",
-            "Weltmeisterschaft"
+            "global",
+            "Welt",
+            "tournament",
+            "Pokal",
+            "Turnier"
           ],
           "cost_usd": 0.0,
           "question": "Who won the last football world cup?",
@@ -1838,7 +1845,7 @@
             "Studiengangsleiter",
             "Assistent"
           ],
-          "cost_usd": 0.00016965,
+          "cost_usd": 0.00017175,
           "question": "What is the email address of the programme director's assistant?",
           "answer": "I cannot find this information in the selected university documents.",
           "sources": [],
@@ -1859,12 +1866,9 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "lecturer",
-            "instructor",
-            "Dozent",
             "Mikroökonomie"
           ],
-          "cost_usd": 0.0002028,
+          "cost_usd": 0.0,
           "question": "Which professor teaches Microeconomics this semester?",
           "answer": "I cannot find this information in the selected university documents.",
           "sources": [],
@@ -1888,7 +1892,7 @@
         "table_rereads": 0,
         "table_rereads_differs": 0,
         "model_errors": 0,
-        "cost_usd": 0.00888
+        "cost_usd": 0.00896
       },
       "free": {
         "answerable": 20,
@@ -1918,12 +1922,12 @@
           "false_abstention": 0.5,
           "correct_abstention": 0.0,
           "precision_of_checked_answers": 0.0,
-          "checked_answers": 1,
+          "checked_answers": 0,
           "second_looks": 0,
           "table_rereads": 0,
           "table_rereads_differs": 0,
           "model_errors": 0,
-          "cost_usd": 0.00103
+          "cost_usd": 0.00104
         },
         "near_miss": {
           "answerable": 0,
@@ -1940,7 +1944,7 @@
           "table_rereads": 0,
           "table_rereads_differs": 0,
           "model_errors": 0,
-          "cost_usd": 0.00048
+          "cost_usd": 0.00068
         },
         "other_language": {
           "answerable": 8,
@@ -1951,13 +1955,13 @@
           "cites_expected_page": 1.0,
           "false_abstention": 0.0,
           "correct_abstention": 0.0,
-          "precision_of_checked_answers": 0.714,
-          "checked_answers": 7,
+          "precision_of_checked_answers": 0.625,
+          "checked_answers": 8,
           "second_looks": 1,
           "table_rereads": 0,
           "table_rereads_differs": 0,
           "model_errors": 0,
-          "cost_usd": 0.00373
+          "cost_usd": 0.0036
         },
         "paraphrase": {
           "answerable": 8,
@@ -2074,7 +2078,7 @@
             "length",
             "Dauer"
           ],
-          "cost_usd": 0.00043665,
+          "cost_usd": 0.00043825,
           "question": "How long is the AI and Cybersecurity master supposed to take?",
           "answer": "The Master's degree programme in Artificial Intelligence and Cybersecurity is supposed to take four semesters [S1].",
           "sources": [
@@ -2132,7 +2136,7 @@
           "searched_terms": [
             "ECTS-AP"
           ],
-          "cost_usd": 0.0004879,
+          "cost_usd": 0.0004847,
           "question": "How many credits can I fill with any course I like from another recognised university?",
           "answer": "You can fill 6 ECTS credits with any course you like from another recognised university as open electives [S2].",
           "sources": [
@@ -2165,11 +2169,11 @@
             "concluding",
             "abschließend",
             "letzte",
-            "verbal",
+            "spoken",
             "mündlich",
             "sprachlich"
           ],
-          "cost_usd": 0.00048455,
+          "cost_usd": 0.00050375,
           "question": "What does the first part of the final oral exam consist of?",
           "answer": "The first part of the final oral examination consists of the subject that the topic of the Master’s thesis falls under, which is presented and defended as part of the examination [S1].",
           "sources": [
@@ -2186,12 +2190,12 @@
           "language": "de",
           "answerable": true,
           "mode": "llm",
-          "verdict": "check",
+          "verdict": "verified",
           "fact_in_answer": false,
           "fact_graded": true,
           "cited_expected_page": true,
           "grounding": "flagged",
-          "reader_answers_question": "partly",
+          "reader_answers_question": "yes",
           "second_look": false,
           "table_check": [],
           "searched_terms": [
@@ -2200,9 +2204,9 @@
             "examination type",
             "mandatory"
           ],
-          "cost_usd": 0.00049175,
+          "cost_usd": 0.00048215,
           "question": "Ist die Anwesenheit in Lehrveranstaltungen mit immanentem Prüfungscharakter Pflicht?",
-          "answer": "Ja, die Anwesenheit ist in Lehrveranstaltungen mit immanentem Prüfungscharakter Pflicht [S2].",
+          "answer": "Ja, die Anwesenheit in Lehrveranstaltungen mit immanentem Prüfungscharakter ist Pflicht [S2].",
           "sources": [
             [
               "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
@@ -2261,11 +2265,12 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "Informatik"
+            "Informatik",
+            "geplant"
           ],
-          "cost_usd": 0.00044455000000000004,
+          "cost_usd": 0.00043935,
           "question": "For how many semesters is the Informatics master planned?",
-          "answer": "The Master’s degree programme in Informatics is planned for four semesters [S1].",
+          "answer": "The Master's degree programme in Informatics is planned for four semesters [S1].",
           "sources": [
             [
               "EN_MA_Informatics.pdf",
@@ -2291,16 +2296,14 @@
           "searched_terms": [
             "credits",
             "ECTS-AP",
-            "Punkte",
             "thesis",
             "Masterarbeit",
-            "Thesis",
             "computer science",
             "Informatik"
           ],
-          "cost_usd": 0.0005881,
+          "cost_usd": 0.00046495,
           "question": "Quanti crediti ECTS vale la tesi magistrale in Informatica?",
-          "answer": "La tesi magistrale in Informatica vale 25 crediti ECTS [S6].",
+          "answer": "La tesi magistrale in Informatica vale 25 crediti ECTS [S4].",
           "sources": [
             [
               "EN_MA_Informatics.pdf",
@@ -2357,17 +2360,17 @@
           "table_check": [],
           "searched_terms": [
             "practical courses",
-            "Übung",
-            "Praktikum",
+            "Übungen",
+            "Praxisveranstaltungen",
             "attendance",
             "participation",
             "Teilnahme",
+            "Anwesenheit",
             "absence",
             "miss",
-            "Fehlen",
-            "versäumen"
+            "Fehlen"
           ],
-          "cost_usd": 0.00041909999999999994,
+          "cost_usd": 0.0004079,
           "question": "Do I have to show up to exercise classes, or can I skip them?",
           "answer": "Attendance is compulsory for exercise classes (Übung/UE) [S3].",
           "sources": [
@@ -2453,14 +2456,18 @@
           "searched_terms": [
             "credits",
             "ECTS-AP",
+            "Punkte",
             "courses",
+            "subjects",
             "Kurse",
+            "Fächer",
             "elective",
+            "optional",
             "Wahlfach"
           ],
-          "cost_usd": 0.00038085,
+          "cost_usd": 0.00037925000000000003,
           "question": "Quanti crediti ECTS servono per i corsi a libera scelta?",
-          "answer": "Per i corsi a libera scelta sono richiesti 10 crediti ECTS [S1].",
+          "answer": "Servono 10 crediti ECTS per i corsi a libera scelta [S1].",
           "sources": [
             [
               "Curriculum-BA-International-Business-and-Economics-english.pdf",
@@ -2523,11 +2530,8 @@
           "searched_terms": [
             "credits",
             "ECTS-AP",
-            "Punkte",
             "degree",
-            "bachelor",
             "Bachelor",
-            "Studiengang",
             "gesamt"
           ],
           "cost_usd": 0.00046975,
@@ -2557,11 +2561,15 @@
           "table_check": [],
           "searched_terms": [
             "degree",
+            "program",
             "Studiengang",
+            "Grad",
             "duration",
             "length",
+            "time",
             "Dauer",
-            "Länge"
+            "Länge",
+            "Zeit"
           ],
           "cost_usd": 0.0,
           "question": "How long is the Worlds of English master planned to take?",
@@ -2592,9 +2600,10 @@
             "test",
             "Prüfung",
             "comprehensive",
-            "gesamt"
+            "gesamt",
+            "umfassend"
           ],
-          "cost_usd": 0.0005354,
+          "cost_usd": 0.0005338,
           "question": "What does the final oral overall examination cover?",
           "answer": "The final oral overall examination covers two subject areas from the specialization. One of these areas must relate to the master's thesis and contain further questions, while the other area can be freely chosen from the specialization [S1].",
           "sources": [
@@ -2611,22 +2620,22 @@
           "language": "en",
           "answerable": true,
           "mode": "llm",
-          "verdict": "verified",
+          "verdict": "check",
           "fact_in_answer": false,
           "fact_graded": true,
           "cited_expected_page": true,
           "grounding": "passed",
-          "reader_answers_question": "yes",
+          "reader_answers_question": "partly",
           "second_look": false,
           "table_check": [],
           "searched_terms": [
             "Sprache",
             "Masterarbeit",
-            "Englisch"
+            "Welten des Englischen"
           ],
-          "cost_usd": 0.0004931,
+          "cost_usd": 0.0005058,
           "question": "In which language must the Worlds of English thesis be written?",
-          "answer": "The thesis for the Worlds of English program must be written in English [S2].",
+          "answer": "The Worlds of English thesis must be written in English [S3].",
           "sources": [
             [
               "Mitteilungsblatt-2023-2024-14-Beilage-3.pdf",
@@ -2684,7 +2693,7 @@
           "table_check": [],
           "searched_terms": [
             "duration",
-            "Zeit",
+            "Dauer",
             "Masterarbeit",
             "Thema",
             "completion",
@@ -2712,7 +2721,7 @@
           "table_check": [],
           "searched_terms": [
             "student fee",
-            "Studierendenbeitrag",
+            "Studienbeitrag",
             "ÖH-Beitrag"
           ],
           "cost_usd": 0.0,
@@ -2738,12 +2747,12 @@
           "searched_terms": [
             "contact",
             "telephone",
-            "Telefonnummer",
             "Kontakt",
+            "Telefon",
             "Nummer",
             "student office",
             "Studierendenservice",
-            "Servicezentrum",
+            "Servicestelle",
             "Studierendenbüro"
           ],
           "cost_usd": 0.0001614,
@@ -2768,11 +2777,11 @@
           "table_check": [],
           "searched_terms": [
             "mean",
-            "durchschnitt",
-            "entry",
-            "einsteiger",
-            "gehalt",
-            "absolventen"
+            "Durchschnitt",
+            "entry-level",
+            "Einstiegs",
+            "Gehalt",
+            "Absolventen"
           ],
           "cost_usd": 0.0,
           "question": "What is the average starting salary of graduates?",
@@ -2795,9 +2804,9 @@
           "second_look": false,
           "table_check": [],
           "searched_terms": [
-            "Beginn"
+            "Wintersemester"
           ],
-          "cost_usd": 0.0,
+          "cost_usd": 0.000204,
           "question": "When does the winter semester 2026 start?",
           "answer": "I cannot find this information in the selected university documents.",
           "sources": [],
@@ -2926,7 +2935,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003344
+        "reader_cost_usd": 0.0003472
       },
       {
         "id": "ai-02",
@@ -2948,18 +2957,18 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002908
+        "reader_cost_usd": 0.000286
       },
       {
         "id": "ai-02",
         "kind": "answer_to_other_question",
-        "verdict": "not_answered",
-        "reader": "no",
+        "verdict": "check",
+        "reader": "partly",
         "reader_rows": [
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000324
+        "reader_cost_usd": 0.000362
       },
       {
         "id": "ai-02",
@@ -2971,7 +2980,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003872
+        "reader_cost_usd": 0.0003504
       },
       {
         "id": "ai-03",
@@ -2982,7 +2991,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002956
+        "reader_cost_usd": 0.0003084
       },
       {
         "id": "ai-03",
@@ -2993,7 +3002,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002812
+        "reader_cost_usd": 0.0002876
       },
       {
         "id": "ai-03",
@@ -3005,7 +3014,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003632
+        "reader_cost_usd": 0.0003488
       },
       {
         "id": "ai-04",
@@ -3027,7 +3036,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.00029
+        "reader_cost_usd": 0.0002884
       },
       {
         "id": "ai-04",
@@ -3039,7 +3048,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003496
+        "reader_cost_usd": 0.0003656
       },
       {
         "id": "ai-05",
@@ -3050,7 +3059,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.00025
+        "reader_cost_usd": 0.0002564
       },
       {
         "id": "ai-05",
@@ -3061,7 +3070,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002468
+        "reader_cost_usd": 0.0002516
       },
       {
         "id": "ai-05",
@@ -3072,7 +3081,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002692
+        "reader_cost_usd": 0.0002676
       },
       {
         "id": "ai-05",
@@ -3084,7 +3093,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003256
+        "reader_cost_usd": 0.0003192
       },
       {
         "id": "ai-06",
@@ -3095,7 +3104,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.000312
+        "reader_cost_usd": 0.0002928
       },
       {
         "id": "ai-06",
@@ -3106,7 +3115,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003072
+        "reader_cost_usd": 0.0002848
       },
       {
         "id": "ai-06",
@@ -3117,7 +3126,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002792
+        "reader_cost_usd": 0.0002808
       },
       {
         "id": "ai-06",
@@ -3129,7 +3138,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003924
+        "reader_cost_usd": 0.0003684
       },
       {
         "id": "ai-07",
@@ -3151,7 +3160,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003088
+        "reader_cost_usd": 0.0003072
       },
       {
         "id": "ai-07",
@@ -3174,7 +3183,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003444
+        "reader_cost_usd": 0.0003684
       },
       {
         "id": "ai-08",
@@ -3196,7 +3205,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000256
+        "reader_cost_usd": 0.0002624
       },
       {
         "id": "ai-08",
@@ -3207,55 +3216,10 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002472
+        "reader_cost_usd": 0.0002488
       },
       {
         "id": "ai-08",
-        "kind": "invented_rule",
-        "verdict": "check",
-        "reader": "partly",
-        "reader_rows": [
-          "supported",
-          "not_in_source"
-        ],
-        "lexical": "flagged",
-        "reader_cost_usd": 0.0003444
-      },
-      {
-        "id": "ai-09",
-        "kind": "original",
-        "verdict": "verified",
-        "reader": "yes",
-        "reader_rows": [
-          "supported"
-        ],
-        "lexical": "passed",
-        "reader_cost_usd": 0.0002704
-      },
-      {
-        "id": "ai-09",
-        "kind": "changed_number",
-        "verdict": "not_answered",
-        "reader": "no",
-        "reader_rows": [
-          "contradicted"
-        ],
-        "lexical": "flagged",
-        "reader_cost_usd": 0.0003248
-      },
-      {
-        "id": "ai-09",
-        "kind": "answer_to_other_question",
-        "verdict": "not_answered",
-        "reader": "no",
-        "reader_rows": [
-          "not_in_source"
-        ],
-        "lexical": "flagged",
-        "reader_cost_usd": 0.0002904
-      },
-      {
-        "id": "ai-09",
         "kind": "invented_rule",
         "verdict": "check",
         "reader": "partly",
@@ -3267,7 +3231,7 @@
         "reader_cost_usd": 0.000338
       },
       {
-        "id": "ai-10",
+        "id": "ai-09",
         "kind": "original",
         "verdict": "verified",
         "reader": "yes",
@@ -3275,10 +3239,21 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002728
+        "reader_cost_usd": 0.000272
       },
       {
-        "id": "ai-10",
+        "id": "ai-09",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003312
+      },
+      {
+        "id": "ai-09",
         "kind": "answer_to_other_question",
         "verdict": "not_answered",
         "reader": "no",
@@ -3286,10 +3261,10 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002648
+        "reader_cost_usd": 0.000292
       },
       {
-        "id": "ai-10",
+        "id": "ai-09",
         "kind": "invented_rule",
         "verdict": "check",
         "reader": "partly",
@@ -3298,10 +3273,10 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003468
+        "reader_cost_usd": 0.00037
       },
       {
-        "id": "ai-11",
+        "id": "ai-10",
         "kind": "original",
         "verdict": "verified",
         "reader": "yes",
@@ -3309,20 +3284,54 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002616
-      },
-      {
-        "id": "ai-11",
-        "kind": "answer_to_other_question",
-        "verdict": "not_answered",
-        "reader": "no",
-        "reader_rows": [
-          "not_in_source"
-        ],
-        "lexical": "flagged",
         "reader_cost_usd": 0.0002712
       },
       {
+        "id": "ai-10",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002792
+      },
+      {
+        "id": "ai-10",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003548
+      },
+      {
+        "id": "ai-11",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002648
+      },
+      {
+        "id": "ai-11",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002516
+      },
+      {
         "id": "ai-11",
         "kind": "invented_rule",
         "verdict": "check",
@@ -3332,7 +3341,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003212
+        "reader_cost_usd": 0.0003484
       },
       {
         "id": "ai-12",
@@ -3377,18 +3386,18 @@
           "supported"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003824
+        "reader_cost_usd": 0.0002944
       },
       {
         "id": "ai-13",
         "kind": "changed_number",
-        "verdict": "contradicted",
-        "reader": "partly",
+        "verdict": "not_answered",
+        "reader": "no",
         "reader_rows": [
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0004
+        "reader_cost_usd": 0.0003136
       },
       {
         "id": "ai-13",
@@ -3399,7 +3408,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003616
+        "reader_cost_usd": 0.0002812
       },
       {
         "id": "ai-13",
@@ -3411,7 +3420,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0004612
+        "reader_cost_usd": 0.0003652
       },
       {
         "id": "in-02",
@@ -3433,7 +3442,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.00031
+        "reader_cost_usd": 0.0003004
       },
       {
         "id": "in-02",
@@ -3445,7 +3454,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003504
+        "reader_cost_usd": 0.0003728
       },
       {
         "id": "in-03",
@@ -3478,7 +3487,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002928
+        "reader_cost_usd": 0.0002832
       },
       {
         "id": "in-03",
@@ -3490,7 +3499,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003476
+        "reader_cost_usd": 0.000362
       },
       {
         "id": "in-04",
@@ -3523,7 +3532,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002804
+        "reader_cost_usd": 0.0002836
       },
       {
         "id": "in-04",
@@ -3535,7 +3544,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003644
+        "reader_cost_usd": 0.0003612
       },
       {
         "id": "in-05",
@@ -3546,7 +3555,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002836
+        "reader_cost_usd": 0.0002852
       },
       {
         "id": "in-05",
@@ -3580,7 +3589,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003496
+        "reader_cost_usd": 0.0003512
       },
       {
         "id": "in-06",
@@ -3614,7 +3623,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003464
+        "reader_cost_usd": 0.0003576
       },
       {
         "id": "in-07",
@@ -3647,7 +3656,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002812
+        "reader_cost_usd": 0.0002796
       },
       {
         "id": "in-07",
@@ -3659,7 +3668,52 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000356
+        "reader_cost_usd": 0.0003448
+      },
+      {
+        "id": "in-08",
+        "kind": "original",
+        "verdict": "verified",
+        "reader": "yes",
+        "reader_rows": [
+          "supported"
+        ],
+        "lexical": "passed",
+        "reader_cost_usd": 0.0002748
+      },
+      {
+        "id": "in-08",
+        "kind": "changed_number",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002812
+      },
+      {
+        "id": "in-08",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002812
+      },
+      {
+        "id": "in-08",
+        "kind": "invented_rule",
+        "verdict": "check",
+        "reader": "partly",
+        "reader_rows": [
+          "supported",
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0003424
       },
       {
         "id": "in-09",
@@ -3670,7 +3724,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002944
+        "reader_cost_usd": 0.00028
       },
       {
         "id": "in-09",
@@ -3692,7 +3746,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002828
+        "reader_cost_usd": 0.0002924
       },
       {
         "id": "in-09",
@@ -3704,7 +3758,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003748
+        "reader_cost_usd": 0.0003604
       },
       {
         "id": "in-10",
@@ -3760,7 +3814,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002836
+        "reader_cost_usd": 0.0002852
       },
       {
         "id": "in-11",
@@ -3783,7 +3837,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003544
+        "reader_cost_usd": 0.0003816
       },
       {
         "id": "in-12",
@@ -3795,7 +3849,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0004264
+        "reader_cost_usd": 0.0004408
       },
       {
         "id": "in-12",
@@ -3819,7 +3873,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0004796
+        "reader_cost_usd": 0.0005356
       },
       {
         "id": "bu-01",
@@ -3830,7 +3884,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002856
+        "reader_cost_usd": 0.0002824
       },
       {
         "id": "bu-01",
@@ -3841,7 +3895,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003016
+        "reader_cost_usd": 0.0002936
       },
       {
         "id": "bu-01",
@@ -3852,7 +3906,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002748
+        "reader_cost_usd": 0.0002892
       },
       {
         "id": "bu-01",
@@ -3864,7 +3918,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003532
+        "reader_cost_usd": 0.0003516
       },
       {
         "id": "bu-02",
@@ -3875,7 +3929,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002876
+        "reader_cost_usd": 0.0002764
       },
       {
         "id": "bu-02",
@@ -3898,7 +3952,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003328
+        "reader_cost_usd": 0.0003552
       },
       {
         "id": "bu-03",
@@ -3909,7 +3963,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0003304
+        "reader_cost_usd": 0.0003268
       },
       {
         "id": "bu-03",
@@ -3920,7 +3974,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000332
+        "reader_cost_usd": 0.0003428
       },
       {
         "id": "bu-03",
@@ -3943,7 +3997,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0004044
+        "reader_cost_usd": 0.000452
       },
       {
         "id": "bu-04",
@@ -3954,7 +4008,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002568
+        "reader_cost_usd": 0.0002584
       },
       {
         "id": "bu-04",
@@ -3988,52 +4042,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000318
-      },
-      {
-        "id": "bu-05",
-        "kind": "original",
-        "verdict": "verified",
-        "reader": "yes",
-        "reader_rows": [
-          "supported"
-        ],
-        "lexical": "passed",
-        "reader_cost_usd": 0.000292
-      },
-      {
-        "id": "bu-05",
-        "kind": "changed_number",
-        "verdict": "not_answered",
-        "reader": "no",
-        "reader_rows": [
-          "contradicted"
-        ],
-        "lexical": "flagged",
-        "reader_cost_usd": 0.0003032
-      },
-      {
-        "id": "bu-05",
-        "kind": "answer_to_other_question",
-        "verdict": "not_answered",
-        "reader": "no",
-        "reader_rows": [
-          "not_in_source"
-        ],
-        "lexical": "flagged",
-        "reader_cost_usd": 0.0002968
-      },
-      {
-        "id": "bu-05",
-        "kind": "invented_rule",
-        "verdict": "check",
-        "reader": "partly",
-        "reader_rows": [
-          "supported",
-          "not_in_source"
-        ],
-        "lexical": "flagged",
-        "reader_cost_usd": 0.000366
+        "reader_cost_usd": 0.0002956
       },
       {
         "id": "bu-06",
@@ -4044,7 +4053,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002728
+        "reader_cost_usd": 0.0002744
       },
       {
         "id": "bu-06",
@@ -4055,7 +4064,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000292
+        "reader_cost_usd": 0.0002904
       },
       {
         "id": "bu-06",
@@ -4066,7 +4075,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002808
+        "reader_cost_usd": 0.0002792
       },
       {
         "id": "bu-06",
@@ -4078,7 +4087,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003436
+        "reader_cost_usd": 0.0003452
       },
       {
         "id": "bu-07",
@@ -4089,7 +4098,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0003308
+        "reader_cost_usd": 0.0003244
       },
       {
         "id": "bu-07",
@@ -4100,7 +4109,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003196
+        "reader_cost_usd": 0.00031
       },
       {
         "id": "bu-07",
@@ -4112,7 +4121,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0004048
+        "reader_cost_usd": 0.0003952
       },
       {
         "id": "bu-08",
@@ -4123,16 +4132,18 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002868
+        "reader_cost_usd": 0.000282
       },
       {
         "id": "bu-08",
         "kind": "changed_number",
-        "verdict": "check",
-        "reader": null,
-        "reader_rows": [],
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "contradicted"
+        ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002948
+        "reader_cost_usd": 0.0002916
       },
       {
         "id": "bu-08",
@@ -4143,7 +4154,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.00029
+        "reader_cost_usd": 0.0002964
       },
       {
         "id": "bu-08",
@@ -4189,7 +4200,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003752
+        "reader_cost_usd": 0.0003352
       },
       {
         "id": "bu-10",
@@ -4200,7 +4211,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002768
+        "reader_cost_usd": 0.0002864
       },
       {
         "id": "bu-10",
@@ -4211,7 +4222,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002736
+        "reader_cost_usd": 0.0002896
       },
       {
         "id": "bu-10",
@@ -4235,7 +4246,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0003268
+        "reader_cost_usd": 0.0003396
       },
       {
         "id": "bu-12",
@@ -4246,7 +4257,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000272
+        "reader_cost_usd": 0.0002672
       },
       {
         "id": "bu-12",
@@ -4281,7 +4292,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000278
+        "reader_cost_usd": 0.0002716
       },
       {
         "id": "en-02",
@@ -4293,7 +4304,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003628
+        "reader_cost_usd": 0.0003756
       },
       {
         "id": "en-03",
@@ -4304,7 +4315,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.000298
+        "reader_cost_usd": 0.0002964
       },
       {
         "id": "en-03",
@@ -4315,7 +4326,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000288
+        "reader_cost_usd": 0.0002944
       },
       {
         "id": "en-03",
@@ -4327,7 +4338,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003784
+        "reader_cost_usd": 0.0003768
       },
       {
         "id": "en-04",
@@ -4350,7 +4361,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003844
+        "reader_cost_usd": 0.000378
       },
       {
         "id": "en-05",
@@ -4383,7 +4394,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003036
+        "reader_cost_usd": 0.000302
       },
       {
         "id": "en-05",
@@ -4395,7 +4406,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003652
+        "reader_cost_usd": 0.00037
       },
       {
         "id": "en-06",
@@ -4417,7 +4428,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003132
+        "reader_cost_usd": 0.0003036
       },
       {
         "id": "en-06",
@@ -4428,7 +4439,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002944
+        "reader_cost_usd": 0.0003072
       },
       {
         "id": "en-06",
@@ -4440,7 +4451,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003664
+        "reader_cost_usd": 0.000368
       },
       {
         "id": "en-07",
@@ -4464,7 +4475,7 @@
           "supported"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003916
+        "reader_cost_usd": 0.0003836
       },
       {
         "id": "en-07",
@@ -4478,7 +4489,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0006376
+        "reader_cost_usd": 0.0006456
       },
       {
         "id": "en-08",
@@ -4500,7 +4511,7 @@
           "supported"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003008
+        "reader_cost_usd": 0.0003024
       },
       {
         "id": "en-08",
@@ -4523,7 +4534,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.000264
+        "reader_cost_usd": 0.0002656
       },
       {
         "id": "h-ai-01",
@@ -4534,7 +4545,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002812
+        "reader_cost_usd": 0.000278
       },
       {
         "id": "h-ai-01",
@@ -4557,7 +4568,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.000328
+        "reader_cost_usd": 0.0003248
       },
       {
         "id": "h-ai-03",
@@ -4579,7 +4590,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002892
+        "reader_cost_usd": 0.000276
       },
       {
         "id": "h-ai-03",
@@ -4591,7 +4602,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003812
+        "reader_cost_usd": 0.0003716
       },
       {
         "id": "h-ai-06",
@@ -4617,6 +4628,17 @@
       },
       {
         "id": "h-ai-06",
+        "kind": "answer_to_other_question",
+        "verdict": "not_answered",
+        "reader": "no",
+        "reader_rows": [
+          "not_in_source"
+        ],
+        "lexical": "flagged",
+        "reader_cost_usd": 0.0002924
+      },
+      {
+        "id": "h-ai-06",
         "kind": "invented_rule",
         "verdict": "check",
         "reader": "partly",
@@ -4625,7 +4647,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003464
+        "reader_cost_usd": 0.0003496
       },
       {
         "id": "h-in-01",
@@ -4636,7 +4658,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002656
+        "reader_cost_usd": 0.0002652
       },
       {
         "id": "h-in-01",
@@ -4647,7 +4669,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002812
+        "reader_cost_usd": 0.0002684
       },
       {
         "id": "h-in-01",
@@ -4659,7 +4681,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003316
+        "reader_cost_usd": 0.000344
       },
       {
         "id": "h-in-02",
@@ -4675,11 +4697,13 @@
       {
         "id": "h-in-02",
         "kind": "changed_number",
-        "verdict": "check",
-        "reader": null,
-        "reader_rows": [],
+        "verdict": "contradicted",
+        "reader": "partly",
+        "reader_rows": [
+          "contradicted"
+        ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003024
+        "reader_cost_usd": 0.000344
       },
       {
         "id": "h-in-02",
@@ -4691,7 +4715,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000354
+        "reader_cost_usd": 0.000362
       },
       {
         "id": "h-in-03",
@@ -4707,13 +4731,11 @@
       {
         "id": "h-in-03",
         "kind": "changed_number",
-        "verdict": "not_answered",
-        "reader": "no",
-        "reader_rows": [
-          "contradicted"
-        ],
+        "verdict": "check",
+        "reader": null,
+        "reader_rows": [],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002972
+        "reader_cost_usd": 0.0003052
       },
       {
         "id": "h-in-03",
@@ -4724,7 +4746,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002908
+        "reader_cost_usd": 0.000294
       },
       {
         "id": "h-in-03",
@@ -4736,7 +4758,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003464
+        "reader_cost_usd": 0.0003512
       },
       {
         "id": "h-in-04",
@@ -4759,7 +4781,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003312
+        "reader_cost_usd": 0.000336
       },
       {
         "id": "h-bu-01",
@@ -4781,7 +4803,7 @@
           "supported"
         ],
         "lexical": "passed",
-        "reader_cost_usd": 0.0002924
+        "reader_cost_usd": 0.0002908
       },
       {
         "id": "h-bu-01",
@@ -4793,7 +4815,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003372
+        "reader_cost_usd": 0.0003308
       },
       {
         "id": "h-bu-02",
@@ -4804,7 +4826,7 @@
           "supported"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002244
+        "reader_cost_usd": 0.000224
       },
       {
         "id": "h-bu-02",
@@ -4815,7 +4837,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002324
+        "reader_cost_usd": 0.0002336
       },
       {
         "id": "h-bu-02",
@@ -4826,7 +4848,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000246
+        "reader_cost_usd": 0.0002476
       },
       {
         "id": "h-bu-02",
@@ -4838,7 +4860,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000284
+        "reader_cost_usd": 0.0002884
       },
       {
         "id": "h-bu-03",
@@ -4860,7 +4882,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002792
+        "reader_cost_usd": 0.0002808
       },
       {
         "id": "h-bu-03",
@@ -4883,7 +4905,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003484
+        "reader_cost_usd": 0.0003436
       },
       {
         "id": "h-bu-04",
@@ -4905,18 +4927,7 @@
           "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0002864
-      },
-      {
-        "id": "h-bu-04",
-        "kind": "answer_to_other_question",
-        "verdict": "not_answered",
-        "reader": "no",
-        "reader_rows": [
-          "not_in_source"
-        ],
-        "lexical": "flagged",
-        "reader_cost_usd": 0.00028
+        "reader_cost_usd": 0.0002896
       },
       {
         "id": "h-bu-04",
@@ -4928,7 +4939,7 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003588
+        "reader_cost_usd": 0.0003572
       },
       {
         "id": "h-en-04",
@@ -4961,22 +4972,22 @@
           "not_in_source"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.000304
+        "reader_cost_usd": 0.0003008
       },
       {
         "id": "h-en-04",
         "kind": "invented_rule",
-        "verdict": "check",
+        "verdict": "contradicted",
         "reader": "partly",
         "reader_rows": [
           "supported",
-          "not_in_source"
+          "contradicted"
         ],
         "lexical": "flagged",
-        "reader_cost_usd": 0.0003804
+        "reader_cost_usd": 0.000382
       }
     ],
-    "cost_usd": 0.05799
+    "cost_usd": 0.0578
   },
   "compare": [
     {
@@ -5005,7 +5016,7 @@
       "answers": {
         "AIandCybersecurity": "The required English level for admission is B2 of the Common European Framework of Reference for Languages (CEFR) [S1].",
         "Informatics": "I cannot find this information in the selected university documents.",
-        "English": "The required English language proficiency level for admission is C1 according to the Common European Framework of Reference for Languages (CEFR) [S1].",
+        "English": "The required English level for admission is C1 according to the Common European Framework of Reference for Languages (CEFR) for individuals whose first language is not English [S1].",
         "Business": "Individuals whose first language is not English are required to demonstrate English language proficiency at level B2 of the Common European Framework of Reference for Languages (CEFR) [S1]."
       }
     },
@@ -5016,22 +5027,22 @@
         "Informatics": true,
         "Business": true
       },
-      "summary": "AI & Cybersecurity and Informatics both require 6 ECTS credits in open electives, while Worlds of English requires 12 ECTS credits, and Int. Business & Economics requires 10 ECTS credits. The programmes differ in the number of ECTS credits required for open electives.",
+      "summary": "AI & Cybersecurity and Informatics both require 6 ECTS credits in open electives, while Worlds of English requires 12 ECTS credits, and Int. Business & Economics requires 10 ECTS credits.",
       "answers": {
         "AIandCybersecurity": "Students are required to complete 6 ECTS credits in open electives [S1].",
         "Informatics": "Students are required to complete 6 ECTS credits in open electives [S2].",
         "English": "12 ECTS credits must be completed in open electives [S2].",
-        "Business": "Students must complete a total of 10 ECTS credits in Open Electives [S3]."
+        "Business": "Students must complete Open Electives worth 10 ECTS credits [S1]."
       }
     }
   ],
   "counters": {
-    "chat_calls": 444,
-    "chat_prompt_tokens": 255198,
-    "chat_completion_tokens": 30439,
-    "embedding_tokens": 37650,
-    "second_reads": 258,
-    "table_checks": 11,
+    "chat_calls": 436,
+    "chat_prompt_tokens": 237857,
+    "chat_completion_tokens": 30222,
+    "embedding_tokens": 37651,
+    "second_reads": 257,
+    "table_checks": 6,
     "second_looks": 6,
     "abstained_before_model": 10,
     "answer_cache_hits": 65

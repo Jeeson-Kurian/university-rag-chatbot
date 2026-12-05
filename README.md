@@ -20,8 +20,9 @@ official rules (visa, tax, insurance).
 | **Tables are re-read from the page image.** PDF tables lose their layout in text extraction, so a number can land in the wrong row; this was the main source of wrong *checked twice* answers. Table passages are now detected and ranked below running text. When an answer cites a table page, the second-reader model looks at the *image* of the page. An answer that rests only on table rows gets one wider search that reads running text only; if running text does not confirm it, it is never labelled *checked twice*. | ![Italian question, Informatics: 25 ECTS from the rule on page 14 after a wider look](docs/submission/screenshots/10_italian_informatics_thesis.png) |
 | **Study planner: "what do I still need?"** Paste a transcript. Name, student number, birth date, address and e-mail are removed in the app *before* any AI call, and a send check re-tests the exact text. The AI sees course titles and credits only, and only for courses that do not match a curriculum course by title. Every requirement is counted in code against the curriculum page that sets it. All four programmes are covered. The privacy design comes from the author's [BriefSafe](https://github.com/Jeeson-Kurian/BreifSafe). | ![Your data stays here: removed values highlighted, the exact AI payload, send check passed](docs/submission/screenshots/08_planner_your_data_stays_here.png) |
 
-Measured in live run 8 (5 Dec) on the held-out set: **60% / 90%** correct (strict / any language,
-up from 50% / 80% in run 5), and **16 of 16** answers labelled *checked twice* were right (run 5: 12 of 13).
+Measured in live run 9 (5 Dec): on the held-out set **60% / 90%** correct (strict / any language,
+up from 50% / 80% in run 5), and every answer labelled *checked twice* was right: **16 of 16** held-out
+(run 5: 12 of 13) and **41 of 41** development (run 5: 42 of 43).
 [Details and the regressions below](#results).
 
 ## Live demo, tested on 30 Nov 2026
@@ -167,10 +168,10 @@ The gap is the honest headline: keyword search plus a hand-written glossary was 
 development questions and fails on fresh wording and on every non-English question (0 of 8). This is the problem the
 AI steps are built to solve.
 
-**AI mode, live** (`python scripts/evaluate_llm.py`, run 8 on 5 Dec 2026, 0 provider errors,
+**AI mode, live** (`python scripts/evaluate_llm.py`, run 9 on 5 Dec 2026, 0 provider errors,
 ≈ $0.09 for everything below; full report: [`eval/LLM_RESULTS.md`](eval/LLM_RESULTS.md)):
 
-| Held-out set (20 answerable + 6 not) | Free mode | **AI mode, run 8** | AI mode, run 5 (16 Nov) |
+| Held-out set (20 answerable + 6 not) | Free mode | **AI mode, run 9** | AI mode, run 5 (16 Nov) |
 |---|---|---|---|
 | Correct fact on the right page, strict keyword | 10% | **60%** | 50% |
 | … in any language (model-graded, translations count) | 10% | **90%** | 80% |
@@ -183,9 +184,11 @@ the semester plan, now "25" from the rule on page 14, after the table-only wider
 French bachelor total ("122" required subjects, now "180").
 
 On the development set AI mode gets 91% right on the right page (free 73%), refuses all 8
-unanswerable questions, and 42 of its 43 *checked twice* answers are right. That is 2 points
-below run 5 (93%): `in-01` is now refused (before, it was *wrong*: 22 instead of 34), and
-`bu-11` now cites a different page. Down-ranking table passages also moved one development
+unanswerable questions, and **all 41** of its *checked twice* answers are right (run 5: 42 of 43).
+Strictly that is 2 points below run 5 (93%): `in-01` is now refused (before, it was *wrong*: 22
+instead of 34), and two Business answers state the right fact but cite another page that also
+states it (`bu-05`, `bu-11`). The supplementary-subject answer (`in-08`) is now right: 18 ECTS,
+page 13. Down-ranking table passages also moved one development
 question's page out of the free-mode top 4 (`bu-05`; Hit@4 stays 97.8% because another question
 gained it, see [`eval/RESULTS.md`](eval/RESULTS.md)).
 
@@ -205,7 +208,7 @@ languages* and *whether the question was answered*, which word overlap cannot do
 **Compare mode:** 9 of 9 programme answers correct on three questions whose answer differs by
 programme (thesis credits, English level, open electives).
 
-**The road there is kept** in [`eval/live_runs/`](eval/live_runs/): five runs on 16 Nov and three
+**The road there is kept** in [`eval/live_runs/`](eval/live_runs/): five runs on 16 Nov and four
 on 5 Dec. Run 1 (first contact with the held-out set) scored 40% strict; every fix after it
 (answer language, German word forms, gate, no arithmetic, the table work) was made **after
 seeing held-out misses**, so the held-out numbers above are no longer blind. Run 7 is kept
@@ -214,11 +217,12 @@ semester-plan row, which is why run 8 changed the search instead. The student ch
 next independent test.
 
 **Remaining failures (shown, not hidden):**
-- *Tables, still.* The page-image reader confirms what a table row says, not whether the row
-  is the rule: *"How many ECTS does the supplementary subject require?"* is answered "12" from
-  the semester plan (12 + 6 in two semesters; the rule says 18) and labelled *checked twice*.
-  The wider look found only tables there. The required-subjects question that used to get "22"
-  (a subtotal) is now refused instead of answered wrongly.
+- *Tables.* The page-image reader confirms what a table row says, not whether the row is
+  the rule. That is why an answer resting on table rows alone now gets a running-text-only
+  look, and is never labelled *checked twice* without one. In run 8 the supplementary subject
+  was answered "12" from one semester of the plan; in run 9 it is 18 from page 13. The
+  required-subjects question that used to get "22" (a subtotal) is now refused instead of
+  answered wrongly.
 - *Two German-curriculum questions are still refused* ("how long is the programme planned to
   take", "how much time should the thesis topic allow"): their wording never reaches
   *Studiendauer* or *sechs Monaten*.
@@ -251,8 +255,8 @@ Hugging Face* workflow. It copies `OPENAI_API_KEY` into the Space as a secret.
 - **The second reader is a model too** and can be wrong. Looking at the page image, it
   confirms what a table row says but can still miss that the row is a semester figure.
   The planted-error test measures catch and false-alarm rates on this data; it is not proof.
-- **Tables** remain the main source of wrong "checked" answers (one in run 8, on the
-  development set). The table detector is a heuristic tuned on these four curricula.
+- **Tables** were the main source of wrong "checked" answers; run 9 has none, but the table
+  detector is a heuristic tuned on these four curricula, and the sets are small.
 - **The planner** parses transcripts line by line (each course needs a
   credit value), and its redaction rules are a screen tuned to transcripts, not a guarantee:
   the send check is the last line. The model's subject choices are suggestions the student can
