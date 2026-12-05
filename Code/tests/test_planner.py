@@ -15,6 +15,7 @@ PROGRAMMES = planner.available_programmes(DATA, ["AIandCybersecurity", "Informat
 
 
 def norm(text: str) -> str:
+    text = re.sub(r"(\w)-[ \t]*\n\s*(\w)", r"\1\2", text)   # words hyphenated at a line break
     return re.sub(r"\s+", " ", text.replace("’", "'")).strip().lower()
 
 
@@ -30,14 +31,15 @@ def pages():
     return page
 
 
-def test_planner_covers_the_two_english_masters():
-    assert PROGRAMMES == ["AIandCybersecurity", "Informatics"]
+def test_planner_covers_all_four_programmes():
+    assert PROGRAMMES == ["AIandCybersecurity", "Informatics", "English", "Business"]
 
 
-@pytest.mark.parametrize("programme", ["AIandCybersecurity", "Informatics"])
+@pytest.mark.parametrize("programme", ["AIandCybersecurity", "Informatics", "English", "Business"])
 def test_every_requirement_is_quoted_from_its_page(programme, pages):
     req = planner.load_requirements(programme, DATA)
-    assert sum(s["ects"] for s in req["subjects"]) == req["total_ects"] == 120
+    expected = 180 if programme == "Business" else 120     # bachelor / master
+    assert sum(s["ects"] for s in req["subjects"]) == req["total_ects"] == expected
     for subject in req["subjects"]:
         quotes = []
         for evidence in subject["evidence"]:
@@ -184,3 +186,38 @@ def test_model_replies_naming_subjects_differently_are_understood():
                              {"n": 99, "subject": "open_electives"}]}
     assert planner.parse_assignments(reply, subjects, {11, 12, 13, 14}) == {
         11: ("specialisation", ""), 14: ("open_electives", ""), 12: ("unknown", "")}
+
+
+def test_business_titles_match_without_their_series_prefix():
+    result = planner.plan(planner.sample_transcript("Business"), "Business", DATA, use_ai=False)
+    rows = {r.title: r for r in result.rows}
+    assert rows["BUS 1: Financial Reporting"].matched_course == "1.2 Financial Reporting"
+    assert rows["Methodology 1: Mathematics I"].matched_course == "6.1 Mathematics I"
+    assert rows["ECON 1: Introduction to Economics II"].matched_course == "2.2 Introduction to Economics II"
+    assert rows["Introduction to Economics I"].matched_course == "2.1 Introduction to Economics I"
+    assert rows["BUS 6: Marketing"].failed
+    by_id = {s["id"]: s for s in result.subjects}
+    assert by_id["required"]["done"] == 42 and by_id["guided_electives_1"]["done"] == 8
+    assert result.total_required == 180
+
+
+def test_german_curriculum_planner_uses_the_binding_section_values():
+    # The appendix's recommended plan lists Research Colloquium with 6 and Thesis Writing
+    # with 4 ECTS; the binding table in section 8 says 4 and 6. The planner follows section 8.
+    req = planner.load_requirements("English", DATA)
+    courses = {c["code"]: c["ects"] for c in req["subjects"][0]["courses"]}
+    assert courses["1.1"] == 4 and courses["1.4"] == 6
+    result = planner.plan(planner.sample_transcript("English"), "English", DATA, use_ai=False)
+    by_id = {s["id"]: s for s in result.subjects}
+    assert by_id["required"]["remaining"] == 4
+    assert [c["code"] for c in by_id["required"]["missing_courses"]] == ["1.3"]
+
+
+@pytest.mark.parametrize("programme", ["AIandCybersecurity", "Informatics", "English", "Business"])
+def test_every_sample_transcript_is_fully_redacted(programme):
+    text = planner.sample_transcript(programme)
+    prepared = planner.prepare(text, programme, DATA)
+    assert {"name", "student_id", "birth_date"} <= {f.kind for f in prepared["findings"]}
+    assert prepared["gate"] == []
+    for f in prepared["findings"]:
+        assert f.value not in prepared["payload"]

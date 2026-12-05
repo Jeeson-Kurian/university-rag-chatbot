@@ -1,0 +1,350 @@
+{
+  "programme": "Business",
+  "curriculum": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+  "total_ects": 180,
+  "note": "Subjects and credits from §§ 5 and 9-14 of the curriculum. Every number is checked against the quoted page by Code/tests/test_planner.py.",
+  "subjects": [
+    {
+      "id": "required",
+      "name": "Required subjects",
+      "ects": 122,
+      "kind": "fixed_courses",
+      "evidence": [
+        {
+          "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+          "page": 10,
+          "quote": "Students must complete a total of 122 ECTS credits in required subjects"
+        }
+      ],
+      "courses": [
+        {
+          "code": "1.1",
+          "title": "Introduction to Business",
+          "ects": 2
+        },
+        {
+          "code": "1.2",
+          "title": "Financial Reporting",
+          "ects": 4
+        },
+        {
+          "code": "1.3",
+          "title": "People and Organizations",
+          "ects": 4
+        },
+        {
+          "code": "1.4",
+          "title": "Entrepreneurship and Innovation",
+          "ects": 4
+        },
+        {
+          "code": "1.5",
+          "title": "Capital Budgeting and Financing",
+          "ects": 4
+        },
+        {
+          "code": "1.6",
+          "title": "Public Management",
+          "ects": 4
+        },
+        {
+          "code": "1.7",
+          "title": "Marketing",
+          "ects": 4
+        },
+        {
+          "code": "1.8",
+          "title": "Operations Management, Logistics and Purchasing",
+          "ects": 4
+        },
+        {
+          "code": "1.9",
+          "title": "Management Accounting",
+          "ects": 4
+        },
+        {
+          "code": "2.1",
+          "title": "Introduction to Economics I",
+          "ects": 2
+        },
+        {
+          "code": "2.2",
+          "title": "Introduction to Economics II",
+          "ects": 4
+        },
+        {
+          "code": "2.3",
+          "title": "Microeconomics",
+          "ects": 6
+        },
+        {
+          "code": "2.4",
+          "title": "Macroeconomics",
+          "ects": 6
+        },
+        {
+          "code": "3.1",
+          "title": "Introduction to Sociology",
+          "ects": 4
+        },
+        {
+          "code": "4.1",
+          "title": "Introduction to Gender Studies",
+          "ects": 4
+        },
+        {
+          "code": "5.1",
+          "title": "Intercultural Skills",
+          "ects": 2
+        },
+        {
+          "code": "5.2",
+          "title": "Scientific Skills",
+          "ects": 2
+        },
+        {
+          "code": "6.1",
+          "title": "Mathematics I",
+          "ects": 6
+        },
+        {
+          "code": "6.2",
+          "title": "Mathematics II",
+          "ects": 6
+        },
+        {
+          "code": "6.3",
+          "title": "Statistics I",
+          "ects": 6
+        },
+        {
+          "code": "6.4",
+          "title": "Methodology 3",
+          "ects": 8
+        },
+        {
+          "code": "7.1",
+          "title": "Introduction to International Business",
+          "ects": 4
+        },
+        {
+          "code": "7.2",
+          "title": "Topics in International Business 1",
+          "ects": 4
+        },
+        {
+          "code": "7.3",
+          "title": "Topics in International Business 2",
+          "ects": 4
+        },
+        {
+          "code": "7.4",
+          "title": "Topics in International Business 3",
+          "ects": 4
+        },
+        {
+          "code": "8.1",
+          "title": "Introduction to International Economics",
+          "ects": 4
+        },
+        {
+          "code": "8.2",
+          "title": "Topics in International Economics 1",
+          "ects": 4
+        },
+        {
+          "code": "8.3",
+          "title": "Topics in International Economics 2",
+          "ects": 4
+        },
+        {
+          "code": "8.4",
+          "title": "Topics in International Economics 3",
+          "ects": 4
+        }
+      ],
+      "courses_evidence": {
+        "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+        "page": 11
+      }
+    },
+    {
+      "id": "guided_electives_1",
+      "name": "Guided Electives I (two bundles of 12 ECTS)",
+      "ects": 24,
+      "parts": [
+        12,
+        12
+      ],
+      "kind": "elective",
+      "description": "Two of: Digital Business, Business Skills, Human Resources and Services, Production and Logistics, Sustainable Energy Management, Special Topics in International Business and Economics (three 4-ECTS courses each).",
+      "evidence": [
+        {
+          "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+          "page": 12,
+          "quote": "Students must complete a total of two elective bundles worth 12 ECTS credits each"
+        }
+      ],
+      "courses": [
+        {
+          "code": "9.1",
+          "title": "Digital Business 1",
+          "ects": 4
+        },
+        {
+          "code": "9.2",
+          "title": "Digital Business 2",
+          "ects": 4
+        },
+        {
+          "code": "9.3",
+          "title": "Digital Business 3",
+          "ects": 4
+        },
+        {
+          "code": "10.1",
+          "title": "Business Skills 1",
+          "ects": 4
+        },
+        {
+          "code": "10.2",
+          "title": "Business Skills 2",
+          "ects": 4
+        },
+        {
+          "code": "10.3",
+          "title": "Business Skills 3",
+          "ects": 4
+        },
+        {
+          "code": "11.1",
+          "title": "Human Resources and Services 1",
+          "ects": 4
+        },
+        {
+          "code": "11.2",
+          "title": "Human Resources and Services 2",
+          "ects": 4
+        },
+        {
+          "code": "11.3",
+          "title": "Human Resources and Services 3",
+          "ects": 4
+        },
+        {
+          "code": "12.1",
+          "title": "Production and Logistics 1",
+          "ects": 4
+        },
+        {
+          "code": "12.2",
+          "title": "Production and Logistics 2",
+          "ects": 4
+        },
+        {
+          "code": "12.3",
+          "title": "Production and Logistics 3",
+          "ects": 4
+        },
+        {
+          "code": "13.1",
+          "title": "Sustainable Energy Management 1",
+          "ects": 4
+        },
+        {
+          "code": "13.2",
+          "title": "Sustainable Energy Management 2",
+          "ects": 4
+        },
+        {
+          "code": "13.3",
+          "title": "Sustainable Energy Management 3",
+          "ects": 4
+        },
+        {
+          "code": "14.1",
+          "title": "Special Topics in International Business and Economics 1",
+          "ects": 4
+        },
+        {
+          "code": "14.2",
+          "title": "Special Topics in International Business and Economics 2",
+          "ects": 4
+        },
+        {
+          "code": "14.3",
+          "title": "Special Topics in International Business and Economics 3",
+          "ects": 4
+        }
+      ],
+      "courses_evidence": {
+        "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+        "page": 12
+      }
+    },
+    {
+      "id": "guided_electives_2",
+      "name": "Guided Electives II (languages, gender studies, study abroad or internship)",
+      "ects": 16,
+      "kind": "elective",
+      "description": "One bundle of 16 ECTS or two of 8: language courses (not in your first language), Gender Studies, a study-related period abroad, or a relevant internship.",
+      "evidence": [
+        {
+          "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+          "page": 12,
+          "quote": "Students must either complete one elective bundle to the value of 16 ECTS credits, or two elective bundles to the value of 8 ECTS credits each"
+        }
+      ],
+      "courses": []
+    },
+    {
+      "id": "open_electives",
+      "name": "Open electives",
+      "ects": 10,
+      "kind": "elective",
+      "description": "Any course from recognised domestic and foreign universities.",
+      "evidence": [
+        {
+          "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+          "page": 13,
+          "quote": "Students must complete a total of 10 ECTS credits in Open Electives"
+        }
+      ],
+      "courses": []
+    },
+    {
+      "id": "thesis",
+      "name": "Bachelor's thesis and Bachelor's seminar",
+      "ects": 8,
+      "parts": [
+        6,
+        2
+      ],
+      "kind": "thesis",
+      "evidence": [
+        {
+          "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+          "page": 14,
+          "quote": "accompanied by a seminar to the value of 2 ECTS credits"
+        },
+        {
+          "document": "Curriculum-BA-International-Business-and-Economics-english.pdf",
+          "page": 14,
+          "quote": "the Bachelor's thesis is awarded 6 ECTS credits"
+        }
+      ],
+      "courses": [
+        {
+          "code": "20",
+          "title": "Bachelor's thesis",
+          "ects": 6
+        },
+        {
+          "code": "20",
+          "title": "Bachelor's seminar",
+          "ects": 2
+        }
+      ]
+    }
+  ]
+}

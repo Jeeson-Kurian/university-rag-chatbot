@@ -36,7 +36,7 @@ PLANNER_SYSTEM = (
     '{"assignments": [{"n": 1, "subject": "<subject id or unknown>", "reason": "<at most 12 words>"}]}'
 )
 
-COURSE_TYPES = r"(?:VO|VC|VI|UE|SE|PR|PV|PS|KS|KU|VK|AG|LV|EX|PJ)"
+COURSE_TYPES = r"(?:VO|VC|VI|UE|SE|PR|PV|PS|PK|KS|KU|VK|AG|LV|EX|PJ)"
 ECTS_RE = re.compile(r"(?<![\d.,])(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:ECTS(?:-AP)?|AP|credits?|cr\.?)(?![a-z])", re.I)
 GRADE_WORDS = r"(?:sehr gut|gut|befriedigend|genügend|nicht genügend|excellent|very good|good|satisfactory|sufficient|insufficient|fail(?:ed)?|passed|bestanden|mit erfolg teilgenommen|ohne erfolg teilgenommen|teilgenommen)"
 FAILED_RE = re.compile(r"(?i)\b(?:nicht genügend|insufficient|fail(?:ed)?|ohne erfolg)\b|(?<![\d.,])5\s*\((?:nicht genügend|insufficient)\)")
@@ -137,11 +137,19 @@ def _title_tokens(title: str) -> set[str]:
     return {t for t in tokens(title.replace("&", " and ")) if t not in {"and", "und", "of", "the", "in", "for"}}
 
 
-def similarity(a: str, b: str) -> float:
+SERIES_PREFIX = re.compile(r"^\s*[A-Za-z]+\s*\d+\s*:\s*(?=\S)")   # "BUS 1: ", "Methodology 1: "
+
+
+def _jaccard(a: str, b: str) -> float:
     ta, tb = _title_tokens(a), _title_tokens(b)
     if not ta or not tb:
         return 0.0
     return len(ta & tb) / len(ta | tb)
+
+
+def similarity(a: str, b: str) -> float:
+    """Title similarity; a series prefix such as "BUS 1:" may be missing on either side."""
+    return max(_jaccard(a, b), _jaccard(SERIES_PREFIX.sub("", a), SERIES_PREFIX.sub("", b)))
 
 
 def match_by_title(rows: list[CourseRow], requirements: dict) -> None:
@@ -351,6 +359,52 @@ E-Mail: lukas.probst@example.org
 621.302 VC Applied Cryptography  6,0 ECTS  2 (good)  WS 2025/26
 German B2  4,0 ECTS  passed  WS 2025/26
 Total: 42 ECTS
+""",
+    "Business": """\
+FICTIONAL SAMPLE - Transcript of Records
+University of Klagenfurt - Bachelor International Business and Economics
+Name: Sofia Esempio
+Student ID: 11223344
+Date of birth: 21.06.2004
+E-Mail: sofia.esempio@example.org
+
+400.001 VO Introduction to Business  2,0 ECTS  1 (excellent)  WS 2024/25
+400.002 VO Introduction to Economics I  2,0 ECTS  2 (good)  WS 2024/25
+400.003 KS Intercultural Skills  2,0 ECTS  1 (excellent)  WS 2024/25
+400.004 KS Scientific Skills  2,0 ECTS  2 (good)  WS 2024/25
+400.010 VO BUS 1: Financial Reporting  4,0 ECTS  2 (good)  WS 2024/25
+400.011 VO BUS 2: People and Organizations  4,0 ECTS  1 (excellent)  SS 2025
+400.016 VO BUS 6: Marketing  4,0 ECTS  5 (insufficient)  SS 2025
+400.020 VO ECON 1: Introduction to Economics II  4,0 ECTS  3 (satisfactory)  SS 2025
+400.021 VC ECON 2: Microeconomics  6,0 ECTS  2 (good)  WS 2025/26
+400.030 VO Methodology 1: Mathematics I  4,0 ECTS  2 (good)  WS 2024/25
+400.031 KS Methodology 1: Mathematics I  2,0 ECTS  1 (excellent)  WS 2024/25
+400.032 VC Methodology 2: Statistics I  6,0 ECTS  3 (satisfactory)  SS 2025
+400.040 VO Introduction to Sociology  4,0 ECTS  2 (good)  SS 2025
+400.090 VC Digital Business 1  4,0 ECTS  1 (excellent)  WS 2025/26
+400.091 KS Digital Business 2  4,0 ECTS  2 (good)  WS 2025/26
+Business Spanish B1  8,0 ECTS  2 (good)  WS 2025/26
+Photography for Beginners  3,0 ECTS  passed  SS 2025
+Total: 65 ECTS
+""",
+    "English": """\
+FICTIONAL SAMPLE - Transcript of Records
+University of Klagenfurt - Master Worlds of English
+Name: Emma Example
+Matrikelnummer: 55667788
+Geburtsdatum: 03.09.2001
+
+KS Research Colloquium  4,0 ECTS  1 (sehr gut)  WS 2024/25
+KS Advanced Language Awareness: Master's Level  4,0 ECTS  2 (gut)  WS 2024/25
+PK Introduction to Thesis Writing and Research Methodologies  6,0 ECTS  1 (sehr gut)  WS 2024/25
+KS Themes in Linguistics  4,0 ECTS  1 (sehr gut)  SS 2025
+KS Advanced Research Methodologies: Linguistics  4,0 ECTS  2 (gut)  SS 2025
+SE Advanced Topics in Linguistics  8,0 ECTS  1 (sehr gut)  SS 2025
+SE Advanced Topics in Linguistics  8,0 ECTS  2 (gut)  WS 2025/26
+AG Early Thesis Forum: Linguistics  8,0 ECTS  1 (sehr gut)  WS 2025/26
+Italian A2  4,0 ECTS  2 (gut)  WS 2025/26
+Digital Humanities: an Introduction  4,0 ECTS  1 (sehr gut)  WS 2025/26
+Total: 54 ECTS
 """,
 }
 

@@ -344,8 +344,10 @@ def show_plan(result, stored: dict) -> None:
                                       for r in counted))
             missing = subject.get("missing_courses") or []
             if missing:
-                st.markdown("Missing required courses: " + "; ".join(
-                    f"**{c['code']} {html.escape(c['title'])}** ({c['ects']} ECTS)" for c in missing))
+                shown = "; ".join(f"**{c['code']} {html.escape(c['title'])}** ({c['ects']} ECTS)"
+                                  for c in missing[:8])
+                more = f" … and {len(missing) - 8} more" if len(missing) > 8 else ""
+                st.markdown("Missing required courses: " + shown + more)
             evidence = subject["evidence"][-1]
             with st.expander(f"Where this is written: page {evidence['page']}"):
                 try:
@@ -396,8 +398,8 @@ with plan_tab:
     else:
         plan_programme = st.selectbox("Your programme", PLANNABLE, key="plan_programme",
                                       format_func=lambda k: DEPARTMENTS[k])
-        st.caption("Available for " + " and ".join(SHORT_NAMES[p] for p in PLANNABLE)
-                   + "; more programmes need their requirements file (see MAINTENANCE.md).")
+        st.caption("Requirements are quoted from the curriculum of each programme ("
+                   + ", ".join(SHORT_NAMES[p] for p in PLANNABLE) + ").")
         left_btn, right_upload = st.columns([1, 2])
         if left_btn.button("Load the fictional sample transcript", key="plan_sample"):
             st.session_state["plan_text"] = planner.sample_transcript(plan_programme) or ""
