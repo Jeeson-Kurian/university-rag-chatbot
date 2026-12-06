@@ -121,7 +121,7 @@ held. No model was trained or fine-tuned.
 - **Students:** the question sets were drafted with an AI assistant from the curriculum
   pages, not by students. A student check is prepared (`docs/student_testing/`) but has not
   been run yet.
-- CI runs 95 offline tests (engine, API, planner, Streamlit UI) and the offline evaluation
+- CI runs 105 offline tests (engine, API, planner, safe-AI helper, Streamlit UI) and the offline evaluation
   with regression floors, and builds both Docker images.
 
 ## Challenges we ran into
