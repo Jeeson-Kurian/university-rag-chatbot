@@ -65,6 +65,15 @@ computed in code. You can change any assignment. Writing the requirements files 
 up an inconsistency in one curriculum: the German Worlds of English curriculum gives two courses
 different credits in its binding table and in its recommended plan.
 
+**Use any AI safely (new):** students already paste letters, e-mails and transcripts into
+ChatGPT. Here they paste them into Course Compass first. Names, student numbers, dates of birth,
+addresses, e-mail addresses, phone numbers and IBANs are replaced by numbered placeholders on
+the page (the same person keeps the same number, so the AI can still follow the text), with
+**no AI call** in this tab. A send check tests the safe copy before the student can copy or
+download it. When the AI answers, the student pastes the reply back and the placeholders are
+filled in again, on the page only. This is my BriefSafe project's privacy design, rebuilt into
+Course Compass.
+
 ## How we built it (AI implementation)
 
 Python, Streamlit (student UI) and FastAPI (API). Retrieval is BM25 over page-aware passages,
@@ -78,6 +87,7 @@ Passages flattened from PDF tables are detected and ranked below running text.
 | Second reader | `gpt-4.1-mini`, JSON | Per-sentence verdict (supported / contradicted / not in source) and "was the question answered?" |
 | Table re-read | `gpt-4.1-mini` with the **page image** | Reads the cited table as a table |
 | Planner | `gpt-4o-mini`, JSON | Places courses without a title match into the programme's subjects; anything else is rejected |
+| Use any AI safely | No model | Rules, placeholders, send check and restoring the reply all run without AI |
 | Embeddings | `text-embedding-3-small` | Optional re-ranking |
 | Word & number check, redaction, send check, arithmetic | Deterministic Python | No model |
 
@@ -111,7 +121,7 @@ held. No model was trained or fine-tuned.
 - **Students:** the question sets were drafted with an AI assistant from the curriculum
   pages, not by students. A student check is prepared (`docs/student_testing/`) but has not
   been run yet.
-- CI runs 95 offline tests (engine, API, planner, Streamlit UI) and the offline evaluation
+- CI runs 105 offline tests (engine, API, planner, safe-AI helper, Streamlit UI) and the offline evaluation
   with regression floors, and builds both Docker images.
 
 ## Challenges we ran into
@@ -135,7 +145,8 @@ held. No model was trained or fine-tuned.
 
 Every answer can be checked against its source in seconds. The assistant says *not in the
 documents* instead of guessing (100% of unanswerable questions). A planner works on a
-student's real transcript without the AI ever seeing who the student is. And the evaluation
+student's real transcript without the AI ever seeing who the student is, and any letter can
+be taken to ChatGPT without the student's identity. And the evaluation
 is honest enough to show its own regressions.
 
 ## What we learned

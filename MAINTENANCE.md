@@ -186,7 +186,7 @@ python scripts/evaluate.py              # offline retrieval evaluation; fails be
 | `Code/grounding.py` | Deterministic check of citations and numbers |
 | `Code/text_tools.py` | Tokeniser, stemming, English↔German glossary |
 | `Code/page_view.py` | Highlighted PDF page images |
-| `Code/planner.py` / `Code/privacy.py` | Study planner / personal-data removal and send check |
+| `Code/planner.py` / `Code/privacy.py` / `Code/safe_ai.py` | Study planner / personal-data removal and send check / safe copy for any AI |
 | `data/<Id>/requirements.json` | A programme's subjects and credits for the planner, each quoted from its page |
 | `Code/main.py` / `streamlit_app.py` | JSON API / web interface |
 | `eval/`, `scripts/` | Question sets, evaluation and benchmark scripts |

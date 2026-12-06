@@ -61,3 +61,16 @@ def test_planner_removes_personal_data_and_counts_credits(app):
     values = [m.value for m in app.metric]
     assert "54 / 120 ECTS" in values and "66 ECTS" in values
     assert "Missing required courses" in markdown_text(app)
+
+
+def test_safe_ai_tab_replaces_personal_data_and_puts_it_back(app):
+    click(app, "Load a fictional sample letter")
+    safe = "\n".join(c.value for c in app.code)
+    assert "[NAME_1]" in safe and "[IBAN_1]" in safe and "EUR 363.36" in safe
+    for secret in ("Maria", "12345678", "AT61 1904", "+43 660 1234567", "Musterstraße"):
+        assert secret not in safe
+    assert '<mark title="iban">AT61 1904 3002 3457 3201</mark>' in markdown_text(app)
+    app.text_area(key="safe_reply").set_value("Dear [NAME_1_LAST], please pay to [IBAN_1].").run()
+    restored = "\n".join(c.value for c in app.code)
+    assert "Dear Beispiel, please pay to AT61 1904 3002 3457 3201." in restored
+    assert not app.exception

@@ -281,6 +281,32 @@ try:
                               "requirement.")
         if step("editor", lambda: show(page.get_by_text("Change where a course counts"), 10)):
             shot("editor", "Every placement can be changed, and the totals update at once.")
+
+        # ---------------------------------------------------------------- 7. use any AI safely
+        def safe_ai():
+            top()
+            tab("Use any AI safely")
+            click(page.get_by_role("button", name="Load a fictional sample letter"))
+            settle(1800)
+            expect(page.get_by_text("Safe version to paste into any AI").first).to_be_visible(timeout=60000)
+            show(page.get_by_text("1 · Check what is removed"), 10)
+        if step("safe_ai", safe_ai):
+            shot("safe_ai", "And for everything else: before you paste a letter into ChatGPT, paste "
+                            "it here. Your personal data is replaced by placeholders on this page, "
+                            "with no A.I. call, and you copy a safe version.")
+
+        def put_back():
+            box = page.get_by_label("Paste the AI's answer", exact=True)
+            show(box, 160)
+            click(box)
+            box.press_sequentially("Dear [NAME_1_LAST], please pay EUR 363.36 by 31 January 2027 "
+                                   "and quote [STUDENT_ID_1].", delay=22)
+            box.press("Tab")
+            settle(1200)
+            show(page.get_by_text("2 · Put your details back into the AI's answer"), 10)
+        if step("put_back", put_back):
+            shot("put_back", "When the A.I. answers, paste its reply back, and your details are "
+                             "filled in again, only here.")
         timeline["end"] = round(time.monotonic() - t0, 3)
         video = page.video.path() if page.video else None
         context.close()             # writes the screen recording
