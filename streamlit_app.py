@@ -10,7 +10,7 @@ import os
 
 import streamlit as st
 
-from Code import planner
+from Code import planner, safe_ai
 from Code.course_core import (DEPARTMENTS, EXAMPLES, ROOT, SHORT_NAMES, CourseAssistant,
                               document_path)
 from Code.page_view import best_sentence, render_page
@@ -240,7 +240,7 @@ st.markdown('<div class="cc-badges"><span>📄 Every answer opens its PDF page, 
             + ('<span>🔎 A second AI checks each sentence, and re-reads tables from the page image</span>'
                if AI_ON or API_URL else "")
             + '<span>○ Refuses instead of guessing</span>'
-            '<span>🔒 Study planner: personal data removed before any AI call</span></div>',
+            '<span>🔒 Personal data removed before any AI: study planner, and a safe copy for ChatGPT</span></div>',
             unsafe_allow_html=True)
 if engine is not None:
     if engine.client is None:
@@ -258,8 +258,9 @@ if engine is not None:
 with st.expander("What the labels mean"):
     st.markdown(LABEL_LEGEND)
 
-ask_tab, plan_tab, compare_tab, about_tab = st.tabs(["Ask a question", "Plan my studies",
-                                                     "Compare programmes", "How it works · limits"])
+ask_tab, plan_tab, safe_tab, compare_tab, about_tab = st.tabs(
+    ["Ask a question", "Plan my studies", "Use any AI safely", "Compare programmes",
+     "How it works · limits"])
 
 # ------------------------------------------------------------------ ask
 with ask_tab:
@@ -458,6 +459,77 @@ with plan_tab:
                                       assignments=stored["assignments"])
                 show_plan(replay, stored)
 
+# ------------------------------------------------------------------ use any AI safely
+with safe_tab:
+    st.markdown("**Ask ChatGPT or any AI about a letter, an e-mail or your transcript, without "
+                "giving away who you are.** Paste it here first. Your personal data is replaced on "
+                "this page (no AI is called in this tab), and you copy a safe version. When the AI "
+                "answers, paste its reply below to put your details back, here, only for you.")
+    sample_col, upload_col = st.columns([1, 2])
+    if sample_col.button("Load a fictional sample letter", key="safe_sample"):
+        st.session_state["safe_text"] = safe_ai.SAMPLE_LETTER
+    safe_upload = upload_col.file_uploader("…or upload a document (PDF or TXT)", type=["pdf", "txt"],
+                                           key="safe_upload")
+    if safe_upload is not None and st.session_state.get("safe_upload_seen") != (safe_upload.name, safe_upload.size):
+        st.session_state["safe_upload_seen"] = (safe_upload.name, safe_upload.size)
+        data = safe_upload.getvalue()
+        try:
+            st.session_state["safe_text"] = (planner.transcript_text_from_pdf(data)
+                                             if safe_upload.name.lower().endswith(".pdf")
+                                             else data.decode("utf-8", errors="replace"))
+        except Exception:
+            st.error("This file could not be read. Paste the text instead.")
+    safe_text = st.text_area("Your document", key="safe_text", height=200, max_chars=30000,
+                             placeholder="Paste a letter, an e-mail or a transcript")
+    safe_extra = st.text_input("Also remove these words (comma-separated), e.g. a name the rules missed",
+                               key="safe_extra")
+    if safe_text.strip():
+        protected = safe_ai.protect(safe_text, [t for t in safe_extra.split(",") if t.strip()])
+        st.markdown("##### 1 · Check what is removed")
+        original_col, safe_col = st.columns(2)
+        with original_col:
+            st.markdown("**Your document** (removed values highlighted)")
+            st.markdown(f'<div class="cc-box">{marked_transcript(safe_text, protected["findings"])}</div>',
+                        unsafe_allow_html=True)
+            if protected["summary"]:
+                st.caption("Replaced: " + ", ".join(f"{n} {kind}" for kind, n in protected["summary"]) + ".")
+            else:
+                st.caption("The rules found no personal data. Add anything they missed above.")
+        with safe_col:
+            st.markdown("**Safe version to paste into any AI** (copy icon at the top right)")
+            if protected["gate"]:
+                st.error("Not safe to send yet, still in the text: " + ", ".join(protected["gate"])
+                         + ". Add the missing words above.")
+            else:
+                st.code(protected["prompt"], language=None, wrap_lines=True)
+                st.success("Send check passed: none of the removed values and no personal-data "
+                           "pattern is in this text.", icon="🔒")
+                st.download_button("Download the safe version (.txt)", protected["prompt"],
+                                   file_name="safe_version.txt", key="safe_download")
+        if protected["replaced"]:
+            with st.expander("What each placeholder stands for (shown only to you)"):
+                import pandas as pd
+
+                st.dataframe(pd.DataFrame([{"Placeholder": ph, "Type": safe_ai.KIND_NAMES.get(kind, kind),
+                                            "Your value": value}
+                                           for ph, (kind, value) in protected["replaced"].items()]),
+                             hide_index=True)
+        st.caption("The rules catch names next to labels, titles, greetings and sign-offs, student "
+                   "numbers, dates of birth, addresses, e-mail addresses, phone numbers, IBANs and "
+                   "social security numbers. They can miss a name without such a cue: read the "
+                   "highlighted text before you copy.")
+        st.markdown("##### 2 · Put your details back into the AI's answer")
+        reply = st.text_area("Paste the AI's answer", key="safe_reply", height=140,
+                             placeholder="Dear [NAME_1_LAST], you need to pay by …")
+        if reply.strip():
+            restored, filled = safe_ai.put_back(reply, protected["findings"])
+            st.markdown(f"**Your answer with your details** ({filled} placeholder"
+                        f"{'' if filled == 1 else 's'} filled in, on this page only)")
+            st.code(restored, language=None, wrap_lines=True)
+    st.caption("Nothing is stored. On the hosted demo the text passes through this app's server "
+               "memory; run Course Compass on your own computer to keep it there. The approach "
+               "comes from the author's BriefSafe project (github.com/Jeeson-Kurian/BreifSafe).")
+
 # ------------------------------------------------------------------ compare
 with compare_tab:
     st.markdown("The right answer often depends on the programme. Ask once and see each "
@@ -523,6 +595,14 @@ with about_tab:
    number can land in the wrong row. When an answer cites a table page, the second-reader
    model looks at the *image* of the page. If it reads something else, the answer is
    labelled *check the page* and Course Compass searches once more.
+
+**Use any AI safely**
+
+Before a student pastes a letter, an e-mail or a transcript into ChatGPT or any other AI, the
+same rules replace their personal data with numbered placeholders ([NAME_1], [IBAN_1]) on this
+page, without calling any model. The same person keeps the same placeholder, so the AI can still
+follow the text. The AI's reply can be pasted back, and the placeholders are filled in again
+locally. The approach comes from the author's BriefSafe project.
 
 **Study planner**
 
