@@ -85,7 +85,7 @@ END = card("Measured, not promised",
             "Unanswerable questions refused:  6 of 6",
             "Answers labelled “checked twice” that were right:  16 of 16",
             "Planted errors caught:  131 of 132 · false alarms 0 of 53"],
-           "github.com/Jeeson-Kurian/university-rag-chatbot · live run 8, 5 Dec 2026")
+           "github.com/Jeeson-Kurian/university-rag-chatbot · live run 9, 5 Dec 2026")
 
 
 def duration(wav: Path) -> float:
@@ -111,6 +111,40 @@ def still(png: Path, seconds: float, target: Path, fade_in=False, fade_out=False
     tmp.rename(target)
 
 
+SHOT_W, SHOT_H, SHOT_X, SHOT_Y = round(W * 0.84), round(H * 0.84), (W - round(W * 0.84)) // 2, 14
+
+
+def frame_overlay(text: str) -> Image.Image:
+    """Dark frame with the caption below and a transparent window where the screen video plays."""
+    frame = caption(Image.new("RGB", (W, H), (0, 0, 0)), text).convert("RGBA")
+    hole = Image.new("RGBA", (SHOT_W, SHOT_H), (0, 0, 0, 0))
+    frame.paste(hole, (SHOT_X, SHOT_Y))
+    return frame
+
+
+def motion(video: Path, start: float, end: float, seconds: float, overlay: Path, target: Path):
+    """The screen recording from start to end, sped up if it is longer than the sentence, then
+    held on its last frame until the sentence ends; captions overlaid."""
+    hold = 0.8
+    length = max(0.05, end - start)
+    speed = max(1.0, length / max(0.5, seconds - hold))
+    if speed > 8:                                   # very long waits: show only the end
+        start, length, speed = end - (seconds - hold) * 8, (seconds - hold) * 8, 8.0
+    played = length / speed
+    # Playwright paints the 1280x720 viewport into the top-left of its 1920x1080 frame.
+    graph = (f"[0:v]crop=1280:720:0:0,setpts=(PTS-STARTPTS)/{speed:.4f},fps={FPS},"
+             f"scale={SHOT_W}:{SHOT_H}:flags=lanczos,"
+             f"pad={W}:{H}:{SHOT_X}:{SHOT_Y}:color=0x10131c,"
+             f"tpad=stop_mode=clone:stop_duration={seconds - played + 0.2:.3f},"
+             f"trim=duration={seconds:.3f},setpts=PTS-STARTPTS[v];[v][1:v]overlay=0:0,format=yuv420p")
+    tmp = target.with_name(target.stem + ".part.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0.0, start):.3f}", "-t", f"{length:.3f}",
+         "-i", str(video), "-i", str(overlay), "-filter_complex", graph, "-an",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-r", str(FPS), str(tmp)])
+    tmp.rename(target)
+
+
 def main():
     base = Path(sys.argv[1])
     frames_only = "--frames-only" in sys.argv
@@ -131,13 +165,28 @@ def main():
         print("frames in", work)
         return
 
+    screen = base / "screen.webm"
+    timeline = json.loads((base / "timeline.json").read_text()) if (base / "timeline.json").is_file() else {}
+    use_motion = screen.is_file() and all("t" in m for m in manifest if m["file"] != "end_card")
+    # Measured by matching each shot's screenshot against the recording: the shot's state is on
+    # screen from about 1.2 s to 0.6 s before its timestamp (the recording starts a little after
+    # the clock, and the timestamp is taken after the screenshot), so cut 0.8 s earlier.
+    offset = float(timeline.get("offset", -0.8))
+    previous_t = timeline.get("ready", 0.0) + offset
     segments, audio_parts = [], []
     for k, (name, _, wav) in enumerate(frames):
         seconds = TITLE_SECONDS if wav is None else duration(wav) + PAUSE
         if k == len(frames) - 1:
             seconds += 1.2
         segment = work / f"{name}.mp4"
-        still(work / f"{name}.png", seconds, segment, fade_in=k == 0, fade_out=k == len(frames) - 1)
+        item = manifest[k - 1] if k > 0 else None
+        if use_motion and item and item["file"] != "end_card":
+            overlay = work / f"{name}.overlay.png"
+            frame_overlay(caption_text(item["narration"])).save(overlay)
+            motion(screen, previous_t, item["t"] + offset, seconds, overlay, segment)
+            previous_t = item["t"] + offset
+        else:
+            still(work / f"{name}.png", seconds, segment, fade_in=k == 0, fade_out=k == len(frames) - 1)
         segments.append(segment)
         part = work / f"{name}.audio.wav"
         source = ["-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono"] if wav is None else ["-i", str(wav)]
