@@ -165,7 +165,7 @@ github-actions
   studies*: click **Load the fictional sample transcript**, then **Check my progress**.
 - **Code and documentation:** https://github.com/Jeeson-Kurian/university-rag-chatbot (README:
   results, limitations, how to run; `MAINTENANCE.md`: setup and operations)
-- **Video:** paste your YouTube link here
+- **Video (2:15):** https://youtu.be/MluDmiPP1Lc
 - **Screenshots:** `docs/submission/screenshots/` (00, 01, 02, 05, 06, 08, 09, 10 are the best
   for the gallery)
 

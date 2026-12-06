@@ -9,7 +9,7 @@ official rules (visa, tax, insurance).
 
 ![Course Compass in six steps: answer with citation, highlighted page, second-AI check, refusal, privacy-first planner, credits still needed](docs/submission/course_compass_demo.gif)
 
-**[Live demo](https://aau-course-compass.streamlit.app)** · **[Demo video (2 min)](docs/submission/Course_Compass_SLAY_HACKS_demo.mp4)** · **[Results](#results)** · **[Limits](#limitations)** · AI OpenBuild 2026 · SLAY HACKS 2026 · student prototype, not an official university service
+**[Live demo](https://aau-course-compass.streamlit.app)** · **[Demo video (2 min)](https://youtu.be/MluDmiPP1Lc)** · **[Results](#results)** · **[Limits](#limitations)** · AI OpenBuild 2026 · SLAY HACKS 2026 · student prototype, not an official university service
 
 ---
 
