@@ -83,3 +83,9 @@ def test_text_without_personal_data_passes_through():
     text = "How many ECTS credits is the thesis worth in Informatics?"
     result = protect(text)
     assert result["safe"] == text and result["findings"] == [] and result["gate"] == []
+
+
+def test_summary_counts_read_naturally():
+    summary = dict((kind, n) for kind, n in protect(SAMPLE_LETTER)["summary"])
+    assert summary == {"names": 3, "student numbers": 2, "address": 1, "phone number": 1,
+                       "bank account (IBAN)": 1, "e-mail address": 1}

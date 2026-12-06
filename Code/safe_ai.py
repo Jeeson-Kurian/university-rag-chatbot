@@ -12,11 +12,15 @@ from collections import Counter
 from .privacy import Finding, redact, restore, send_gate
 
 KIND_NAMES = {
-    "name": "names", "student_id": "student numbers", "birth_date": "dates of birth",
-    "address": "addresses", "email": "e-mail addresses", "phone": "phone numbers",
-    "iban": "bank accounts (IBAN)", "social_security": "social security numbers",
-    "custom": "words you added",
+    "name": "name", "student_id": "student number", "birth_date": "date of birth",
+    "address": "address", "email": "e-mail address", "phone": "phone number",
+    "iban": "bank account (IBAN)", "social_security": "social security number",
+    "custom": "word you added",
 }
+PLURALS = {"name": "names", "student_id": "student numbers", "birth_date": "dates of birth",
+           "address": "addresses", "email": "e-mail addresses", "phone": "phone numbers",
+           "iban": "bank accounts (IBAN)", "social_security": "social security numbers",
+           "custom": "words you added"}
 
 PROMPT_HINT = ("The text below has personal details replaced by placeholders such as [NAME_1]. "
                "Keep the placeholders unchanged in your answer.\n\n")
@@ -31,7 +35,7 @@ def protect(text: str, extra: list[str] | tuple[str, ...] = ()) -> dict:
     for f in findings:
         replaced.setdefault(f.placeholder, (f.kind, f.value))
     return {"safe": safe, "findings": findings, "gate": gate,
-            "summary": [(KIND_NAMES.get(k, k), n) for k, n in counts.most_common()],
+            "summary": [((KIND_NAMES if n == 1 else PLURALS).get(k, k), n) for k, n in counts.most_common()],
             "replaced": replaced, "prompt": PROMPT_HINT + safe}
 
 

@@ -4,8 +4,9 @@
 
 Ask in any language and get the answer, the PDF page that proves it, and a second AI that checks it,
 or an honest *not in the documents*. Paste your transcript and see what you still need, with your
-personal data removed before any AI call. Swap the PDFs and it works for any university, or for any
-official rules (visa, tax, insurance).
+personal data removed before any AI call. And before you ask ChatGPT about anything else, get a safe
+copy of your letter with your details replaced, and put them back into the answer afterwards. Swap
+the PDFs and it works for any university, or for any official rules (visa, tax, insurance).
 
 ![Course Compass in six steps: answer with citation, highlighted page, second-AI check, refusal, privacy-first planner, credits still needed](docs/submission/course_compass_demo.gif)
 
@@ -54,6 +55,7 @@ act on it.
 | Ask something the documents don't cover | It **says so** and writes nothing |
 | The answer comes from a PDF table | The second reader **re-reads the page image**; a table-only answer gets a wider search for the rule in running text |
 | Paste your transcript (*Plan my studies*) | **Personal data is removed before any AI call**; credits still needed per subject, each linked to the page that sets it |
+| Want to ask ChatGPT about a letter (*Use any AI safely*) | Your details become placeholders such as [NAME_1] on the page, with **no AI call**; copy the safe version, then paste the AI's reply back to fill your details in locally |
 | Not sure which programme matters | **Compare mode** answers the same question for every programme side by side |
 
 ## How it works
@@ -92,6 +94,28 @@ label for the student + highlighted PDF page        (Compare: the same, for each
 Public-demo safety: a daily spending cap (`DAILY_BUDGET_USD`, default $2) after which the app
 falls back to free mode, a per-session question limit, answer caching, and excerpts passed to
 the model as untrusted data.
+
+## Use any AI safely
+
+Students already paste letters, e-mails and transcripts into ChatGPT. This tab makes that safe:
+
+```
+letter / e-mail / transcript (pasted or uploaded, never stored)
+   │
+   ├─► personal data found by rules, no model: names (labels, titles, greetings, sign-offs),
+   │   student numbers, dates of birth, addresses, e-mail, phone, IBAN, social security numbers,
+   │   plus any words the student adds
+   ├─► replaced by numbered placeholders: the same person or value keeps the same number
+   │   ([NAME_1], [NAME_1_LAST], [IBAN_1]), so the AI can still follow the letter
+   ├─► send check on the exact safe text; copy or download it only if it passes
+   ▼
+the student asks any AI ── pastes the reply back ── placeholders filled in on the page only
+```
+
+`Code/tests/test_safe_ai.py` checks the fictional sample letter end to end, the greetings and
+titles, organisations that are not people, student-added words, stable numbering, and the
+round trip back. The approach comes from the author's
+[BriefSafe](https://github.com/Jeeson-Kurian/BreifSafe) project, rebuilt here in Python.
 
 ## Study planner: what do I still need?
 
@@ -308,10 +332,10 @@ Running or maintaining it (curricula updates, local/GPU models, deployment): **[
 | `Code/ai_steps.py` | The model prompts and defensive parsing of their JSON output |
 | `Code/grounding.py` | Deterministic word & number check |
 | `Code/page_view.py` | Renders a cited PDF page with the evidence highlighted |
-| `Code/planner.py` · `Code/privacy.py` | Study planner · personal-data removal and send check |
+| `Code/planner.py` · `Code/privacy.py` · `Code/safe_ai.py` | Study planner · personal-data removal, placeholders, send check · safe copy for any AI |
 | `data/<programme>/requirements.json` | The planner's subjects and credits, each quoted from its page |
 | `Code/main.py` | FastAPI service |
-| `streamlit_app.py` | Student UI: Ask · Plan my studies · Compare · How it works |
+| `streamlit_app.py` | Student UI: Ask · Plan my studies · Use any AI safely · Compare · How it works |
 | `eval/` | Development and held-out sets, results, student check |
 | `scripts/` | Offline and live evaluation, screenshot capture, student summary |
 | `deploy/` | Hugging Face Space, legacy Kubernetes |
