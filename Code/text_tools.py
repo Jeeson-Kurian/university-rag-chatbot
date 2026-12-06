@@ -200,3 +200,19 @@ def inflections(term: str) -> tuple[str, ...]:
             if term.endswith(ending) and len(term) - len(ending) >= 4:
                 forms.append(term[: -len(ending)])
     return tuple(dict.fromkeys(forms))
+
+
+WORD_RE = re.compile(r"[A-Za-zÄÖÜäöüß]{2,}")
+
+
+def looks_like_table(text: str) -> bool:
+    """True when a passage was most likely flattened from a PDF table: mostly short lines
+    and many numbers (or repeated credit columns). Text extraction drops the table layout,
+    so a value from such a passage can belong to another row or column than it seems."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) < 6:
+        return False
+    short = sum(1 for line in lines if len(line) < 35) / len(lines)
+    number_ratio = len(NUMBER_RE.findall(text)) / max(1, len(WORD_RE.findall(text)))
+    credit_columns = len(re.findall(r"\bECTS\b", text))
+    return short >= 0.55 and (number_ratio >= 0.12 or credit_columns >= 3)

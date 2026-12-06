@@ -1,0 +1,95 @@
+{
+  "programme": "AIandCybersecurity",
+  "curriculum": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf",
+  "total_ects": 120,
+  "note": "Subjects and credits from Table 1 and Sections 7-12 of the curriculum. Every number is checked against the quoted page by Code/tests/test_planner.py.",
+  "subjects": [
+    {
+      "id": "required",
+      "name": "Required subjects",
+      "ects": 34,
+      "kind": "fixed_courses",
+      "evidence": [{"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 7,
+                    "quote": "Students must complete a total of 34 ECTS credits in the required subjects"}],
+      "courses": [
+        {"code": "1.1", "title": "Fundamentals of Artificial Intelligence and Cybersecurity", "ects": 4},
+        {"code": "1.2", "title": "Social, Ethical and Legal Aspects of Artificial Intelligence and Cybersecurity", "ects": 4},
+        {"code": "1.3", "title": "Scientific Writing", "ects": 4},
+        {"code": "2.1", "title": "Introduction to Artificial Intelligence 1", "ects": 3},
+        {"code": "2.2", "title": "Knowledge Representation, Reasoning and Uncertainty", "ects": 5},
+        {"code": "2.3", "title": "Machine Learning and Deep Learning", "ects": 6},
+        {"code": "3.1", "title": "Introduction to Cybersecurity", "ects": 8}
+      ],
+      "courses_evidence": {"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 8}
+    },
+    {
+      "id": "specialisation",
+      "name": "Guided elective: Specialisation in Artificial Intelligence and Cybersecurity",
+      "ects": 42,
+      "kind": "elective",
+      "description": "Advanced courses and projects in artificial intelligence and/or cybersecurity, including relevant courses from Klagenfurt and Udine.",
+      "evidence": [{"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 8,
+                    "quote": "42 ECTS credits must be selected from the area of Specialisation in Artificial Intelligence and Cybersecurity"}],
+      "courses": [
+        {"code": "4.1", "title": "Advanced Topics in Artificial Intelligence 1", "ects": 6},
+        {"code": "4.2", "title": "Advanced Topics in Artificial Intelligence 2", "ects": 6},
+        {"code": "4.3", "title": "Advanced Topics in Cybersecurity 1", "ects": 6},
+        {"code": "4.4", "title": "Advanced Topics in Cybersecurity 2", "ects": 6},
+        {"code": "4.5", "title": "Small Project in Artificial Intelligence and Cybersecurity", "ects": 10},
+        {"code": "4.6", "title": "Large Project in Artificial Intelligence and Cybersecurity", "ects": 20}
+      ],
+      "courses_evidence": {"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 9}
+    },
+    {
+      "id": "responsible_innovation",
+      "name": "Guided elective: Responsible Innovation",
+      "ects": 8,
+      "kind": "elective",
+      "description": "Responsible innovation, ethics, gender and technology, communicating AI and cybersecurity research.",
+      "evidence": [{"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 8,
+                    "quote": "8 ECTS credits from the area of Responsible Innovation"}],
+      "courses": [
+        {"code": "5.1", "title": "Communicating Artificial Intelligence and Cybersecurity Research", "ects": 2},
+        {"code": "5.2", "title": "Responsible Engineering of Artificial Intelligence and Cybersecurity Systems", "ects": 6},
+        {"code": "5.3", "title": "Gender and Technology", "ects": null}
+      ],
+      "courses_evidence": {"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 9}
+    },
+    {
+      "id": "open_electives",
+      "name": "Open electives",
+      "ects": 6,
+      "kind": "elective",
+      "description": "Any course from recognised universities, e.g. languages or courses from other fields.",
+      "evidence": [{"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 9,
+                    "quote": "Students are required to complete 6 ECTS credits in open electives"}],
+      "courses": []
+    },
+    {
+      "id": "thesis",
+      "name": "Master's thesis, exclusive tutorial and Master's seminar",
+      "ects": 27,
+      "parts": [23, 2, 2],
+      "kind": "thesis",
+      "description": "The thesis (23), the exclusive tutorial (2) and the Master's seminar on responsibility (2).",
+      "evidence": [{"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 7,
+                    "quote": "23+2+2"},
+                   {"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 10,
+                    "quote": "The Master's thesis comprises 23 ECTS credits"}],
+      "courses": [
+        {"code": "7", "title": "Master's thesis", "ects": 23},
+        {"code": "7", "title": "Exclusive tutorial", "ects": 2},
+        {"code": "7", "title": "Responsibility in Artificial Intelligence & Cybersecurity: Reflecting the social and ethical dimensions in the Master's thesis", "ects": 2}
+      ]
+    },
+    {
+      "id": "final_exam",
+      "name": "Final overall examination",
+      "ects": 3,
+      "kind": "exam",
+      "evidence": [{"document": "curriculum-master-artificial-intelligence-and-cybersecurity-english.pdf", "page": 7,
+                    "quote": "Final overall examination 3 Total: 120"}],
+      "courses": [{"code": "8", "title": "Final overall examination", "ects": 3}]
+    }
+  ]
+}

@@ -47,3 +47,17 @@ def test_compare_shows_each_programme(app):
     click(app, "Compare")
     text = markdown_text(app)
     assert "23 ECTS" in text and "25 ECTS" in text
+
+
+def test_planner_removes_personal_data_and_counts_credits(app):
+    click(app, "Load the fictional sample transcript")
+    text = markdown_text(app)
+    assert '<mark title="name">Maria Beispiel</mark>' in text
+    payload = "\n".join(c.value for c in app.code)
+    assert "Mobile Robots (6 ECTS)" in payload
+    for secret in ("Maria", "12345678", "14.03.2000", "sehr gut"):
+        assert secret not in payload
+    click(app, "Check my progress")
+    values = [m.value for m in app.metric]
+    assert "54 / 120 ECTS" in values and "66 ECTS" in values
+    assert "Missing required courses" in markdown_text(app)

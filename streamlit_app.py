@@ -10,7 +10,9 @@ import os
 
 import streamlit as st
 
-from Code.course_core import DEPARTMENTS, EXAMPLES, SHORT_NAMES, CourseAssistant, document_path
+from Code import planner
+from Code.course_core import (DEPARTMENTS, EXAMPLES, ROOT, SHORT_NAMES, CourseAssistant,
+                              document_path)
 from Code.page_view import best_sentence, render_page
 
 API_URL = os.getenv("UNIVERSITY_API_URL", "").rstrip("/")
@@ -32,6 +34,18 @@ VERDICTS = {
     "error": ("! Model unavailable", "#b42318", "#fde8e6"),
 }
 READER_ICONS = {"supported": "✅", "contradicted": "❌", "not_in_source": "⚠️", "unchecked": "·"}
+TABLE_ICONS = {"matches": "✅", "differs": "❌", "not_in_table": "·", "unavailable": "·"}
+METHOD_TEXT = {"title": "📄 title match", "ai": "🤖 placed by AI",
+               "student": "✋ chosen by you", "unassigned": "not placed yet", "failed": "not passed"}
+LABEL_LEGEND = """
+| Label | Meaning |
+|---|---|
+| ✓ **Checked twice** | Every sentence cites a page; a second AI model and a word-and-number check both found it on that page. Table pages were also re-read from the page image. |
+| ⚠ **Partly confirmed: check the page** | Something could not be confirmed (e.g. a table value or part of the question). Read the highlighted page. |
+| ✗ **Not answered / Contradicted** | The cited pages do not answer the question, or say something else. |
+| ○ **Not in the documents** | Nothing relevant was found, so nothing was written. |
+| 📄 **Copied from the page** | Free mode: a sentence copied from the page, its meaning not checked by a model. |
+"""
 LEXICAL_TEXT = {
     "supported": "words and numbers found on the cited page",
     "uncited": "no citation",
@@ -51,6 +65,14 @@ st.markdown("""
 .cc-mode {font-size: .85rem; color: #4a5160;}
 .cc-terms code {font-size: .8rem;}
 .cc-card-title {font-weight: 700; font-size: 1.02rem; margin-bottom: .15rem;}
+.cc-badges {display:flex; flex-wrap:wrap; gap:.4rem; margin:.1rem 0 .9rem 0;}
+.cc-badges span {background:#f3f5f8; border:1px solid #e2e6ec; border-radius:999px;
+                 padding:.22rem .7rem; font-size:.86rem; color:#2f3542;}
+.cc-box {white-space:pre-wrap; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem;
+         background:#fafbfc; border:1px solid #e2e6ec; border-radius:6px; padding:.6rem .7rem;
+         max-height:300px; overflow:auto;}
+.cc-box mark {background:#ffe08a; border-radius:3px; padding:0 .1rem;}
+.cc-subject {font-weight:700;}
 .cc-summary {background:#f4f1ff; border-left: 4px solid #6b4fd8; padding:.8rem 1rem;
              border-radius: 6px; margin: .4rem 0 1rem 0;}
 </style>""", unsafe_allow_html=True)
@@ -121,7 +143,8 @@ def claim_for_source(result: dict, source_id: str) -> str:
 def show_sources(result: dict, key: str, expanded_first: bool = True) -> None:
     for n, source in enumerate(result.get("sources") or []):
         page = source.get("page")
-        title = f"[{source['id']}] {source['document']}" + (f" · page {page}" if page else "")
+        title = (f"[{source['id']}] {source['document']}" + (f" · page {page}" if page else "")
+                 + (" · table" if source.get("table") else ""))
         with st.expander(title, expanded=expanded_first and n == 0 and bool(page)):
             highlight = best_sentence(source["excerpt"], claim_for_source(result, source["id"]))
             if page and source["document"].lower().endswith(".pdf"):
@@ -150,6 +173,16 @@ def show_checks(result: dict) -> None:
                         f"{html.escape(row.get('reason', ''))}</small>", unsafe_allow_html=True)
     elif review.get("status") == "unavailable":
         st.caption("The second reader was unavailable for this answer; only the word and number check ran.")
+    table = result.get("table_check") or {}
+    if table.get("checks"):
+        st.markdown(f"**Table re-read from the page image** ({table.get('model', '')}): the cited "
+                    "page holds a table whose text loses its layout, so the page itself was read.")
+        for check in table["checks"]:
+            says = f" It reads: *{html.escape(check['table_says'])}*." if check.get("table_says") else ""
+            st.markdown(f"{TABLE_ICONS.get(check['verdict'], '·')} page {check['page']}: "
+                        f"**{check['verdict'].replace('_', ' ')}**.{says} "
+                        f"<small>{html.escape(check.get('reason', ''))}</small>",
+                        unsafe_allow_html=True)
     if grounding.get("sentences"):
         st.markdown("**Word and number check** (deterministic, no model)")
         for row in grounding["sentences"]:
@@ -163,9 +196,10 @@ def show_meta(result: dict) -> None:
         parts.append("also searched for " + ", ".join(f"<i>{html.escape(t)}</i>"
                                                        for t in result["searched_terms"][:8]))
     if result.get("second_look"):
-        parts.append("looked twice (wider search after the first answer missed)")
+        parts.append("looked twice (a wider search, because the first answer missed or rested only on a table)")
     cost = 0.0
-    for usage in [result.get("usage"), (result.get("review") or {}).get("usage")]:
+    for usage in [result.get("usage"), (result.get("review") or {}).get("usage"),
+                  (result.get("table_check") or {}).get("usage")]:
         if usage and usage.get("estimated_cost_usd"):
             cost += usage["estimated_cost_usd"]
     if result.get("model"):
@@ -196,11 +230,17 @@ def show_result(result: dict, key: str) -> None:
 engine = None if API_URL else local_assistant()
 AI_ON = engine is not None and engine.client is not None
 st.markdown('<div class="cc-hero"><h1>🧭 Course Compass</h1>'
-            + ("<p>Ask your curriculum in any language. Every answer shows the page it came "
-               "from, a second AI model checks it, and the assistant says so when the documents "
-               "don't cover your question.</p></div>" if AI_ON or API_URL else
-               "<p>Ask your curriculum. Every answer shows the page it came from, and the "
-               "assistant says so when the documents don't cover your question.</p></div>"),
+            + ("<p>Curriculum answers you can check. Ask in any language and get the answer, "
+               "the page that proves it, and a second AI that checks it, or an honest "
+               "<i>not in the documents</i>.</p></div>" if AI_ON or API_URL else
+               "<p>Curriculum answers you can check. Every answer shows the page it came from, "
+               "and the assistant says so when the documents don't cover your question.</p></div>"),
+            unsafe_allow_html=True)
+st.markdown('<div class="cc-badges"><span>📄 Every answer opens its PDF page, highlighted</span>'
+            + ('<span>🔎 A second AI checks each sentence, and re-reads tables from the page image</span>'
+               if AI_ON or API_URL else "")
+            + '<span>○ Refuses instead of guessing</span>'
+            '<span>🔒 Study planner: personal data removed before any AI call</span></div>',
             unsafe_allow_html=True)
 if engine is not None:
     if engine.client is None:
@@ -215,8 +255,11 @@ if engine is not None:
                     "curricula · not an official university service</div>",
                     unsafe_allow_html=True)
 
-ask_tab, compare_tab, about_tab = st.tabs(["Ask a question", "Compare programmes",
-                                           "How it works · limits"])
+with st.expander("What the labels mean"):
+    st.markdown(LABEL_LEGEND)
+
+ask_tab, plan_tab, compare_tab, about_tab = st.tabs(["Ask a question", "Plan my studies",
+                                                     "Compare programmes", "How it works · limits"])
 
 # ------------------------------------------------------------------ ask
 with ask_tab:
@@ -243,6 +286,177 @@ with ask_tab:
     if last and last["department"] == department:
         st.divider()
         show_result(last, "ask")
+
+# ------------------------------------------------------------------ planner
+DATA_DIR = engine.data_dir if engine is not None else ROOT / "data"
+PLANNABLE = planner.available_programmes(DATA_DIR, list(DEPARTMENTS))
+
+
+def marked_transcript(text: str, findings) -> str:
+    """The transcript as HTML with every removed value highlighted (shown only here)."""
+    out, position = [], 0
+    for f in findings:
+        out.append(html.escape(text[position:f.start]))
+        out.append(f'<mark title="{html.escape(f.kind)}">{html.escape(text[f.start:f.end])}</mark>')
+        position = f.end
+    out.append(html.escape(text[position:]))
+    return "".join(out)
+
+
+def show_plan(result, stored: dict) -> None:
+    rows = {r.n: r for r in result.rows}
+    open_rows = [r for r in result.rows if r.method == "unassigned"]
+    remaining = max(0.0, result.total_required - result.total_done)
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Credits counted", f"{result.total_done:g} / {result.total_required:g} ECTS")
+    c2.metric("Still needed", f"{remaining:g} ECTS")
+    c3.metric("Courses not placed yet", str(len(open_rows)))
+    st.progress(min(1.0, result.total_done / (result.total_required or 1)))
+    ai = stored.get("ai") or {}
+    if ai.get("status") == "done":
+        st.caption(f"{ai.get('placed', 0)} of {ai.get('sent', 0)} courses without a matching "
+                   f"curriculum title were placed by {ai.get('model')} from their titles and "
+                   "credits only. Check them in the table below.")
+    elif ai.get("status") == "unparseable":
+        st.warning("The AI's reply could not be used, so only title matches were placed. "
+                   "Place the other courses yourself in the table below.")
+    elif ai.get("status") == "blocked":
+        st.error("Nothing was sent: the send check found personal data in the course list.")
+    elif ai.get("status") in {"unavailable", "error"} or not AI_ON:
+        st.caption("Only courses whose title matches a curriculum course were placed "
+                   "automatically. Place the others yourself in the table below.")
+    for subject in result.subjects:
+        with st.container(border=True):
+            done, need = subject["done"], subject["ects"]
+            head = (f'<span class="cc-subject">{html.escape(subject["name"])}</span> · '
+                    f"{done:g} of {need:g} ECTS")
+            if subject["remaining"]:
+                head += f" · <b>{subject['remaining']:g} still needed</b>"
+            else:
+                head += " · ✓ complete"
+            if subject["surplus"]:
+                head += f" · {subject['surplus']:g} above the requirement (not moved elsewhere)"
+            st.markdown(head, unsafe_allow_html=True)
+            st.progress(min(1.0, done / (need or 1)))
+            counted = [rows[n] for n in subject["counted"]]
+            if counted:
+                st.caption(" · ".join(f"{r.title} ({r.ects:g}) — {METHOD_TEXT[r.method]}"
+                                      for r in counted))
+            missing = subject.get("missing_courses") or []
+            if missing:
+                shown = "; ".join(f"**{c['code']} {html.escape(c['title'])}** ({c['ects']} ECTS)"
+                                  for c in missing[:8])
+                more = f" … and {len(missing) - 8} more" if len(missing) > 8 else ""
+                st.markdown("Missing required courses: " + shown + more)
+            evidence = subject["evidence"][-1]
+            with st.expander(f"Where this is written: page {evidence['page']}"):
+                try:
+                    st.image(page_png(result.programme, evidence["document"], evidence["page"],
+                                      evidence["quote"], True),
+                             caption=f"“{evidence['quote']}”")
+                except Exception:
+                    st.caption(f"“{evidence['quote']}” (page {evidence['page']})")
+    failed = [r for r in result.rows if r.failed]
+    if failed:
+        st.caption("Not counted (not passed): " + ", ".join(r.title for r in failed))
+
+    st.markdown("##### Change where a course counts")
+    import pandas as pd
+
+    names = {s["id"]: s["name"] for s in result.subjects}
+    by_name = {v: k for k, v in names.items()}
+    choices = ["(not counted)"] + list(names.values())
+    table = pd.DataFrame([{"#": r.n, "Course": r.title, "ECTS": r.ects,
+                           "Counts toward": names.get(r.subject, "(not counted)"),
+                           "How": METHOD_TEXT[r.method]} for r in result.rows if not r.failed])
+    edited = st.data_editor(
+        table, hide_index=True, key=f"plan_editor_{stored['version']}",
+        disabled=["#", "Course", "ECTS", "How"],
+        column_config={"Counts toward": st.column_config.SelectboxColumn(
+            "Counts toward", options=choices, required=True)})
+    changed = False
+    for record in edited.to_dict("records"):
+        n = int(record["#"])
+        subject = by_name.get(record["Counts toward"])
+        if subject != rows[n].subject:
+            stored["assignments"][n] = (subject, "student", "chosen by you")
+            changed = True
+    if changed:
+        stored["version"] += 1
+        st.rerun()
+    st.caption("A planning aid, not an official audit: recognition, double-degree courses and "
+               "which elective counts where are decided by the Programme Director.")
+
+
+with plan_tab:
+    st.markdown("**What do I still need?** Paste your transcript (or try the fictional sample). "
+                "Course Compass removes your personal data *before* anything is sent, shows you "
+                "exactly what the AI receives (course titles and credits, nothing else), and "
+                "counts every requirement against the page of the curriculum that sets it.")
+    if not PLANNABLE:
+        st.info("The planner has no programme requirements yet.")
+    else:
+        plan_programme = st.selectbox("Your programme", PLANNABLE, key="plan_programme",
+                                      format_func=lambda k: DEPARTMENTS[k])
+        st.caption("Requirements are quoted from the curriculum of each programme ("
+                   + ", ".join(SHORT_NAMES[p] for p in PLANNABLE) + ").")
+        left_btn, right_upload = st.columns([1, 2])
+        if left_btn.button("Load the fictional sample transcript", key="plan_sample"):
+            st.session_state["plan_text"] = planner.sample_transcript(plan_programme) or ""
+        upload = right_upload.file_uploader("…or upload your transcript (PDF or TXT)",
+                                            type=["pdf", "txt"], key="plan_upload")
+        if upload is not None and st.session_state.get("plan_upload_seen") != (upload.name, upload.size):
+            st.session_state["plan_upload_seen"] = (upload.name, upload.size)
+            data = upload.getvalue()
+            try:
+                st.session_state["plan_text"] = (planner.transcript_text_from_pdf(data)
+                                                 if upload.name.lower().endswith(".pdf")
+                                                 else data.decode("utf-8", errors="replace"))
+            except Exception:
+                st.error("This file could not be read. Paste the text instead.")
+        transcript = st.text_area("Transcript", key="plan_text", height=180, max_chars=30000,
+                                  placeholder="623.404 VI Machine Learning and Deep Learning  6,0 ECTS  1 (sehr gut)")
+        if transcript.strip():
+            prepared = planner.prepare(transcript, plan_programme, DATA_DIR)
+            kinds = sorted({f.kind.replace("_", " ") for f in prepared["findings"]})
+            st.markdown("##### 1 · Your data stays here")
+            mine, theirs = st.columns(2)
+            with mine:
+                st.markdown("**Your transcript** (removed values highlighted)")
+                st.markdown(f'<div class="cc-box">{marked_transcript(transcript, prepared["findings"])}</div>',
+                            unsafe_allow_html=True)
+                st.caption(("Removed: " + ", ".join(kinds) + ". ") if kinds else "No personal data found. ")
+            with theirs:
+                st.markdown("**What the AI receives**")
+                st.code(prepared["payload"] or "(nothing: every course matched a curriculum course "
+                        "by its title, so no AI call is needed)", language=None, wrap_lines=True)
+                st.caption("Course titles and credits only: no name, student number, date of "
+                           "birth, address or grade. Courses that match the curriculum by title "
+                           "are placed without the AI.")
+                if prepared["gate"]:
+                    st.error("Send check failed, nothing will be sent: " + ", ".join(prepared["gate"]))
+                elif prepared["payload"]:
+                    st.success("Send check passed: no removed value and no personal-data pattern "
+                               "is in this text.", icon="🔒")
+            st.markdown("##### 2 · Your progress")
+            if not prepared["rows"]:
+                st.info("No course lines with credits were found. Each course needs a credit "
+                        "value, e.g. “Machine Learning 6 ECTS” or “Machine Learning; 6”.")
+            elif st.button("Check my progress", type="primary", key="plan_go",
+                           disabled=bool(prepared["gate"])):
+                use_ai = AI_ON and engine is not None and ai_allowed()
+                result = planner.plan(transcript, plan_programme, DATA_DIR,
+                                      assistant=engine if use_ai else None, use_ai=use_ai)
+                if use_ai and (result.ai or {}).get("status") == "done":
+                    st.session_state["ai_questions"] = st.session_state.get("ai_questions", 0) + 1
+                st.session_state["plan"] = {
+                    "text": transcript, "programme": plan_programme, "ai": result.ai, "version": 0,
+                    "assignments": {r.n: (r.subject, r.method, r.reason) for r in result.rows}}
+            stored = st.session_state.get("plan")
+            if stored and stored["text"] == transcript and stored["programme"] == plan_programme:
+                replay = planner.plan(transcript, plan_programme, DATA_DIR,
+                                      assignments=stored["assignments"])
+                show_plan(replay, stored)
 
 # ------------------------------------------------------------------ compare
 with compare_tab:
@@ -305,6 +519,18 @@ with about_tab:
    answered. If not, Course Compass searches once more, more widely, before giving up.
 6. **Word and number check.** A deterministic check flags any number in the answer that
    does not appear on the cited page.
+7. **Table re-read (AI).** PDF tables lose their layout when their text is extracted, so a
+   number can land in the wrong row. When an answer cites a table page, the second-reader
+   model looks at the *image* of the page. If it reads something else, the answer is
+   labelled *check the page* and Course Compass searches once more.
+
+**Study planner**
+
+Personal data (name, student number, date of birth, address, e-mail, phone, IBAN) is found
+with rules and removed in the app before any AI call, and a send check re-tests the exact
+text. The AI only ever sees course titles and credits, and only for courses that don't match
+a curriculum course by title. Every requirement links to the curriculum page that sets it;
+all sums are computed in code, not by the model.
 
 **Limits you should know**
 
@@ -313,7 +539,10 @@ with about_tab:
 - The second reader is itself a model and can be wrong. The evaluation in the repository
   measures how often it catches planted errors.
 - Questions and excerpts are sent to the model provider (OpenAI). Don't enter personal data.
-- This is a student hackathon prototype (AI OpenBuild 2026), not an official university service.
+- The planner is a planning aid, not an official audit; recognition and elective rules are
+  decided by the Programme Director. Transcripts are not stored.
+- This is a student hackathon prototype (AI OpenBuild and SLAY HACKS 2026), not an official
+  university service.
 """)
     if engine is not None and engine.stats:
         st.caption("This server since start: " + ", ".join(

@@ -1,4 +1,11 @@
-# Course Compass: submission materials (v4)
+# Course Compass: submission materials
+
+**SLAY HACKS 2026 (deadline 7 Dec):** [Devpost text](SLAY_HACKS_Devpost.md) ·
+[video script](SLAY_HACKS_Video_Script.md) · [checklist](SLAY_HACKS_Checklist.md) ·
+[screenshots](screenshots/) (00–10 captured on 5 Dec in AI mode from the current code; raw
+files are on the `results/screenshots` branch).
+
+## AI OpenBuild 2026 (v4 materials)
 
 These files prepare the AI OpenBuild entry. They are not proof that the Devpost entry was
 submitted.

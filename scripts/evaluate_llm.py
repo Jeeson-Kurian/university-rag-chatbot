@@ -66,7 +66,8 @@ def load(path: Path) -> list[dict]:
 
 def total_cost(result: dict) -> float:
     cost = 0.0
-    for usage in (result.get("usage"), (result.get("review") or {}).get("usage")):
+    for usage in (result.get("usage"), (result.get("review") or {}).get("usage"),
+                  (result.get("table_check") or {}).get("usage")):
         cost += (usage or {}).get("estimated_cost_usd") or 0.0
     return cost
 
@@ -105,6 +106,8 @@ def run_set(assistant: CourseAssistant, questions: list[dict], label: str) -> li
             "grounding": (r.get("grounding") or {}).get("verdict"),
             "reader_answers_question": review.get("answers_question"),
             "second_look": r.get("second_look", False),
+            "table_check": [{k: c.get(k) for k in ("page", "verdict", "table_says")}
+                            for c in (r.get("table_check") or {}).get("checks", [])],
             "searched_terms": r.get("searched_terms", []),
             "cost_usd": total_cost(r),
             "question": q["question"], "answer": r["answer"],
@@ -141,6 +144,9 @@ def summarise(rows: list[dict]) -> dict:
             sum(r["fact_in_answer"] for r in trusted) / (len(trusted) or 1), 3),
         "checked_answers": len(trusted),
         "second_looks": sum(r["second_look"] for r in rows),
+        "table_rereads": sum(len(r.get("table_check") or []) for r in rows),
+        "table_rereads_differs": sum(any(c["verdict"] == "differs" for c in r.get("table_check") or [])
+                                     for r in rows),
         "model_errors": sum(r["mode"] == "model_error" for r in rows),
         "cost_usd": round(sum(r["cost_usd"] for r in rows), 5),
     }
@@ -350,6 +356,19 @@ def render(r: dict) -> str:
         marks = ", ".join(f"{d} {'✓' if ok else '✗'}" for d, ok in c["per_programme_correct"].items())
         lines.append(f"- *{c['question']}* — {marks}" +
                      (f"<br>Summary: {c['summary']}" if c["summary"] else ""))
+    rereads = [(name, x) for name, s in r["sets"].items() for x in s.get("rows", [])
+               if x.get("table_check")]
+    if rereads:
+        lines += ["", "## D. Table pages re-read from the page image", "",
+                  "Answers citing a page whose text was flattened from a table were checked "
+                  f"again by `{r['review_model']}` looking at the image of the page. "
+                  "*differs* lowers the label to *check the page* and triggers one wider search.", ""]
+        for name, x in rereads:
+            reads = "; ".join(f"p. {c['page']} {c['verdict']}"
+                              + (f" ({c['table_says']})" if c.get("table_says") else "")
+                              for c in x["table_check"])
+            right = "right" if x["fact_in_answer"] and x["cited_expected_page"] else "wrong/other"
+            lines.append(f"- {name} `{x['id']}` → {x['verdict']}, answer {right}: {reads}")
     total = sum(s["ai"]["cost_usd"] for s in r["sets"].values()) + r["planted_errors"]["cost_usd"]
     lines += ["", f"Provider errors: {r['provider_errors']}. Estimated model cost of this run: "
               f"${total + r['embedding_cost_usd']:.3f} (token-based estimate, not an invoice).", "",
