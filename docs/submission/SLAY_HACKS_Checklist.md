@@ -13,7 +13,7 @@ afternoon.
       table re-read. Then open it in a private window and try both tabs.
 - [ ] Screenshots: `docs/submission/screenshots/` 00, 01, 02, 05, 06, 08, 09, 10
 - [ ] Source repository with documentation and setup: README + MAINTENANCE.md
-- [x] Demo video (2:14): [`Course_Compass_SLAY_HACKS_demo.mp4`](Course_Compass_SLAY_HACKS_demo.mp4),
+- [x] Demo video (2:32): [`Course_Compass_SLAY_HACKS_demo.mp4`](Course_Compass_SLAY_HACKS_demo.mp4),
       filmed from the app in AI mode (`scripts/record_demo_video.py`, workflow *Record demo
       video footage*) with a Piper voice-over, built by `scripts/build_demo_video.py`. Uploaded
       unlisted: https://youtu.be/MluDmiPP1Lc
