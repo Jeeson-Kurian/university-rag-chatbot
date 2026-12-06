@@ -27,12 +27,30 @@ HIDE_CHROME = """
 header[data-testid="stHeader"] { background: transparent !important; height: 0 !important; }
 """
 SCROLL_TO = """(e, off) => {
-  e.scrollIntoView({block: 'start'});
   let p = e.parentElement;
   while (p && !(p.scrollHeight > p.clientHeight &&
                 /(auto|scroll)/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
-  (p || document.scrollingElement).scrollTop -= off;
+  p = p || document.scrollingElement;
+  const top = p.scrollTop + e.getBoundingClientRect().top - p.getBoundingClientRect().top - off;
+  p.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
 }"""
+# A visible cursor: Playwright moves the real mouse, this dot follows it (and shrinks on click).
+CURSOR = """(() => {
+  const add = () => {
+    if (document.getElementById('__demo_cursor')) return;
+    const c = document.createElement('div');
+    c.id = '__demo_cursor';
+    c.style.cssText = 'position:fixed;z-index:2147483647;width:24px;height:24px;border-radius:50%;' +
+      'background:rgba(107,79,216,.30);border:2px solid rgba(107,79,216,.95);pointer-events:none;' +
+      'left:-60px;top:-60px;transform:translate(-50%,-50%);' +
+      'transition:left .35s ease,top .35s ease,transform .12s ease';
+    document.body.appendChild(c);
+    document.addEventListener('mousemove', e => { c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; }, true);
+    document.addEventListener('mousedown', () => { c.style.transform = 'translate(-50%,-50%) scale(.65)'; }, true);
+    document.addEventListener('mouseup', () => { c.style.transform = 'translate(-50%,-50%) scale(1)'; }, true);
+  };
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+})();"""
 
 manifest: list[dict] = []
 failures: list[str] = []
@@ -59,30 +77,49 @@ try:
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
+        context = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5,
+                                      record_video_dir=str(OUT / "raw"),
+                                      record_video_size={"width": 1920, "height": 1080})
+        context.add_init_script(CURSOR)
+        page = context.new_page()
+        t0 = time.monotonic()        # the screen recording starts with the page
         page.goto("http://127.0.0.1:8501", wait_until="networkidle")
         expect(page.get_by_text("Course Compass").first).to_be_visible(timeout=90000)
         page.add_style_tag(content=HIDE_CHROME)
         page.wait_for_timeout(2000)
+        page.mouse.move(980, 300)
+        timeline = {"ready": time.monotonic() - t0}
 
         def settle(ms=1200):
             page.wait_for_timeout(ms)
 
         def show(locator, offset=24):
             locator.first.evaluate(SCROLL_TO, offset)
-            settle(700)
+            settle(1100)
 
         def top():
-            page.mouse.move(640, 400)
-            for _ in range(40):
-                page.mouse.wheel(0, -4000)
-            settle(500)
+            page.locator("h1").first.evaluate("""e => {
+              let p = e.parentElement;
+              while (p && !(p.scrollHeight > p.clientHeight &&
+                            /(auto|scroll)/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
+              (p || document.scrollingElement).scrollTo({top: 0, behavior: 'smooth'});
+            }""")
+            settle(1200)
+
+        def click(locator):
+            """Move the visible cursor to the element, pause, then click."""
+            target = locator.first
+            target.scroll_into_view_if_needed()
+            target.hover()
+            settle(450)
+            target.click()
 
         def shot(name, narration):
             try:
                 path = SHOTS / f"{len(manifest) + 1:02d}_{name}.jpg"
                 page.screenshot(path=str(path), type="jpeg", quality=92)
-                manifest.append({"file": path.name, "narration": narration})
+                manifest.append({"file": path.name, "narration": narration,
+                                 "t": round(time.monotonic() - t0, 3)})
                 print("shot", path.name, flush=True)
             except Exception as exc:
                 failures.append(name)
@@ -99,20 +136,29 @@ try:
                 return False
 
         def tab(name):
-            page.get_by_role("tab", name=name).click()
-            settle(800)
+            click(page.get_by_role("tab", name=name))
+            settle(900)
 
         def choose(label):
-            page.get_by_role("combobox").first.click()
-            page.get_by_role("option", name=label).click()
+            click(page.get_by_role("combobox"))
+            settle(500)
+            click(page.get_by_role("option", name=label))
             settle(900)
+
+        def type_question(question):
+            box = page.get_by_label("Your question", exact=True)
+            click(box)
+            box.press("Control+A")
+            box.press("Delete")
+            box.press_sequentially(question, delay=28)
+            box.press("Tab")
+            settle(400)
 
         def ask(question):
             box = page.get_by_label("Your question", exact=True)
-            box.fill(question)
-            box.press("Tab")
-            settle(400)
-            page.get_by_role("button", name="Find the answer", exact=True).click()
+            if box.input_value() != question:
+                type_question(question)
+            click(page.get_by_role("button", name="Find the answer", exact=True))
             settle(800)
             expect(page.locator(".cc-pill").first).to_be_visible(timeout=150000)
             settle(3500)  # the page image renders after the answer
@@ -122,6 +168,13 @@ try:
         shot("home", "How many credits is the master's thesis worth? At my university the "
                      "answer is 23, 25 or 30, depending on the programme, and one curriculum "
                      "exists only in German.")
+        def tour_badges():
+            for box in page.locator(".cc-badges span").all()[:4]:
+                bb = box.bounding_box()
+                if bb:
+                    page.mouse.move(bb["x"] + bb["width"] * 0.5, bb["y"] + bb["height"] / 2, steps=12)
+                    settle(900)
+        step("badges", tour_badges)
         shot("home", "A chatbot that answers fluently from the wrong page is worse than no "
                      "answer, because students plan their semesters on it. Course Compass gives "
                      "answers you can check.")
@@ -130,10 +183,9 @@ try:
         thesis = "How many ECTS credits does the Master's thesis comprise?"
 
         def type_thesis():
-            box = page.get_by_label("Your question", exact=True)
-            box.fill(thesis)
-            box.press("Tab")
-            settle(500)
+            show(page.get_by_text("Your programme").first, 150)
+            type_question(thesis)
+            settle(300)
         if step("type_thesis", type_thesis):
             shot("question", "Pick your programme and ask. Here: how many credits is the "
                              "thesis in A.I. and Cybersecurity?")
@@ -146,7 +198,7 @@ try:
 
         def open_checks():
             show(page.locator(".cc-pill"), 120)
-            page.get_by_text("How this answer was checked").first.click()
+            click(page.get_by_text("How this answer was checked"))
             settle(900)
             show(page.get_by_text("How this answer was checked"), 20)
         if step("checks", open_checks):
@@ -196,7 +248,7 @@ try:
         def planner():
             top()
             tab("Plan my studies")
-            page.get_by_role("button", name="Load the fictional sample transcript").click()
+            click(page.get_by_role("button", name="Load the fictional sample transcript"))
             settle(1800)
             expect(page.get_by_text("What the AI receives").first).to_be_visible(timeout=60000)
             top()
@@ -209,7 +261,7 @@ try:
                             "receives: course titles and credits, nothing else.")
 
         def progress():
-            page.get_by_role("button", name="Check my progress").click()
+            click(page.get_by_role("button", name="Check my progress"))
             settle(1000)
             expect(page.get_by_text("Credits counted").first).to_be_visible(timeout=150000)
             settle(2000)
@@ -221,7 +273,7 @@ try:
             shot("missing", "One required course is still missing,")
 
         def rule_page():
-            page.get_by_text("Where this is written: page 7").first.click()
+            click(page.get_by_text("Where this is written: page 7"))
             settle(3000)
             show(page.get_by_text("Missing required courses").first, 10)
         if step("rule_page", rule_page):
@@ -229,7 +281,14 @@ try:
                               "requirement.")
         if step("editor", lambda: show(page.get_by_text("Change where a course counts"), 10)):
             shot("editor", "Every placement can be changed, and the totals update at once.")
+        timeline["end"] = round(time.monotonic() - t0, 3)
+        video = page.video.path() if page.video else None
+        context.close()             # writes the screen recording
         browser.close()
+        if video:
+            import shutil
+            shutil.move(video, OUT / "screen.webm")
+            (OUT / "timeline.json").write_text(json.dumps(timeline), encoding="utf-8")
 finally:
     server.terminate()
     server.wait(timeout=15)
