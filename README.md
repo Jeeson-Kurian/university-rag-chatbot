@@ -22,8 +22,9 @@ the PDFs and it works for any university, or for any official rules (visa, tax, 
 | **Study planner: "what do I still need?"** Paste a transcript. Name, student number, birth date, address and e-mail are removed in the app *before* any AI call, and a send check re-tests the exact text. The AI sees course titles and credits only, and only for courses that do not match a curriculum course by title. Every requirement is counted in code against the curriculum page that sets it. All four programmes are covered. The privacy design comes from the author's [BriefSafe](https://github.com/Jeeson-Kurian/BreifSafe). | ![Your data stays here: removed values highlighted, the exact AI payload, send check passed](docs/submission/screenshots/08_planner_your_data_stays_here.png) |
 
 Measured in live run 9 (5 Dec): on the held-out set **60% / 90%** correct (strict / any language,
-up from 50% / 80% in run 5), and every answer labelled *checked twice* was right: **16 of 16** held-out
-(run 5: 12 of 13) and **41 of 41** development (run 5: 42 of 43).
+up from 50% / 80% in run 5). Of the held-out answers labelled *checked twice*, **12 of 16 (75%)** pass the
+strict keyword check and **16 of 16** pass the model-graded check (run 5: 9 and 12 of 13); on the
+development set **41 of 41** pass both (run 5: 42 of 43).
 [Details and the regressions below](#results).
 
 ## Live demo, tested on 30 Nov 2026
@@ -201,7 +202,8 @@ AI steps are built to solve.
 | … in any language (model-graded, translations count) | 10% | **90%** | 80% |
 | Answerable questions wrongly refused | 65% | **10%** | 10% |
 | Unanswerable questions correctly refused | 83% | **100%** | 100% |
-| Answers labelled *checked twice* that were right (graded) | – | **16 of 16** | 12 of 13 |
+| Answers labelled *checked twice* that were right, strict keyword | – | **12 of 16 (75%)** | 9 of 13 (69%) |
+| … right, model-graded (translations count) | – | **16 of 16** | 12 of 13 |
 
 The two held-out answers fixed since run 5: the Italian Informatics thesis question ("30" from
 the semester plan, now "25" from the rule on page 14, after the table-only wider look) and the

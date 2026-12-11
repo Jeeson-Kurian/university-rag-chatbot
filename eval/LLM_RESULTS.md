@@ -6,14 +6,14 @@ No provider errors. A clean run is still not a quality guarantee; read the misse
 
 ## A. Answers: free mode vs AI mode
 
-| Set | Mode | Correct on the right page (strict keyword) | … any language (graded) | False abstention | Correct abstention | Right when shown as checked | Cost |
+| Set | Mode | Correct on the right page (strict keyword) | … any language (graded) | False abstention | Correct abstention | Right when shown as checked (strict / graded) | Cost |
 |---|---|---|---|---|---|---|---|
-| development (45+8) | free | 73% | 73% | 0% | 100% | 80% (n=45) | $0.0000 |
-| development (45+8) | ai | 91% | 91% | 2% | 100% | 100% (n=41) | $0.0237 |
-| held-out (20+6) | free | 10% | 10% | 65% | 83% | 29% (n=7) | $0.0000 |
-| held-out (20+6) | ai | 60% | 90% | 10% | 100% | 75% (n=16) | $0.0090 |
+| development (45+8) | free | 73% | 73% | 0% | 100% | 80% / – (n=45) | $0.0000 |
+| development (45+8) | ai | 91% | 91% | 2% | 100% | 100% / 100% (n=41) | $0.0237 |
+| held-out (20+6) | free | 10% | 10% | 65% | 83% | 29% / – (n=7) | $0.0000 |
+| held-out (20+6) | ai | 60% | 90% | 10% | 100% | 75% / 100% (n=16) | $0.0090 |
 
-The development set was used while building; the held-out set was frozen before any system ran on it (commit history). Both were drafted with an AI assistant from the curriculum pages, not by students. "Correct" is an automatic keyword/number check plus the expected page among the citations, so a correct paraphrase can count as a miss. The *any language* column additionally asks `gpt-4.1-mini`, shown the expected fact, whether a non-matching answer states it (translations count); it is a model judgement, reported separately.
+The development set was used while building; the held-out set was frozen before any system ran on it (commit history). Both were drafted with an AI assistant from the curriculum pages, not by students. "Correct" is an automatic keyword/number check plus the expected page among the citations, so a correct paraphrase can count as a miss. The *any language* column additionally asks `gpt-4.1-mini`, shown the expected fact, whether a non-matching answer states it (translations count); it is a model judgement, reported separately. *Right when shown as checked* is likewise given strict / graded; the graded figure for AI mode was computed afterwards from the stored per-question rows in `eval/llm_results.json` (free-mode rows are not stored, hence –).
 
 ### Held-out, AI mode, by question type
 

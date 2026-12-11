@@ -142,6 +142,11 @@ def summarise(rows: list[dict]) -> dict:
         # Of the answers shown as checked, how many were actually right?
         "precision_of_checked_answers": round(
             sum(r["fact_in_answer"] for r in trusted) / (len(trusted) or 1), 3),
+        # Same, but counting a model-graded match (translations, paraphrases) as right.
+        # Always report both: the strict figure is the conservative headline.
+        "precision_of_checked_answers_graded": round(
+            sum(bool(r["fact_in_answer"] or r.get("fact_graded")) for r in trusted)
+            / (len(trusted) or 1), 3),
         "checked_answers": len(trusted),
         "second_looks": sum(r["second_look"] for r in rows),
         "table_rereads": sum(len(r.get("table_check") or []) for r in rows),
@@ -307,7 +312,7 @@ def render(r: dict) -> str:
         "",
         "## A. Answers: free mode vs AI mode", "",
         "| Set | Mode | Correct on the right page (strict keyword) | … any language (graded) | "
-        "False abstention | Correct abstention | Right when shown as checked | Cost |",
+        "False abstention | Correct abstention | Right when shown as checked (strict / graded) | Cost |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for name, s in r["sets"].items():
@@ -317,7 +322,8 @@ def render(r: dict) -> str:
                 f"| {name.replace('_', '-')} ({m['answerable']}+{m['unanswerable']}) | {mode} | "
                 f"{pct(m['correct_with_right_page'])} | {pct(m.get('correct_any_language', 0))} | "
                 f"{pct(m['false_abstention'])} | "
-                f"{pct(m['correct_abstention'])} | {pct(m['precision_of_checked_answers'])} "
+                f"{pct(m['correct_abstention'])} | {pct(m['precision_of_checked_answers'])} / "
+                f"{pct(m.get('precision_of_checked_answers_graded', m['precision_of_checked_answers']))} "
                 f"(n={m['checked_answers']}) | ${m['cost_usd']:.4f} |")
     lines += ["", "The development set was used while building; the held-out set was frozen "
               "before any system ran on it (commit history). Both were drafted with an AI "
