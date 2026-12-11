@@ -104,8 +104,8 @@ held. No model was trained or fine-tuned.
   questions the documents do not answer. It was committed before any system ran on it.
   AI mode, run 9: **60%** correct on the right page with a strict keyword match, **90%** in
   any language (model-graded), versus 10% for keyword-only search. **All 6 unanswerable
-  questions were refused**, and **16 of 16** answers labelled *checked twice* were right
-  (on the development set, 41 of 41).
+  questions were refused**. Of the answers labelled *checked twice*, **12 of 16** pass the
+  strict keyword check and **16 of 16** the model-graded check (development set: 41 of 41 on both).
 - **Planted errors**: 53 correct answers were corrupted on purpose. Changed numbers were
   caught **31/31**, answers to another question **47/48**, invented rules **53/53**, with
   **0/53** false alarms on untouched answers.
