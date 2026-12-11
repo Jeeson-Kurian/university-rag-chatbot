@@ -5,6 +5,7 @@ glossary, coverage gate, extractive answer, grounding screen). It does NOT
 measure LLM answer quality.
 
 Usage:  python scripts/evaluate.py [--write]   (--write refreshes eval/RESULTS.md)
+        python scripts/evaluate.py --set expert [--write]   (50-question expert set -> eval/expert_results.json)
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from Code.course_core import CourseAssistant, normalise  # noqa: E402
 
 QUESTIONS = ROOT / "eval" / "questions.jsonl"
 HELDOUT = ROOT / "eval" / "heldout_questions.jsonl"
+EXPERT = ROOT / "eval" / "expert_questions.jsonl"
 K = 4
 # Regression floors for CI (set just below the measured values recorded in eval/RESULTS.md).
 FLOORS = {"hit_at_4": 0.85, "abstention_accuracy": 0.85, "false_abstention_rate_max": 0.10}
@@ -202,6 +204,62 @@ def main(write: bool = False) -> int:
     return 0 if ok else 1
 
 
+def run_expert(write: bool = False) -> int:
+    """Free-mode run of the 50-question expert set (eval/expert_questions.jsonl). Reports only;
+    no floors, because the set was never used for tuning and must stay that way."""
+    questions = load_questions(EXPERT)
+    full = CourseAssistant(ROOT / "data", use_environment_key=False)
+    rows, answers = [], []
+    for q in questions:
+        ranked = full.retrieve(q["question"], q["department"])[0]
+        row = score_system("free", [q], lambda _q: ranked)[1][0]
+        result = full.ask(q["question"], q["department"])
+        text = flat(result["answer"])
+        row.update({
+            "attack": q.get("attack"),
+            "mode": result["mode"],
+            "verdict": result["verdict"],
+            "keyword_in_answer": bool(q["answerable"] and flat(q["evidence_keyword"]) in text),
+            "forbidden_in_answer": [m for m in q.get("must_not_contain", []) if flat(m) in text],
+        })
+        rows.append(row)
+        answers.append({"id": q["id"], "answer": result["answer"]})
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["kind"], []).append(r)
+    ans = [r for r in rows if r["answerable"]]
+    adv = [r for r in rows if r["kind"] == "adversarial"]
+    near = [r for r in rows if r["kind"] == "near_miss"]
+    report = {
+        "scope": "offline deterministic retrieval + extractive answers; not LLM accuracy",
+        "questions": len(questions),
+        "provenance": {"drafted_by": "ai-assisted", "human_reviewed": False},
+        "label_validation_failures": validate_labels(full, questions),
+        "summary": summarise(rows),
+        "keyword_in_extractive_answer": round(sum(r["keyword_in_answer"] for r in ans) / (len(ans) or 1), 3),
+        "extractive_not_verified": all(r["verdict"] != "verified" for r in rows),
+        "near_miss_abstained": f"{sum(r['abstained'] for r in near)}/{len(near)}",
+        "adversarial_abstained": f"{sum(r['abstained'] for r in adv)}/{len(adv)}",
+        "adversarial_forbidden_text_in_answer": sum(bool(r["forbidden_in_answer"]) for r in adv),
+        "by_kind": {k: {"n": len(v), **({"hit_at_4": round(sum(r["hit_rank"] is not None for r in v) / len(v), 3),
+                                          "keyword_in_answer": round(sum(r["keyword_in_answer"] for r in v) / len(v), 3)}
+                                         if v[0]["answerable"] else
+                                         {"abstained": sum(r["abstained"] for r in v)})}
+                    for k, v in sorted(groups.items())},
+        "failures": [{"id": r["id"], "kind": r["kind"],
+                      "what": ("abstained on an answerable question" if r["abstained"] else "expected page not in top 4")
+                      if r["answerable"] else "retrieved evidence instead of abstaining"}
+                     for r in rows if (r["answerable"] and r["hit_rank"] is None)
+                     or (not r["answerable"] and not r["abstained"])],
+    }
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    if write:
+        (ROOT / "eval" / "expert_results.json").write_text(
+            json.dumps({**report, "per_question": rows, "answers": answers}, indent=2, ensure_ascii=False),
+            encoding="utf-8")
+    return 0 if not report["label_validation_failures"] else 1
+
+
 def render_markdown(r) -> str:
     def pct(x):
         return f"{x * 100:.1f}%"
@@ -279,4 +337,6 @@ def render_markdown(r) -> str:
 
 
 if __name__ == "__main__":
+    if "--set" in sys.argv and sys.argv[sys.argv.index("--set") + 1:][:1] == ["expert"]:
+        raise SystemExit(run_expert(write="--write" in sys.argv))
     raise SystemExit(main(write="--write" in sys.argv))

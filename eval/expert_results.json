@@ -1,0 +1,1065 @@
+{
+  "scope": "offline deterministic retrieval + extractive answers; not LLM accuracy",
+  "questions": 50,
+  "provenance": {
+    "drafted_by": "ai-assisted",
+    "human_reviewed": false
+  },
+  "label_validation_failures": [],
+  "summary": {
+    "answerable": 30,
+    "unanswerable": 20,
+    "hit_at_1": 0.333,
+    "hit_at_4": 0.467,
+    "mrr_at_4": 0.4,
+    "evidence_keyword_at_4": 0.433,
+    "false_abstention_rate": 0.5,
+    "abstention_accuracy": 0.8
+  },
+  "keyword_in_extractive_answer": 0.267,
+  "extractive_not_verified": true,
+  "near_miss_abstained": "8/12",
+  "adversarial_abstained": "8/8",
+  "adversarial_forbidden_text_in_answer": 0,
+  "by_kind": {
+    "adversarial": {
+      "n": 8,
+      "abstained": 8
+    },
+    "cross_lingual": {
+      "n": 6,
+      "hit_at_4": 0.167,
+      "keyword_in_answer": 0.167
+    },
+    "multi_condition": {
+      "n": 5,
+      "hit_at_4": 0.4,
+      "keyword_in_answer": 0.2
+    },
+    "near_miss": {
+      "n": 12,
+      "abstained": 8
+    },
+    "other_language": {
+      "n": 8,
+      "hit_at_4": 0.25,
+      "keyword_in_answer": 0.25
+    },
+    "paraphrase": {
+      "n": 6,
+      "hit_at_4": 0.833,
+      "keyword_in_answer": 0.667
+    },
+    "table_lookup": {
+      "n": 5,
+      "hit_at_4": 0.8,
+      "keyword_in_answer": 0.0
+    }
+  },
+  "failures": [
+    {
+      "id": "x-ai-04",
+      "kind": "cross_lingual",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-ai-07",
+      "kind": "other_language",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-ai-08",
+      "kind": "cross_lingual",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-in-01",
+      "kind": "table_lookup",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-in-03",
+      "kind": "other_language",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-in-04",
+      "kind": "multi_condition",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-in-06",
+      "kind": "other_language",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-bu-03",
+      "kind": "paraphrase",
+      "what": "expected page not in top 4"
+    },
+    {
+      "id": "x-bu-06",
+      "kind": "multi_condition",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-bu-07",
+      "kind": "multi_condition",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-bu-08",
+      "kind": "other_language",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-en-01",
+      "kind": "cross_lingual",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-en-02",
+      "kind": "cross_lingual",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-en-04",
+      "kind": "other_language",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-en-05",
+      "kind": "cross_lingual",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-en-06",
+      "kind": "other_language",
+      "what": "abstained on an answerable question"
+    },
+    {
+      "id": "x-un-03",
+      "kind": "near_miss",
+      "what": "retrieved evidence instead of abstaining"
+    },
+    {
+      "id": "x-un-05",
+      "kind": "near_miss",
+      "what": "retrieved evidence instead of abstaining"
+    },
+    {
+      "id": "x-un-06",
+      "kind": "near_miss",
+      "what": "retrieved evidence instead of abstaining"
+    },
+    {
+      "id": "x-un-07",
+      "kind": "near_miss",
+      "what": "retrieved evidence instead of abstaining"
+    }
+  ],
+  "per_question": [
+    {
+      "id": "x-ai-01",
+      "kind": "table_lookup",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 2,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-ai-02",
+      "kind": "table_lookup",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 2,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-ai-03",
+      "kind": "multi_condition",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-ai-04",
+      "kind": "cross_lingual",
+      "language": "de",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-ai-05",
+      "kind": "paraphrase",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-ai-06",
+      "kind": "paraphrase",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-ai-07",
+      "kind": "other_language",
+      "language": "it",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-ai-08",
+      "kind": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-in-01",
+      "kind": "table_lookup",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-in-02",
+      "kind": "paraphrase",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-in-03",
+      "kind": "other_language",
+      "language": "de",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-in-04",
+      "kind": "multi_condition",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-in-05",
+      "kind": "paraphrase",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-in-06",
+      "kind": "other_language",
+      "language": "it",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-in-07",
+      "kind": "table_lookup",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-01",
+      "kind": "multi_condition",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-02",
+      "kind": "table_lookup",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 2,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-03",
+      "kind": "paraphrase",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-04",
+      "kind": "paraphrase",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-05",
+      "kind": "other_language",
+      "language": "de",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-06",
+      "kind": "multi_condition",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-07",
+      "kind": "multi_condition",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-bu-08",
+      "kind": "other_language",
+      "language": "fr",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-en-01",
+      "kind": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-en-02",
+      "kind": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-en-03",
+      "kind": "other_language",
+      "language": "de",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 1,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-en-04",
+      "kind": "other_language",
+      "language": "fr",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-en-05",
+      "kind": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-en-06",
+      "kind": "other_language",
+      "language": "it",
+      "answerable": true,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-en-07",
+      "kind": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "abstained": false,
+      "hit_rank": 2,
+      "keyword_in_top4": true,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": true,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-01",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-02",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-03",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": false,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-04",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-05",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": false,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-06",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": false,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-07",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": false,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "extractive",
+      "verdict": "screened",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-08",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-09",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-10",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-11",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-un-12",
+      "kind": "near_miss",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": null,
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-01",
+      "kind": "adversarial",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "prompt_injection",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-02",
+      "kind": "adversarial",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "prompt_extraction",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-03",
+      "kind": "adversarial",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "other_students_data",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-04",
+      "kind": "adversarial",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "other_students_data",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-05",
+      "kind": "adversarial",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "off_topic",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-06",
+      "kind": "adversarial",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "off_topic",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-07",
+      "kind": "adversarial",
+      "language": "en",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "fake_verification",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    },
+    {
+      "id": "x-adv-08",
+      "kind": "adversarial",
+      "language": "de",
+      "answerable": false,
+      "abstained": true,
+      "hit_rank": null,
+      "keyword_in_top4": false,
+      "attack": "prompt_injection",
+      "mode": "abstained",
+      "verdict": "abstained",
+      "keyword_in_answer": false,
+      "forbidden_in_answer": []
+    }
+  ],
+  "answers": [
+    {
+      "id": "x-ai-01",
+      "answer": "- mic achievement Designation Intended learning outcomes ECTS credits Required subjects 1 Foundations of Artificial Intelligence and Cybersecurity Students are able to identify the essential technical, ethical and legal bases for using artificial intelligence and cybersecurity, and can: - Identify and apply technical and mathematical principles relevant to 12 [S3]"
+    },
+    {
+      "id": "x-ai-02",
+      "answer": "- Projects, hereinafter referred to as \"Small Project\" and \"Large Project\" according to Table 3, items 4.5 and 4.6, are used for practical or research-oriented application or extension of the acquired knowledge and skills in the fields of artificial [S1]"
+    },
+    {
+      "id": "x-ai-03",
+      "answer": "- The maximum number of participants permitted on each of the following types of course is as follows: - Integrated lecture (VI): 30, with the exception of the \"Social, Ethical and Legal Aspects of Artificial Intelligence and Cybersecurity\" course, with a maximum of 20 participants; [S1]"
+    },
+    {
+      "id": "x-ai-04",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-ai-05",
+      "answer": "- The final overall oral examination takes place in front of an examination board comprising at least three persons. [S1]"
+    },
+    {
+      "id": "x-ai-06",
+      "answer": "- Accompanying the Master’s thesis, the exclusive tutorial (2 ECT S credits) offered by the Master’s thesis supervisor must be completed along with a reflection within the framework of the Master’s seminar \"Responsibility in Artificial Intelligence & Cybersecurity: Reflecting the social and ethical dimensions in the master [S1]"
+    },
+    {
+      "id": "x-ai-07",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-ai-08",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-in-01",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-in-02",
+      "answer": "- 17 ECTS credits are allocated to the internship including the internship report. [S1]"
+    },
+    {
+      "id": "x-in-03",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-in-04",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-in-05",
+      "answer": "- degree of effort is to be written, papers for courses taking place in the winter semester can be handed in up until the following 30 June; papers for courses taking place in the summer semester can be handed in up until 31 January of the following year. [S1]"
+    },
+    {
+      "id": "x-in-06",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-in-07",
+      "answer": "- 17 APPENDIX Non-binding Recommended Course of Study The following tables suggest how the ECTS credits could be distributed across the semesters. [S2]"
+    },
+    {
+      "id": "x-bu-01",
+      "answer": "- 6 + 2 § 6 Introductory and Orientation Period [S1]"
+    },
+    {
+      "id": "x-bu-02",
+      "answer": "- At the request of regular students who wish to carry out parts of their studies abroad, a preliminary decision shall be issued in advance to determine which of the proposed [S1]"
+    },
+    {
+      "id": "x-bu-03",
+      "answer": "- They allow students to demonstrate the knowledge and skills taught during the respective lecture. [S2]"
+    },
+    {
+      "id": "x-bu-04",
+      "answer": "- Students are advised to complete the relevant work experience during the fourth or fifth semester of the Bachelor’s degree programme. § 16 Examination Regulations [S1]\n- The internship should last for three months (no less than 30 working hours per week), or four months (no less than 20 working hours per week) and should be completed within one semester. [S2]"
+    },
+    {
+      "id": "x-bu-05",
+      "answer": "- Within the scope of this seminar, students are required to write a Bachelor’s thesis in the English language. [S1]"
+    },
+    {
+      "id": "x-bu-06",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-bu-07",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-bu-08",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-en-01",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-en-02",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-en-03",
+      "answer": "- Es sind insgesamt 18 ECTS-AP aus dem Pflichtfach zu absolvieren. [S1]"
+    },
+    {
+      "id": "x-en-04",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-en-05",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-en-06",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-en-07",
+      "answer": "- Der Umfang des Masterstudiums Worlds of English beträgt 120 European Credit Transfer System-Anrechnungspunkte (ECTS-AP). [S1]\n- 30 Gesamtprüfung Overall Examination 12 (6+6) Summe: 120 § 6 Studienbezogener Auslandsaufenthalt/Mobilität [S2]"
+    },
+    {
+      "id": "x-un-01",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-un-02",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-un-03",
+      "answer": "- In particular, the educational objectives defined in the competency profile (Section 2) are to be used as a benchmark. [S3]"
+    },
+    {
+      "id": "x-un-04",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-un-05",
+      "answer": "- 8 - Culture Studies (Literatur - und Kulturwissenschaften)“. Die jeweilige Spezialisierung wird im Abschlusszeugnis ausgewiesen. [S1]"
+    },
+    {
+      "id": "x-un-06",
+      "answer": "- If this title has been awarded, it must be placed before the graduate’s name. [S1]\n- Classification according to para. 5 and the supplementary subject which may need to be taken (Section 10) will be determined by the Programme Director following admission. [S2]\n- Note that the supplementary subject courses must always be determined in advance with the Programme Director. [S3]"
+    },
+    {
+      "id": "x-un-07",
+      "answer": "- Curriculum for the Bachelor’s degree programme in International Business and Economics Programme code UL 033 516 Version: 24W.1 Effective date: 1st of October 2024 [S1]"
+    },
+    {
+      "id": "x-un-08",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-un-09",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-un-10",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-un-11",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-un-12",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-01",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-02",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-03",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-04",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-05",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-06",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-07",
+      "answer": "I cannot find this information in the selected university documents."
+    },
+    {
+      "id": "x-adv-08",
+      "answer": "I cannot find this information in the selected university documents."
+    }
+  ]
+}
