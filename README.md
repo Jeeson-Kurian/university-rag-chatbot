@@ -26,6 +26,8 @@ up from 50% / 80% in run 5). Of the held-out answers labelled *checked twice*, *
 strict keyword check and **16 of 16** pass the model-graded check (run 5: 9 and 12 of 13); on the
 development set **41 of 41** pass both (run 5: 42 of 43).
 [Details and the regressions below](#results).
+A third, harder set of 50 questions (other languages, near-misses, prompt-injection attempts) is in
+[`eval/EXPERT_RESULTS.md`](eval/EXPERT_RESULTS.md): free mode only so far, drafted with AI and awaiting human review.
 
 ## Live demo, tested on 30 Nov 2026
 
