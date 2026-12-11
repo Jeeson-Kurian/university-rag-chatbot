@@ -1,7 +1,5 @@
 # 🧭 Course Compass
 
-> **How this was built:** Built with AI pair-programming (Claude Code). Architecture, design decisions and testing are my own. — Jeeson Kurian
-
 **An evidence-checked AI layer for official documents. First use case: university curricula.**
 
 Ask in any language and get the answer, the PDF page that proves it, and a second AI that checks it,
