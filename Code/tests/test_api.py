@@ -61,3 +61,53 @@ def test_page_endpoint_renders_real_pdf_and_rejects_traversal(monkeypatch):
         bad = c.get("/page", params={"department": "AIandCybersecurity", "page": 1,
                                       "document": "../Informatics/EN_MA_Informatics.pdf"})
         assert bad.status_code == 404
+
+
+# --- API-key authentication -------------------------------------------------
+
+def _ask(c, **kw):
+    return c.post("/ask", json={"department": "AIandCybersecurity",
+                                "question": "How many ECTS credits are required?"}, **kw)
+
+
+def test_auth_missing_key_is_401(client, monkeypatch):
+    monkeypatch.setenv("API_KEYS", "alpha-key")
+    assert _ask(client).status_code == 401
+    assert client.get("/departments").status_code == 401
+    assert client.get("/stats").status_code == 401
+
+
+def test_auth_bad_key_is_401(client, monkeypatch):
+    monkeypatch.setenv("API_KEYS", "alpha-key")
+    assert _ask(client, headers={"X-API-Key": "wrong"}).status_code == 401
+    assert _ask(client, headers={"X-API-Key": ""}).status_code == 401
+
+
+def test_auth_good_key_is_200_and_any_listed_key_works(client, monkeypatch):
+    monkeypatch.setenv("API_KEYS", "alpha-key, beta-key")
+    assert _ask(client, headers={"X-API-Key": "alpha-key"}).status_code == 200
+    assert _ask(client, headers={"X-API-Key": "beta-key"}).status_code == 200
+    assert client.post("/compare", json={"question": "How many ECTS credits?"},
+                       headers={"X-API-Key": "beta-key"}).status_code == 200
+
+
+def test_health_stays_open_when_keys_configured(client, monkeypatch):
+    monkeypatch.setenv("API_KEYS", "alpha-key")
+    assert client.get("/health").status_code == 200
+
+
+def test_unconfigured_mode_still_works_and_warns(monkeypatch, caplog):
+    monkeypatch.delenv("API_KEYS", raising=False)
+    assert main.configured_api_keys() == []
+    with caplog.at_level("WARNING", logger="course_compass.api"):
+        with TestClient(main.app) as c:
+            assert c.get("/departments").status_code == 200
+    assert "UNAUTHENTICATED" in caplog.text
+
+
+def test_no_warning_when_keys_configured(monkeypatch, caplog):
+    monkeypatch.setenv("API_KEYS", "k")
+    with caplog.at_level("WARNING", logger="course_compass.api"):
+        with TestClient(main.app):
+            pass
+    assert "UNAUTHENTICATED" not in caplog.text

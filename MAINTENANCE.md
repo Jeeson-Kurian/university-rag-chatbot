@@ -74,6 +74,7 @@ If a common term is missing from the glossary, add a line in the same format, fo
 | Variable | Default | Purpose |
 |---|---|---|
 | `OPENAI_API_KEY` | – | Key for the model server. With no key the app runs in free mode. Use any non-empty value for Ollama/vLLM. |
+| `API_KEYS` | – | Comma-separated API keys for the HTTP API (`uvicorn Code.main:app`). When set, every endpoint except `/health` needs an `X-API-Key` header (401 otherwise). When unset the API is open and logs a startup warning. |
 | `OPENAI_BASE_URL` | OpenAI | URL of an OpenAI-compatible server, e.g. `http://gpu-host:8000/v1` |
 | `UNIVERSITY_CHAT_MODEL` | `gpt-4o-mini` | Model that understands questions and writes answers |
 | `UNIVERSITY_REVIEW_MODEL` | `gpt-4.1-mini` | Second model that checks answers (ideally a different model family) |

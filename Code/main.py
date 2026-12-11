@@ -1,12 +1,40 @@
 """HTTP boundary for Course Compass. Run: uvicorn Code.main:app --host 127.0.0.1 --port 8000"""
 from __future__ import annotations
 
+import hmac
+import logging
+import os
+from contextlib import asynccontextmanager
 from typing import Annotated, Any
 
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
+from fastapi.security import APIKeyHeader
 from pydantic import AfterValidator, BaseModel, Field
 
 from .course_core import DEPARTMENTS, document_path, get_assistant
+
+
+log = logging.getLogger("course_compass.api")
+_api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def configured_api_keys() -> list[str]:
+    """Keys from the API_KEYS env var (comma-separated), read per request so tests/ops can change it."""
+    return [k.strip() for k in os.environ.get("API_KEYS", "").split(",") if k.strip()]
+
+
+def require_api_key(supplied: str | None = Depends(_api_key_header)) -> None:
+    """No keys configured: open (startup warns). Keys configured: X-API-Key must match one, in constant time."""
+    keys = configured_api_keys()
+    if not keys:
+        return
+    supplied_bytes = (supplied or "").encode("utf-8")
+    matched = False
+    for key in keys:  # no early exit, so timing does not reveal which key matched
+        matched |= hmac.compare_digest(supplied_bytes, key.encode("utf-8"))
+    if not supplied or not matched:
+        raise HTTPException(status_code=401, detail="Missing or invalid API key",
+                            headers={"WWW-Authenticate": "ApiKey"})
 
 
 def _known_department(value: str) -> str:
@@ -64,7 +92,16 @@ class CompareResponse(BaseModel):
     answered: list[str]
 
 
-app = FastAPI(title="Course Compass — AI University Course Assistant", version="4.0.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    if not configured_api_keys():
+        log.warning("API_KEYS is not set: the HTTP API is UNAUTHENTICATED. Set API_KEYS=key1,key2 "
+                    "and send X-API-Key to require authentication (/health stays open).")
+    yield
+
+
+app = FastAPI(title="Course Compass — AI University Course Assistant", version="4.0.0",
+              lifespan=_lifespan)
 
 
 @app.get("/health")
@@ -72,12 +109,12 @@ def health():
     return {"status": "ok", "service": "course-compass"}
 
 
-@app.get("/departments")
+@app.get("/departments", dependencies=[Depends(require_api_key)])
 def departments():
     return [{"id": k, "name": v} for k, v in DEPARTMENTS.items()]
 
 
-@app.get("/stats")
+@app.get("/stats", dependencies=[Depends(require_api_key)])
 def stats():
     """Process-local counters: model calls avoided, tokens spent, cache hits."""
     assistant = get_assistant()
@@ -91,7 +128,7 @@ def stats():
     }
 
 
-@app.post("/ask", response_model=QueryResponse)
+@app.post("/ask", response_model=QueryResponse, dependencies=[Depends(require_api_key)])
 def ask(request: QueryRequest):
     try:
         return get_assistant().ask(request.question, request.department)
@@ -102,7 +139,7 @@ def ask(request: QueryRequest):
         raise HTTPException(status_code=503, detail="Course assistant unavailable") from exc
 
 
-@app.post("/compare", response_model=CompareResponse)
+@app.post("/compare", response_model=CompareResponse, dependencies=[Depends(require_api_key)])
 def compare(request: CompareRequest):
     try:
         return get_assistant().compare(request.question, request.departments)
@@ -112,7 +149,7 @@ def compare(request: CompareRequest):
         raise HTTPException(status_code=503, detail="Course assistant unavailable") from exc
 
 
-@app.get("/page")
+@app.get("/page", dependencies=[Depends(require_api_key)])
 def page_image(department: Department, document: str = Query(max_length=200),
          page: int = Query(ge=1, le=150), highlight: str = Query("", max_length=600),
                crop: bool = False):
